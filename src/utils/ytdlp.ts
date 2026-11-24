@@ -207,9 +207,66 @@ export async function fetchRemoteSubtitles(
   }
 }
 
+interface ResolvedStream {
+  url: string;
+  headers: Record<string, string>;
+}
+
+async function resolveDirectStreams(
+  bin: string,
+  url: string,
+  formatExpr: string
+): Promise<ResolvedStream[]> {
+  const { stdout } = await runProcess(bin, [
+    ...DIRECT_URL_ARGS,
+    ...getCookieArgs(),
+    '-J',
+    '-f',
+    formatExpr,
+    url,
+  ]);
+  const info = JSON.parse(stdout.trim()) as {
+    url?: string;
+    http_headers?: Record<string, string>;
+    requested_formats?: Array<{ url?: string; http_headers?: Record<string, string> }>;
+  };
+
+  if (Array.isArray(info.requested_formats) && info.requested_formats.length > 0) {
+    return info.requested_formats
+      .filter((f) => Boolean(f.url))
+      .map((f) => ({
+        url: f.url as string,
+        headers: f.http_headers || info.http_headers || {},
+      }));
+  }
+
+  if (info.url) {
+    return [{ url: info.url, headers: info.http_headers || {} }];
+  }
+
+  return [];
+}
+
+function buildFfmpegHeaderArgs(headers: Record<string, string>): string[] {
+  const args: string[] = [];
+  const ua = headers['User-Agent'] || headers['user-agent'];
+  if (ua) {
+    args.push('-user_agent', ua);
+  }
+  const headerLines = Object.entries(headers)
+    .filter(([k]) => k.toLowerCase() !== 'user-agent')
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\r\n');
+  if (headerLines) {
+    args.push('-headers', `${headerLines}\r\n`);
+  }
+  return args;
+}
+
 /**
- * Fast HTTP-range audio slice extractor: gets direct stream URL via yt-dlp -g
+ * Fast HTTP-range audio slice extractor: gets direct stream URL + headers via yt-dlp
  * and extracts ONLY the target window directly with FFmpeg (~1-2 MB instead of gigabytes!).
+ * Falls back to yt-dlp --download-sections if FFmpeg encounters HTTP 403.
  */
 export async function downloadAudioOnly(
   url: string,
@@ -219,46 +276,63 @@ export async function downloadAudioOnly(
   fs.mkdirSync(TEMP_DIR, { recursive: true });
   const outMp3 = path.join(TEMP_DIR, `aud_${Date.now()}.mp3`);
 
-  options?.onProgress?.('Doğrudan ses akışı adresi alınıyor...');
-  const { stdout } = await runProcess(bin, [
-    ...DIRECT_URL_ARGS,
-    ...getCookieArgs(),
-    '-g',
-    '-f',
-    'bestaudio[ext=m4a]/bestaudio/best',
-    url,
-  ]);
-  const directAudioUrl = stdout.trim().split('\n')[0]?.trim();
-  if (!directAudioUrl) throw new Error('Doğrudan ses akışı URL alınamadı.');
-
   const startSec = options?.startSec ?? 0;
-  const durationSec = Math.max(30, (options?.endSec ?? 300) - startSec);
+  const endSec = options?.endSec ?? startSec + 300;
+  const durationSec = Math.max(30, endSec - startSec);
 
-  options?.onProgress?.(`Sadece ${Math.round(durationSec / 60)} dk hafif ses kesiti çekiliyor (video indirilmeden)...`);
-  await runProcess('ffmpeg', [
-    '-y',
-    '-ss',
-    String(startSec),
-    '-t',
-    String(durationSec),
-    '-i',
-    directAudioUrl,
-    '-vn',
-    '-ac',
-    '1',
-    '-ar',
-    '16000',
-    '-b:a',
-    '48k',
-    outMp3,
-  ]);
+  options?.onProgress?.('Doğrudan ses akışı adresi alınıyor...');
+  try {
+    const streams = await resolveDirectStreams(bin, url, 'bestaudio[ext=m4a]/bestaudio/best');
+    if (streams.length === 0) throw new Error('Doğrudan ses akışı URL alınamadı.');
 
-  return outMp3;
+    options?.onProgress?.(`Sadece ${Math.round(durationSec / 60)} dk hafif ses kesiti çekiliyor (video indirilmeden)...`);
+    await runProcess('ffmpeg', [
+      '-y',
+      ...buildFfmpegHeaderArgs(streams[0].headers),
+      '-ss',
+      String(startSec),
+      '-t',
+      String(durationSec),
+      '-i',
+      streams[0].url,
+      '-vn',
+      '-ac',
+      '1',
+      '-ar',
+      '16000',
+      '-b:a',
+      '48k',
+      outMp3,
+    ]);
+    return outMp3;
+  } catch {
+    options?.onProgress?.('Doğrudan ses kesiti 403 verdi, yt-dlp --download-sections yedeği kullanılıyor...');
+    const outTpl = outMp3.replace(/\.mp3$/i, '.%(ext)s');
+    await runProcess(bin, [
+      ...DIRECT_URL_ARGS,
+      ...getCookieArgs(),
+      '-f',
+      'bestaudio[ext=m4a]/bestaudio/best',
+      '--download-sections',
+      `*${startSec.toFixed(2)}-${endSec.toFixed(2)}`,
+      '-x',
+      '--audio-format',
+      'mp3',
+      '-o',
+      outTpl,
+      url,
+    ]);
+    if (!fs.existsSync(outMp3)) {
+      throw new Error(`Ses kesiti indirilemedi: ${outMp3}`);
+    }
+    return outMp3;
+  }
 }
 
 /**
  * Downloads ONLY the exact selected 15-60s video clip segment in 1080p MP4
- * via direct stream URL + FFmpeg HTTP range seeking (~5-15 seconds, ~10-20 MB!).
+ * via direct stream URL + headers + FFmpeg HTTP range seeking (~5-15 seconds, ~10-20 MB!).
+ * Automatically falls back to yt-dlp --download-sections on HTTP 403.
  */
 export async function downloadVideoSection(params: {
   url: string;
@@ -271,82 +345,89 @@ export async function downloadVideoSection(params: {
   fs.mkdirSync(path.dirname(params.outPath), { recursive: true });
 
   const safeStart = Math.max(0, params.startSec);
-  const duration = Math.max(5, params.endSec - safeStart);
+  const safeEnd = Math.max(safeStart + 5, params.endSec);
+  const duration = Math.max(5, safeEnd - safeStart);
+  const fmt = 'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best';
 
   params.onProgress?.(`Doğrudan 1080p kesit indiriliyor (${safeStart.toFixed(0)}s, ${duration.toFixed(0)} sn)...`);
 
-  const { stdout } = await runProcess(bin, [
-    ...DIRECT_URL_ARGS,
-    ...getCookieArgs(),
-    '-g',
-    '-f',
-    'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best',
-    params.url,
-  ]);
-  const urls = stdout
-    .trim()
-    .split('\n')
-    .map((u) => u.trim())
-    .filter(Boolean);
+  try {
+    const streams = await resolveDirectStreams(bin, params.url, fmt);
+    if (streams.length === 0) {
+      throw new Error('Doğrudan video akışı URL alınamadı.');
+    }
 
-  if (urls.length === 0) {
-    throw new Error('Doğrudan video akışı URL alınamadı.');
-  }
-
-  if (urls.length >= 2) {
-    // Separate 1080p video + m4a audio streams — fast HTTP byte-range seek on both!
-    await runProcess('ffmpeg', [
-      '-y',
-      '-ss',
-      safeStart.toFixed(2),
-      '-t',
-      duration.toFixed(2),
-      '-i',
-      urls[0],
-      '-ss',
-      safeStart.toFixed(2),
-      '-t',
-      duration.toFixed(2),
-      '-i',
-      urls[1],
-      '-map',
-      '0:v:0',
-      '-map',
-      '1:a:0',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'ultrafast',
-      '-crf',
-      '19',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '192k',
-      '-shortest',
+    if (streams.length >= 2) {
+      await runProcess('ffmpeg', [
+        '-y',
+        ...buildFfmpegHeaderArgs(streams[0].headers),
+        '-ss',
+        safeStart.toFixed(2),
+        '-t',
+        duration.toFixed(2),
+        '-i',
+        streams[0].url,
+        ...buildFfmpegHeaderArgs(streams[1].headers),
+        '-ss',
+        safeStart.toFixed(2),
+        '-t',
+        duration.toFixed(2),
+        '-i',
+        streams[1].url,
+        '-map',
+        '0:v:0',
+        '-map',
+        '1:a:0',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'ultrafast',
+        '-crf',
+        '19',
+        '-c:a',
+        'aac',
+        '-b:a',
+        '192k',
+        '-shortest',
+        params.outPath,
+      ]);
+    } else {
+      await runProcess('ffmpeg', [
+        '-y',
+        ...buildFfmpegHeaderArgs(streams[0].headers),
+        '-ss',
+        safeStart.toFixed(2),
+        '-t',
+        duration.toFixed(2),
+        '-i',
+        streams[0].url,
+        '-c:v',
+        'libx264',
+        '-preset',
+        'ultrafast',
+        '-crf',
+        '19',
+        '-c:a',
+        'aac',
+        '-b:a',
+        '192k',
+        params.outPath,
+      ]);
+    }
+  } catch {
+    params.onProgress?.('Doğrudan FFmpeg akışı engellendi, yt-dlp --download-sections ile indiriliyor...');
+    await runProcess(bin, [
+      ...DIRECT_URL_ARGS,
+      ...getCookieArgs(),
+      '-f',
+      fmt,
+      '--download-sections',
+      `*${safeStart.toFixed(2)}-${safeEnd.toFixed(2)}`,
+      '--merge-output-format',
+      'mp4',
+      '-o',
       params.outPath,
-    ]);
-  } else {
-    // Combined muxed stream
-    await runProcess('ffmpeg', [
-      '-y',
-      '-ss',
-      safeStart.toFixed(2),
-      '-t',
-      duration.toFixed(2),
-      '-i',
-      urls[0],
-      '-c:v',
-      'libx264',
-      '-preset',
-      'ultrafast',
-      '-crf',
-      '19',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '192k',
-      params.outPath,
+      params.url,
     ]);
   }
 
