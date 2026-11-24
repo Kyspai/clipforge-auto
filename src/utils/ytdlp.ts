@@ -11,8 +11,10 @@ const YTDLP_RELEASE_URL = IS_WIN
   ? 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe'
   : 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp';
 
-const BASE_YTDLP_ARGS = ['--no-playlist', '--no-warnings'];
-const DIRECT_URL_ARGS = ['--no-playlist', '--no-warnings'];
+const IS_CI = Boolean(process.env.CI || process.env.GITHUB_ACTIONS);
+const CLOUD_EJS_ARGS = IS_CI ? ['--js-runtimes', 'deno', '--remote-components', 'ejs:github'] : [];
+const BASE_YTDLP_ARGS = ['--no-playlist', '--no-warnings', ...CLOUD_EJS_ARGS];
+const DIRECT_URL_ARGS = ['--no-playlist', '--no-warnings', ...CLOUD_EJS_ARGS];
 
 /**
  * If YOUTUBE_COOKIES (raw Netscape cookies.txt or base64) or cookies.txt exists,
@@ -96,7 +98,13 @@ export async function fetchRemoteMetadata(
   const bin = await ensureYtDlp(onProgress);
   onProgress?.('Video metadatası ve izlenme ısı haritası (heatmap) okunuyor (0 MB indirme)...');
 
-  const { stdout } = await runProcess(bin, [...BASE_YTDLP_ARGS, ...getCookieArgs(), '--dump-json', url]);
+  const { stdout } = await runProcess(bin, [
+    ...BASE_YTDLP_ARGS,
+    ...getCookieArgs(),
+    '--ignore-no-formats-error',
+    '--dump-json',
+    url,
+  ]);
   const jsonLine = stdout.trim().split('\n').pop() || '{}';
   const info = JSON.parse(jsonLine) as Record<string, unknown>;
   const rawHeatmap = Array.isArray(info.heatmap) ? (info.heatmap as HeatmapPoint[]) : [];
@@ -217,7 +225,7 @@ export async function downloadAudioOnly(
     ...getCookieArgs(),
     '-g',
     '-f',
-    'bestaudio[ext=m4a]/bestaudio',
+    'bestaudio[ext=m4a]/bestaudio/best',
     url,
   ]);
   const directAudioUrl = stdout.trim().split('\n')[0]?.trim();
@@ -272,7 +280,7 @@ export async function downloadVideoSection(params: {
     ...getCookieArgs(),
     '-g',
     '-f',
-    'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best',
+    'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best',
     params.url,
   ]);
   const urls = stdout
