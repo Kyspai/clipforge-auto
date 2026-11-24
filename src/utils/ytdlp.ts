@@ -14,6 +14,29 @@ const YTDLP_RELEASE_URL = IS_WIN
 const BASE_YTDLP_ARGS = ['--no-playlist', '--no-warnings'];
 const DIRECT_URL_ARGS = ['--no-playlist', '--no-warnings'];
 
+/**
+ * If YOUTUBE_COOKIES (raw Netscape cookies.txt or base64) or cookies.txt exists,
+ * returns ['--cookies', path] so yt-dlp authenticates cleanly on cloud runners.
+ */
+export function getCookieArgs(): string[] {
+  const localCookies = path.join(process.cwd(), 'cookies.txt');
+  if (fs.existsSync(localCookies)) {
+    return ['--cookies', localCookies];
+  }
+  const envCookies = process.env.YOUTUBE_COOKIES?.trim();
+  if (!envCookies) return [];
+
+  fs.mkdirSync(TEMP_DIR, { recursive: true });
+  const tempCookies = path.join(TEMP_DIR, 'yt_cookies.txt');
+  if (!fs.existsSync(tempCookies)) {
+    const content = envCookies.includes('# Netscape') || envCookies.includes('\t')
+      ? envCookies
+      : Buffer.from(envCookies, 'base64').toString('utf-8');
+    fs.writeFileSync(tempCookies, content, 'utf-8');
+  }
+  return ['--cookies', tempCookies];
+}
+
 export interface HeatmapPoint {
   start_time: number;
   end_time: number;
@@ -73,7 +96,7 @@ export async function fetchRemoteMetadata(
   const bin = await ensureYtDlp(onProgress);
   onProgress?.('Video metadatası ve izlenme ısı haritası (heatmap) okunuyor (0 MB indirme)...');
 
-  const { stdout } = await runProcess(bin, [...BASE_YTDLP_ARGS, '--dump-json', url]);
+  const { stdout } = await runProcess(bin, [...BASE_YTDLP_ARGS, ...getCookieArgs(), '--dump-json', url]);
   const jsonLine = stdout.trim().split('\n').pop() || '{}';
   const info = JSON.parse(jsonLine) as Record<string, unknown>;
   const rawHeatmap = Array.isArray(info.heatmap) ? (info.heatmap as HeatmapPoint[]) : [];
@@ -105,6 +128,7 @@ export async function fetchRemoteSubtitles(
   try {
     await runProcess(bin, [
       ...BASE_YTDLP_ARGS,
+      ...getCookieArgs(),
       '--skip-download',
       '--write-sub',
       '--write-auto-sub',
@@ -190,6 +214,7 @@ export async function downloadAudioOnly(
   options?.onProgress?.('Doğrudan ses akışı adresi alınıyor...');
   const { stdout } = await runProcess(bin, [
     ...DIRECT_URL_ARGS,
+    ...getCookieArgs(),
     '-g',
     '-f',
     'bestaudio[ext=m4a]/bestaudio',
@@ -244,6 +269,7 @@ export async function downloadVideoSection(params: {
 
   const { stdout } = await runProcess(bin, [
     ...DIRECT_URL_ARGS,
+    ...getCookieArgs(),
     '-g',
     '-f',
     'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best',

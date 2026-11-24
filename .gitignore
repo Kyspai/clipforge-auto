@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 tokens.json
+cookies.txt
 state.json
 input/*
 !input/.gitkeep

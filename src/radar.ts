@@ -5,7 +5,7 @@ import { runPipeline } from './pipeline/runner.js';
 import { CropMode, WebcamPreset, YoutubePrivacy } from './types.js';
 import { runProcess } from './utils/ffmpeg.js';
 import { loadState } from './utils/state.js';
-import { ensureYtDlp } from './utils/ytdlp.js';
+import { ensureYtDlp, getCookieArgs } from './utils/ytdlp.js';
 
 export interface ChannelSource {
   label: string;
@@ -50,6 +50,7 @@ export async function fetchLatestChannelVideos(
 ): Promise<DiscoveredVideo[]> {
   const bin = await ensureYtDlp();
   const { stdout } = await runProcess(bin, [
+    ...getCookieArgs(),
     '--flat-playlist',
     '--no-warnings',
     '--playlist-end',
