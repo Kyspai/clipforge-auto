@@ -1,0 +1,29 @@
+{
+  "name": "clipforge-auto",
+  "version": "1.0.0",
+  "description": "Oyun ve yayın kliplerinden otomatik dikey (9:16) Shorts üreten, karaoke altyazı ekleyen ve YouTube Shorts'a yükleyen AI otomasyon aracı.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "clip": "node dist/src/cli.js clip",
+    "radar": "node dist/src/cli.js radar",
+    "watch": "node dist/src/cli.js watch",
+    "ui": "node dist/src/cli.js ui",
+    "auth:youtube": "node dist/src/cli.js auth:youtube",
+    "setup:ytdlp": "node dist/src/cli.js setup:ytdlp",
+    "test:smoke": "node dist/scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.2.0",
+    "chokidar": "^4.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "googleapis": "^148.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

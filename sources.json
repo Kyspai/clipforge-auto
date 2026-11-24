@@ -1,0 +1,71 @@
+{
+  "channels": [
+    {
+      "label": "Elraenn",
+      "channelUrl": "https://www.youtube.com/@Elraenn/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Rraenee",
+      "channelUrl": "https://www.youtube.com/@RRaenee/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Ebonivon",
+      "channelUrl": "https://www.youtube.com/@Ebonivon/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Hype (Çağrı Ergün)",
+      "channelUrl": "https://www.youtube.com/@AyniSinemalar/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Holmes",
+      "channelUrl": "https://www.youtube.com/@Holmeshub/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Cordiseps",
+      "channelUrl": "https://www.youtube.com/@cordisepsV2/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 2,
+      "autoUpload": true,
+      "scheduleUploads": true,
+      "privacy": "public",
+      "checkLatestCount": 2
+    }
+  ],
+  "urls": []
+}

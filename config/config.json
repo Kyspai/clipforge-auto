@@ -1,0 +1,37 @@
+{
+  "language": "tr-TR",
+  "maxClipsPerVideo": 0,
+  "minClipSeconds": 15,
+  "maxClipSeconds": 58,
+  "cropMode": "split",
+  "webcamRegion": {
+    "preset": "bottom-left",
+    "x": 0.0,
+    "y": 0.65,
+    "width": 0.28,
+    "height": 0.35
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontName": "Arial Black",
+    "fontSize": 66,
+    "primaryColor": "&H00FFFFFF",
+    "highlightColor": "&H0000E5FF",
+    "outlineColor": "&H00000000",
+    "outlineWidth": 6,
+    "wordsPerLine": 3,
+    "marginV": 310,
+    "showHookTitle": true
+  },
+  "audioAnalysis": {
+    "windowSeconds": 2,
+    "peakThresholdDb": -14,
+    "topPeaksCount": 12
+  },
+  "upload": {
+    "autoUploadYoutube": false,
+    "youtubePrivacy": "private",
+    "youtubeCategoryId": "20",
+    "defaultTags": ["shorts", "gaming", "oyun", "komik", "yayın"]
+  }
+}

@@ -1,0 +1,333 @@
+import { GoogleGenAI } from '@google/genai';
+import crypto from 'node:crypto';
+import { getEnv } from '../config.js';
+import { AudioPeak, HighlightClip, TranscriptResult } from '../types.js';
+
+function formatTime(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function buildTimestampedTranscript(transcript: TranscriptResult): string {
+  if (transcript.words.length === 0) {
+    return transcript.fullText || '(Konuşma tespit edilmedi)';
+  }
+  // Group words into ~5 second chunks for compact, readable LLM context
+  const lines: string[] = [];
+  let bucketStart = transcript.words[0].startSec;
+  let bucketWords: string[] = [];
+
+  for (const w of transcript.words) {
+    if (w.startSec - bucketStart >= 5 && bucketWords.length > 0) {
+      lines.push(`[${formatTime(bucketStart)} - ${formatTime(w.startSec)}] ${bucketWords.join(' ')}`);
+      bucketStart = w.startSec;
+      bucketWords = [];
+    }
+    bucketWords.push(w.text);
+  }
+  if (bucketWords.length > 0) {
+    const lastEnd = transcript.words[transcript.words.length - 1].endSec;
+    lines.push(`[${formatTime(bucketStart)} - ${formatTime(lastEnd)}] ${bucketWords.join(' ')}`);
+  }
+  return lines.join('\n');
+}
+
+const HIGHLIGHTS_SCHEMA = {
+  type: 'object',
+  properties: {
+    clips: {
+      type: 'array',
+      description: 'Seçilen en iyi, en komik veya en heyecanlı Shorts klip adayları',
+      items: {
+        type: 'object',
+        properties: {
+          startSec: { type: 'number', description: 'Klibin başlangıç saniyesi' },
+          endSec: { type: 'number', description: 'Klibin bitiş saniyesi' },
+          title: {
+            type: 'string',
+            description: 'YouTube Shorts için dikkat çekici Türkçe başlık (maks 75 karakter)',
+          },
+          hookText: {
+            type: 'string',
+            description: 'Videonun ilk 2.5 saniyesinde ekranda görünecek 2-5 kelimelik vurucu kanca',
+          },
+          description: {
+            type: 'string',
+            description: 'Kısa ve etkileşim odaklı Türkçe açıklama',
+          },
+          hashtags: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'Hashtag listesi (# işareti olmadan, örn: shorts, gaming, valorant)',
+          },
+          reason: {
+            type: 'string',
+            description: 'Bu anın neden komik veya önemli olduğuna dair 1 cümlelik gerekçe',
+          },
+          hookStrength: {
+            type: 'number',
+            description: '0-25 arası: İlk 2 saniyede izleyiciyi kaydırmaktan alıkoyma gücü',
+          },
+          humorOrShock: {
+            type: 'number',
+            description: '0-25 arası: Kahkaha, rage, şok veya beklenmedik kırılma puanı',
+          },
+          standaloneClarity: {
+            type: 'number',
+            description: '0-25 arası: Yayının öncesini bilmeden tek başına anlaşılıp izlenebilirlik',
+          },
+          retentionPacing: {
+            type: 'number',
+            description: '0-25 arası: Akıcılık, tempo ve sonuna kadar / tekrar izlenme potansiyeli',
+          },
+          viralityScore: {
+            type: 'number',
+            description: 'Yukarıdaki 4 puanın toplamı (0-100 arası viral potansiyel puanı)',
+          },
+        },
+        required: [
+          'startSec',
+          'endSec',
+          'title',
+          'hookText',
+          'description',
+          'hashtags',
+          'reason',
+          'hookStrength',
+          'humorOrShock',
+          'standaloneClarity',
+          'retentionPacing',
+          'viralityScore',
+        ],
+      },
+    },
+  },
+  required: ['clips'],
+};
+
+export interface SelectHighlightsParams {
+  transcript: TranscriptResult;
+  audioPeaks: AudioPeak[];
+  heatmapPeaks?: Array<{ startSec: number; endSec: number; score: number }>;
+  durationSec: number;
+  maxClips: number;
+  minClipSeconds: number;
+  maxClipSeconds: number;
+}
+
+/**
+ * Hybrid AI highlight detection: combines YouTube Most-Replayed Heatmap + FFmpeg audio energy peaks
+ * + word-level transcript and uses Gemini 4 Hydrogen with structured JSON output to select the best moments.
+ */
+export async function selectHighlightsHybrid(
+  params: SelectHighlightsParams
+): Promise<HighlightClip[]> {
+  const { geminiApiKey } = getEnv();
+  const { transcript, audioPeaks, heatmapPeaks = [], durationSec, maxClips, minClipSeconds, maxClipSeconds } = params;
+
+  if (!geminiApiKey) {
+    return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
+  }
+
+  const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+
+  const heatmapSummary =
+    heatmapPeaks.length > 0
+      ? heatmapPeaks
+          .map(
+            (h) =>
+              `- ${h.startSec}s–${h.endSec}s (${formatTime(h.startSec)}): İzleyici Tekrar İzleme Yoğunluğu %${Math.round(h.score * 100)}`
+          )
+          .join('\n')
+      : '(Heatmap verisi yok)';
+
+  const peaksSummary =
+    audioPeaks.length > 0
+      ? audioPeaks
+          .map(
+            (p) =>
+              `- ${p.startSec}s–${p.endSec}s (${formatTime(p.startSec)}): RMS ${p.rmsDb} dB, Peak ${p.peakDb} dB`
+          )
+          .join('\n')
+      : '(Belirgin ses piki yok)';
+
+  // Keep transcript compact for very long VODs (up to ~35,000 chars so Gemini stays fast & sharp)
+  const rawTranscriptText = buildTimestampedTranscript(transcript);
+  const transcriptText =
+    rawTranscriptText.length > 35000
+      ? rawTranscriptText.slice(0, 35000) + '\n...(devamı kısaltıldı)'
+      : rawTranscriptText;
+
+  const countInstruction =
+    maxClips > 0
+      ? `en fazla ${maxClips} adet EN KOMİK, EN KRİTİK veya EN VİRAL anı seçmek (sadece gerçekten kaliteli olanları seç, sayıyı doldurmak için zayıf an ekleme).`
+      : `videodan çıkarılabilecek TÜM gerçekten komik, heyecanlı, izlenme/retention potansiyeli yüksek kaliteli anları seçmek (sabit bir sayı sınırı yok: 10 dakikalık videoda 6 harika an varsa 6'sını da seç, sadece 2 tane varsa 2'sini seç; sıkıcı veya sıradan anları kesinlikle alma, yalnızca viralityScore >= 72 olan güçlü anları döndür).`;
+
+  const prompt = `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
+
+Video Toplam Süresi: ${durationSec.toFixed(1)} saniye
+VİRAL PUANLAMA KRİTERLERİ (Toplam 100 Puan):
+- hookStrength (0-25): İlk 2 saniyede şok/merak/kahkaha ile kaydırmayı durduruyor mu?
+- humorOrShock (0-25): Gerçek bir kahkaha, rage, fail, beklenmedik oyun anı veya çarpıcı tepki var mı?
+- standaloneClarity (0-25): Yayının öncesini bilmeyen biri tek başına izleyip keyif alabilir mi?
+- retentionPacing (0-25): Sıkıcı boşluk olmadan sonuna kadar ve tekrar izletir mi?
+
+KESİN ELEME KURALLARI:
+1. YAYIN AÇILIŞI, KAMERA/MİKROFON TESTİ, "HOŞ GELDİNİZ / SESİM GELİYOR MU" GİBİ GİRİŞ ANLARINI KESİNLİKLE SEÇME!
+2. Her klip mutlaka ${minClipSeconds} ile ${maxClipSeconds} saniye arasında olmalı (video kısaysa mevcut süreyi aşma).
+3. Klipler birbirleriyle çakışmamalı.
+4. Klibi tam cümle/olay başlangıcından 1-2 saniye önce başlat, tepki/kahkaha bittikten 1-2 saniye sonra bitir.
+5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
+6. Başlık, kanca (hookText) ve açıklama doğal, enerjik ve akıcı Türkçe olsun.
+
+--- İZLEYİCİ ISI HARİTASI (EN ÇOK TEKRAR İZLENEN ANLAR) ---
+${heatmapSummary}
+
+--- SES PİKLERİ (Yüksek Tepki / Kahkaha / Aksiyon Anları) ---
+${peaksSummary}
+
+--- ZAMAN DAMGALI TRANSKRİPT ---
+${transcriptText}
+`;
+
+  const models = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+  let rawJson = '';
+  for (let attempt = 0; attempt < models.length; attempt++) {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const interaction: any = await ai.interactions.create({
+        model: models[attempt],
+        input: prompt,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: HIGHLIGHTS_SCHEMA,
+        },
+      } as never);
+      rawJson = interaction.output_text || '';
+      break;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if ((msg.includes('503') || msg.includes('429')) && attempt < models.length - 1) {
+        await new Promise((r) => setTimeout(r, 4000));
+        continue;
+      }
+      throw err;
+    }
+  }
+  if (!rawJson) {
+    return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
+  }
+
+  interface RawClip extends Omit<HighlightClip, 'id' | 'scoreBreakdown'> {
+    hookStrength?: number;
+    humorOrShock?: number;
+    standaloneClarity?: number;
+    retentionPacing?: number;
+  }
+
+  const parsed = JSON.parse(rawJson) as { clips?: RawClip[] };
+  const rawClips = parsed.clips || [];
+
+  const sanitized: HighlightClip[] = rawClips
+    .map((c) => {
+      const startSec = Math.max(0, Math.min(c.startSec, Math.max(0, durationSec - 5)));
+      const endSec = Math.min(durationSec, Math.max(startSec + 5, c.endSec));
+      const hookStrength = c.hookStrength ?? 18;
+      const humorOrShock = c.humorOrShock ?? 18;
+      const standaloneClarity = c.standaloneClarity ?? 18;
+      const retentionPacing = c.retentionPacing ?? 18;
+      const computedScore = Math.min(
+        100,
+        Math.max(0, c.viralityScore || hookStrength + humorOrShock + standaloneClarity + retentionPacing)
+      );
+      return {
+        id: crypto.randomBytes(5).toString('hex'),
+        startSec: Math.round(startSec * 100) / 100,
+        endSec: Math.round(endSec * 100) / 100,
+        title: c.title,
+        hookText: c.hookText,
+        description: c.description,
+        hashtags: (c.hashtags || []).map((t) => t.replace(/^#/, '').trim()).filter(Boolean),
+        reason: c.reason,
+        viralityScore: computedScore,
+        scoreBreakdown: {
+          hookStrength,
+          humorOrShock,
+          standaloneClarity,
+          retentionPacing,
+        },
+      };
+    })
+    .filter((c) => c.endSec - c.startSec >= 5 && (maxClips > 0 || c.viralityScore >= 70))
+    .sort((a, b) => b.viralityScore - a.viralityScore);
+
+  const finalClips = maxClips > 0 ? sanitized.slice(0, maxClips) : sanitized;
+
+  if (finalClips.length === 0) {
+    return fallbackHighlightsFromPeaks(
+      audioPeaks,
+      durationSec,
+      maxClips > 0 ? maxClips : 5,
+      minClipSeconds,
+      maxClipSeconds
+    );
+  }
+
+  return finalClips;
+}
+
+/**
+ * Purely local audio-peak fallback when Gemini API key is not configured.
+ */
+export function fallbackHighlightsFromPeaks(
+  audioPeaks: AudioPeak[],
+  durationSec: number,
+  maxClips: number,
+  minClipSeconds: number,
+  maxClipSeconds: number
+): HighlightClip[] {
+  const targetLen = Math.min(durationSec, Math.max(minClipSeconds, Math.min(30, maxClipSeconds)));
+  const sortedPeaks = [...audioPeaks].sort((a, b) => b.rmsDb - a.rmsDb);
+  const chosen: HighlightClip[] = [];
+
+  for (const peak of sortedPeaks) {
+    if (chosen.length >= maxClips) break;
+    const center = (peak.startSec + peak.endSec) / 2;
+    let startSec = Math.max(0, center - targetLen * 0.4);
+    let endSec = Math.min(durationSec, startSec + targetLen);
+    startSec = Math.max(0, endSec - targetLen);
+
+    const overlaps = chosen.some((c) => !(endSec <= c.startSec || startSec >= c.endSec));
+    if (overlaps) continue;
+
+    chosen.push({
+      id: crypto.randomBytes(5).toString('hex'),
+      startSec: Math.round(startSec * 100) / 100,
+      endSec: Math.round(endSec * 100) / 100,
+      title: `Efsane Yayın Anı #${chosen.length + 1}`,
+      hookText: 'BU AN KAÇMAZ!',
+      description: 'Yayındaki en yüksek tepkili anlardan biri otomatik olarak kırpıldı.',
+      hashtags: ['shorts', 'gaming', 'oyun', 'yayın'],
+      reason: `Ses enerjisi piki tespit edildi (${peak.rmsDb} dB RMS).`,
+      viralityScore: 75,
+    });
+  }
+
+  if (chosen.length === 0 && durationSec > 0) {
+    chosen.push({
+      id: crypto.randomBytes(5).toString('hex'),
+      startSec: 0,
+      endSec: Math.min(durationSec, targetLen),
+      title: 'Oyun Klibi #1',
+      hookText: 'İZLE VE GÖR!',
+      description: 'Otomatik olarak dikey formata dönüştürüldü.',
+      hashtags: ['shorts', 'gaming', 'oyun'],
+      reason: 'Varsayılan klip seçimi.',
+      viralityScore: 65,
+    });
+  }
+
+  return chosen;
+}

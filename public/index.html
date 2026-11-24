@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipForge Auto — Oyun & Yayın Klip Otomasyonu</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #141923;
+      --border: #232b3a;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #7c5cff;
+      --accent-hover: #9075ff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.ok { border-color: rgba(34,197,94,0.4); color: var(--ok); }
+    .badge.warn { border-color: rgba(245,158,11,0.4); color: var(--warn); }
+    .grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0e121a; color: var(--text);
+      font-size: 0.92rem;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 14px;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .checkbox-row input { width: auto; }
+    button {
+      width: 100%; margin-top: 16px; padding: 11px 16px; border: none;
+      border-radius: 9px; background: var(--accent); color: white;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: #1f2736; margin-top: 8px; font-size: 0.84rem; padding: 8px 12px; }
+    .progress-box {
+      margin-top: 16px; padding: 12px; border-radius: 10px;
+      background: #0e121a; border: 1px solid var(--border); display: none;
+    }
+    .bar-bg { height: 8px; background: #1f2736; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s; }
+    .logs {
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem;
+      color: var(--muted); max-height: 160px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .clips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .clip-card {
+      background: #0e121a; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .clip-card video { width: 100%; aspect-ratio: 9 / 16; background: black; object-fit: cover; }
+    .clip-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .clip-title { font-size: 0.9rem; font-weight: 600; }
+    .clip-meta { font-size: 0.76rem; color: var(--muted); }
+    .clip-reason { font-size: 0.78rem; color: #b8c4d4; }
+    .yt-link { color: var(--ok); font-size: 0.8rem; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ClipForge <span>Auto</span></h1>
+      <div class="badges" id="statusBadges"></div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Yeni Klip Üret</h2>
+        <label>Twitch / Kick / YouTube URL</label>
+        <input id="sourceUrl" type="url" placeholder="https://www.twitch.tv/videos/... veya klip linki" />
+
+        <label>VEYA input/ Klasöründen Yerel Video Seç</label>
+        <select id="localFile">
+          <option value="">-- Yerel dosya seç --</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label>9:16 Kadraj Modu</label>
+            <select id="cropMode">
+              <option value="split">Bölünmüş (Webcam + Oyun)</option>
+              <option value="blur">Tam Oyun + Blur Arka Plan</option>
+              <option value="center">Ortadan Kırpma (9:16)</option>
+            </select>
+          </div>
+          <div>
+            <label>Webcam Konumu</label>
+            <select id="webcamPreset">
+              <option value="bottom-left">Sol Alt</option>
+              <option value="bottom-right">Sağ Alt</option>
+              <option value="top-left">Sol Üst</option>
+              <option value="top-right">Sağ Üst</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Maks. Klip Sayısı</label>
+            <input id="maxClips" type="number" min="1" max="10" value="3" />
+          </div>
+          <div>
+            <label>YouTube Gizlilik</label>
+            <select id="privacy">
+              <option value="private">Özel (Private)</option>
+              <option value="unlisted">Liste Dışı (Unlisted)</option>
+              <option value="public">Herkese Açık (Public)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="autoUpload" type="checkbox" />
+          Üretilen klipleri otomatik YouTube Shorts'a yükle
+        </label>
+
+        <button id="startBtn">Klipleri Üret & Altyazı Ekle</button>
+
+        <div class="progress-box" id="progressBox">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+            <strong id="stageText">Hazırlanıyor...</strong>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+          <div class="logs" id="logs"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Üretilen Dikey Klipler (output/)</h2>
+        <div class="clips-grid" id="clipsGrid">
+          <p style="color:var(--muted);font-size:0.9rem;">Henüz üretilmiş klip yok.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      const res = await fetch('/api/status');
+      const s = await res.json();
+      const badges = [
+        { label: s.geminiConfigured ? 'Gemini AI: Aktif' : 'Gemini AI: API Key Yok', ok: s.geminiConfigured },
+        { label: s.youtubeAuthenticated ? 'YouTube: Bağlı' : 'YouTube: Bağlı Değil', ok: s.youtubeAuthenticated },
+        { label: s.ytDlpInstalled ? 'yt-dlp: Hazır' : 'yt-dlp: Otomatik İndirilecek', ok: s.ytDlpInstalled },
+      ];
+      document.getElementById('statusBadges').innerHTML = badges
+        .map(b => `<span class="badge ${b.ok ? 'ok' : 'warn'}">${b.label}</span>`).join('');
+    }
+
+    async function loadInputFiles() {
+      const res = await fetch('/api/input-files');
+      const { files } = await res.json();
+      const sel = document.getElementById('localFile');
+      sel.innerHTML = '<option value="">-- Yerel dosya seç --</option>' +
+        files.map(f => `<option value="${f.name}">${f.name} (${f.sizeMb} MB)</option>`).join('');
+    }
+
+    async function loadClips() {
+      const res = await fetch('/api/clips');
+      const { clips } = await res.json();
+      const grid = document.getElementById('clipsGrid');
+      if (!clips.length) {
+        grid.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Henüz üretilmiş klip yok.</p>';
+        return;
+      }
+      grid.innerHTML = clips.map(c => `
+        <div class="clip-card">
+          <video controls preload="metadata" src="${c.videoUrl}"></video>
+          <div class="clip-body">
+            <div class="clip-title">${c.clip.title}</div>
+            <div class="clip-meta">${c.durationSec}s · Mod: ${c.cropMode} · Skor: ${c.clip.viralityScore}/100</div>
+            <div class="clip-reason">${c.clip.reason}</div>
+            ${c.uploaded?.youtube
+              ? `<a class="yt-link" target="_blank" href="${c.uploaded.youtube.url}">YouTube Shorts'ta Aç →</a>`
+              : `<button class="secondary" onclick="uploadClip('${c.clip.id}', this)">YouTube Shorts'a Yükle</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function uploadClip(id, btn) {
+      btn.disabled = true;
+      btn.textContent = 'Yükleniyor...';
+      const privacy = document.getElementById('privacy').value;
+      const res = await fetch(`/api/clips/${id}/upload-youtube`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ privacy })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Yükleme başarısız');
+        btn.disabled = false;
+        btn.textContent = "YouTube Shorts'a Yükle";
+        return;
+      }
+      await loadClips();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('startBtn');
+      const sourceUrl = document.getElementById('sourceUrl').value.trim();
+      const localFileName = document.getElementById('localFile').value;
+      if (!sourceUrl && !localFileName) {
+        alert('Lütfen bir URL girin veya input/ klasöründen bir video seçin.');
+        return;
+      }
+      btn.disabled = true;
+      const box = document.getElementById('progressBox');
+      box.style.display = 'block';
+
+      const res = await fetch('/api/process', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sourceUrl: sourceUrl || undefined,
+          localFileName: localFileName || undefined,
+          cropMode: document.getElementById('cropMode').value,
+          webcamPreset: document.getElementById('webcamPreset').value,
+          maxClips: Number(document.getElementById('maxClips').value || 3),
+          autoUpload: document.getElementById('autoUpload').checked,
+          privacy: document.getElementById('privacy').value
+        })
+      });
+      const { jobId, error } = await res.json();
+      if (error) {
+        alert(error);
+        btn.disabled = false;
+        return;
+      }
+
+      const timer = setInterval(async () => {
+        const jr = await fetch(`/api/jobs/${jobId}`);
+        const job = await jr.json();
+        document.getElementById('stageText').textContent = job.stage;
+        document.getElementById('percentText').textContent = `${job.percent}%`;
+        document.getElementById('barFill').style.width = `${job.percent}%`;
+        document.getElementById('logs').textContent = job.logs.join('\n');
+        if (job.status !== 'running') {
+          clearInterval(timer);
+          btn.disabled = false;
+          await loadClips();
+        }
+      }, 1000);
+    });
+
+    loadStatus();
+    loadInputFiles();
+    loadClips();
+  </script>
+</body>
+</html>

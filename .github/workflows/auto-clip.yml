@@ -1,0 +1,120 @@
+name: ClipForge Auto — Cloud Shorts Automation
+
+on:
+  # 1) Manuel Tetikleme: GitHub arayüzünden direkt video linki yapıştırıp çalıştır!
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'YouTube / Twitch / Kick Video veya Yayın URL'
+        required: true
+        type: string
+      crop_mode:
+        description: '9:16 Kadraj Modu'
+        required: false
+        default: 'split'
+        type: choice
+        options:
+          - split
+          - blur
+          - center
+      webcam_preset:
+        description: 'Webcam Konumu (split modunda)'
+        required: false
+        default: 'bottom-left'
+        type: choice
+        options:
+          - bottom-left
+          - bottom-right
+          - top-left
+          - top-right
+      max_clips:
+        description: 'Maksimum Klip (0 = Kaliteli olanların tamamı)'
+        required: false
+        default: '3'
+        type: string
+      auto_upload:
+        description: "YouTube Shorts'a otomatik yükle"
+        required: false
+        default: true
+        type: boolean
+      privacy:
+        description: 'YouTube Gizlilik'
+        required: false
+        default: 'unlisted'
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+
+  # 2) Zamanlanmış Otomasyon: Bilgisayar kapalıyken her 6 saatte bir çalışır
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  clip-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: FFmpeg ve yt-dlp kur (Bulut Linux)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod a+rx /usr/local/bin/yt-dlp
+
+      - name: Bağımlılıkları kur ve derle
+        run: |
+          npm ci
+          npm run build
+
+      - name: İşlenmiş Video Hafızasını Geri Yükle (state.json)
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: clipforge-state-${{ github.run_id }}
+          restore-keys: |
+            clipforge-state-
+
+      - name: Akıllı Bulut Klip & Yükleme Çalıştır (Tam Video İndirmeden)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REDIRECT_URI: http://localhost:3457/oauth2callback
+          YOUTUBE_TOKENS_JSON: ${{ secrets.YOUTUBE_TOKENS_JSON }}
+        run: |
+          if [ -n "${{ inputs.video_url }}" ]; then
+            UPLOAD_FLAG=""
+            if [ "${{ inputs.auto_upload }}" = "true" ]; then
+              UPLOAD_FLAG="--upload --schedule --privacy ${{ inputs.privacy }}"
+            fi
+            npm run clip -- \
+              --url "${{ inputs.video_url }}" \
+              --mode "${{ inputs.crop_mode }}" \
+              --webcam "${{ inputs.webcam_preset }}" \
+              --max "${{ inputs.max_clips }}" \
+              $UPLOAD_FLAG
+          else
+            echo "7/24 Kanal Radarı çalışıyor (sources.json)..."
+            npm run radar -- --max-videos 2
+          fi
+
+      - name: Üretilen Klipleri GitHub Artifact Olarak Yedekle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-shorts-${{ github.run_number }}
+          path: output/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,0 +1,173 @@
+import { GoogleGenAI } from '@google/genai';
+import fs from 'node:fs';
+import path from 'node:path';
+import { getEnv, TEMP_DIR } from '../config.js';
+import { CropMode, WebcamRegion } from '../types.js';
+import { runProcess } from '../utils/ffmpeg.js';
+
+export interface SmartCropResult {
+  cropMode: CropMode;
+  webcamRegion: WebcamRegion;
+  reason: string;
+}
+
+const VISION_SCHEMA = {
+  type: 'object',
+  properties: {
+    hasCornerWebcamOverlay: {
+      type: 'boolean',
+      description:
+        'True ONLY if a real human streamer (or streamers) is clearly visible inside a small corner/edge webcam overlay box on top of gameplay. False if no real human facecam overlay is visible, or if the whole screen is gameplay/cutscene/full-screen camera.',
+    },
+    webcamBox: {
+      type: 'object',
+      description:
+        'Normalized 0..1 tight bounding box of the real human webcam overlay if hasCornerWebcamOverlay is true (x=left, y=top, width, height).',
+      properties: {
+        x: { type: 'number' },
+        y: { type: 'number' },
+        width: { type: 'number' },
+        height: { type: 'number' },
+      },
+      required: ['x', 'y', 'width', 'height'],
+    },
+    reason: { type: 'string' },
+  },
+  required: ['hasCornerWebcamOverlay', 'webcamBox', 'reason'],
+};
+
+/**
+ * Strict rule:
+ * - If real human streamer(s) are clearly visible in a corner/edge webcam overlay -> `split` with exact AI-detected box.
+ * - Otherwise (no webcam, cutscene, full-screen gameplay, or any error) -> `center` (full 9:16 stream content, NEVER empty gameplay in a top box!).
+ */
+export async function detectSmartCrop(params: {
+  videoPath: string;
+  requestedMode: CropMode;
+  fallbackWebcam: WebcamRegion;
+}): Promise<SmartCropResult> {
+  const { geminiApiKey } = getEnv();
+  if (params.requestedMode !== 'split') {
+    return {
+      cropMode: params.requestedMode,
+      webcamRegion: params.fallbackWebcam,
+      reason: `Manuel mod kullanıldı (${params.requestedMode}).`,
+    };
+  }
+
+  if (!geminiApiKey) {
+    return {
+      cropMode: 'center',
+      webcamRegion: params.fallbackWebcam,
+      reason: 'API key yok — boş üst kamera kutusu önlendi, tam ekran (center) kullanıldı.',
+    };
+  }
+
+  fs.mkdirSync(TEMP_DIR, { recursive: true });
+  const framePath = path.join(TEMP_DIR, `vision_${Date.now()}.jpg`);
+
+  try {
+    await runProcess('ffmpeg', [
+      '-y',
+      '-ss',
+      '2',
+      '-i',
+      params.videoPath,
+      '-frames:v',
+      '1',
+      '-vf',
+      'scale=768:-2',
+      '-q:v',
+      '4',
+      framePath,
+    ]);
+
+    if (!fs.existsSync(framePath)) {
+      return {
+        cropMode: 'center',
+        webcamRegion: params.fallbackWebcam,
+        reason: 'Önizleme karesi alınamadı — tam ekran (center) kullanıldı.',
+      };
+    }
+
+    const b64 = fs.readFileSync(framePath).toString('base64');
+    const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+
+    const prompt = `Look carefully at this 16:9 gaming/stream video frame.
+RULE:
+- Set hasCornerWebcamOverlay=true ONLY if you clearly see a REAL HUMAN streamer (face/person on camera, NOT a game character!) inside a corner/edge webcam box overlaid on top of the game/screen.
+- If hasCornerWebcamOverlay=true, return the EXACT tight normalized bounding box (0..1) of that webcam box: x (left), y (top), width, height.
+- If there is NO real human corner webcam overlay (pure gameplay, cutscene, game HUD, or full-screen camera), set hasCornerWebcamOverlay=false.`;
+
+    const models = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+    let rawJson = '';
+    for (let i = 0; i < models.length; i++) {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const res: any = await ai.interactions.create({
+          model: models[i],
+          input: [
+            {
+              type: 'user_input',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image', data: b64, mime_type: 'image/jpeg' },
+              ],
+            },
+          ],
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: VISION_SCHEMA,
+          },
+        } as never);
+        rawJson = res.output_text || '';
+        break;
+      } catch (err) {
+        if (i === models.length - 1) throw err;
+      }
+    }
+
+    const parsed = JSON.parse(rawJson) as {
+      hasCornerWebcamOverlay: boolean;
+      webcamBox: { x: number; y: number; width: number; height: number };
+      reason: string;
+    };
+
+    if (
+      parsed.hasCornerWebcamOverlay &&
+      parsed.webcamBox &&
+      parsed.webcamBox.width >= 0.08 &&
+      parsed.webcamBox.height >= 0.08 &&
+      parsed.webcamBox.width <= 0.55 &&
+      parsed.webcamBox.height <= 0.55
+    ) {
+      const b = parsed.webcamBox;
+      const w = Math.max(0.1, Math.min(0.55, b.width));
+      const h = Math.max(0.1, Math.min(0.55, b.height));
+      const x = Math.max(0, Math.min(1 - w, b.x));
+      const y = Math.max(0, Math.min(1 - h, b.y));
+      return {
+        cropMode: 'split',
+        webcamRegion: { preset: 'custom', x, y, width: w, height: h },
+        reason: `Yayıncı kamerası tespit edildi (${Math.round(x * 100)}%,${Math.round(y * 100)}% ${Math.round(w * 100)}x${Math.round(h * 100)}%): ${parsed.reason}`,
+      };
+    }
+
+    // No real streamer webcam visible -> full 9:16 stream content!
+    return {
+      cropMode: 'center',
+      webcamRegion: params.fallbackWebcam,
+      reason: `Yayıncı kamerası yok — tüm ekran yayın içeriği (9:16 tam ekran): ${parsed.reason}`,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return {
+      cropMode: 'center',
+      webcamRegion: params.fallbackWebcam,
+      reason: `Vision uyarısı (${msg.slice(0, 80)}) — boş üst kutu önlendi, tam ekran (center) kullanıldı.`,
+    };
+  } finally {
+    if (fs.existsSync(framePath)) fs.unlinkSync(framePath);
+  }
+}

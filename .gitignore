@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+tokens.json
+state.json
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+processed/*
+!processed/.gitkeep
+temp/*
+!temp/.gitkeep
+bin/
