@@ -40,12 +40,12 @@ on:
       privacy:
         description: 'YouTube Gizlilik'
         required: false
-        default: 'unlisted'
+        default: 'public'
         type: choice
         options:
-          - private
-          - unlisted
           - public
+          - unlisted
+          - private
 
   # 2) Zamanlanmış Otomasyon: Bilgisayar kapalıyken her 6 saatte bir çalışır
   schedule:
@@ -103,7 +103,7 @@ jobs:
           if [ -n "${{ inputs.video_url }}" ]; then
             UPLOAD_FLAG=""
             if [ "${{ inputs.auto_upload }}" = "true" ]; then
-              UPLOAD_FLAG="--upload --schedule --privacy ${{ inputs.privacy }}"
+              UPLOAD_FLAG="--upload --privacy ${{ inputs.privacy }}"
             fi
             npm run clip -- \
               --url "${{ inputs.video_url }}" \

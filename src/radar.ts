@@ -117,8 +117,8 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
         webcamPreset: ch.webcam || 'bottom-left',
         maxClips: ch.maxClips ?? 3,
         autoUpload: ch.autoUpload ?? false,
-        privacy: ch.privacy || 'unlisted',
-        scheduleUploads: ch.scheduleUploads ?? true,
+        privacy: ch.privacy || 'public',
+        scheduleUploads: ch.scheduleUploads ?? false,
         onProgress: (stage, msg, pct) => {
           console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
         },
@@ -143,8 +143,8 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
       webcamPreset: item.webcam || 'bottom-left',
       maxClips: item.maxClips ?? 3,
       autoUpload: item.autoUpload ?? false,
-      privacy: item.privacy || 'unlisted',
-      scheduleUploads: item.scheduleUploads ?? true,
+      privacy: item.privacy || 'public',
+      scheduleUploads: item.scheduleUploads ?? false,
       onProgress: (stage, msg, pct) => {
         console.log(`  [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
       },

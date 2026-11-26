@@ -141,7 +141,7 @@ export class YoutubeUploader implements SocialUploader {
     const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
 
     const isScheduled = Boolean(params.publishAtIso);
-    const privacy = isScheduled ? 'private' : params.privacy || 'private';
+    const privacy = isScheduled ? 'private' : params.privacy || 'public';
     const rawTags = [...(params.clip.hashtags || []), ...(params.extraTags || []), 'shorts'];
     const uniqueTags = Array.from(new Set(rawTags.map((t) => t.replace(/^#/, '').trim()).filter(Boolean)));
 
