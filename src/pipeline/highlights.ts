@@ -205,10 +205,14 @@ KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
 1. YAYIN AÇILIŞI, KAMERA/MİKROFON TESTİ, "HOŞ GELDİNİZ / SESİM GELİYOR MU" GİBİ GİRİŞ ANLARINI KESİNLİKLE SEÇME!
 2. Her klip mutlaka ${minClipSeconds} ile ${maxClipSeconds} saniye arasında olmalı (video kısaysa mevcut süreyi aşma).
 3. Klipler birbirleriyle çakışmamalı.
-4. Klibi tam cümle/olay başlangıcından 1-2 saniye önce başlat, tepki/kahkaha bittikten 1-2 saniye sonra bitir.
+4. İLK 1 SANİYE AKSİYON & LOOP KURALI: Klibi sakin boşluktan başlatma — tam aksiyon, şok tepki veya komik cümlenin başladığı andan (0.5 sn önce) başlat; tepki/kahkaha biter bitmez kes (ideal süre 18-35 saniye, böylece izlenme yüzdesi %100'ü aşar).
 5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
 6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText) ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
-7. YAYINCI SEO KURALI: Yayıncı adı biliniyorsa (${streamerName || 'varsa'}) başlıkta yayıncının adını doğal şekilde geçir (ör: "${streamerName || 'Elraenn'} ..." gibi) ve hashtags listesine mutlaka yayıncının adını + oyunun adını ekle.
+7. TÜRKİYE VİRAL BAŞLIK FORMÜLÜ & YAYINCI SEO: Başlık en fazla 55-65 karakter olsun, 0.5 saniyede okunsun ve şu 3 kanıtlanmış kalıptan birini kullansın:
+   - Tepki/Şok: "${streamerName || 'Elraenn'} Çıldırdı! 😱"
+   - Merak Boşluğu: "${streamerName || 'Rraenee'} Sonunda Bunu Beklemiyordu 👀"
+   - Efsane Replik: "${streamerName || 'Elraenn'}: \\"Kısa komik replik\\" 😂"
+   Hashtags listesine sadece en güçlü 3-4 etiketi koy (yayıncı adı + oyun adı + shorts).
 
 --- İZLEYİCİ ISI HARİTASI (EN ÇOK TEKRAR İZLENEN ANLAR) ---
 ${heatmapSummary}

@@ -2,7 +2,7 @@
   "language": "tr-TR",
   "maxClipsPerVideo": 1,
   "minClipSeconds": 18,
-  "maxClipSeconds": 45,
+  "maxClipSeconds": 35,
   "cropMode": "split",
   "webcamRegion": {
     "preset": "bottom-left",

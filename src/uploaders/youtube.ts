@@ -150,7 +150,7 @@ export class YoutubeUploader implements SocialUploader {
     const title = baseTitle.toLowerCase().includes('#shorts') ? baseTitle : `${baseTitle} #Shorts`;
 
     const hashtagLine = uniqueTags
-      .slice(0, 10)
+      .slice(0, 4)
       .map((t) => `#${t.replace(/\s+/g, '')}`)
       .join(' ');
     const description = `${params.clip.description}\n\n${hashtagLine}`.trim();
