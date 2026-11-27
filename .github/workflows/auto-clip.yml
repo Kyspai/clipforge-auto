@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       video_url:
-        description: 'YouTube / Twitch / Kick Video veya Yayın URL'
-        required: true
+        description: 'YouTube / Twitch / Kick Video URL (boş bırakırsan 7/24 Kanal Radarı çalışır)'
+        required: false
+        default: ''
         type: string
       crop_mode:
         description: '9:16 Kadraj Modu'
