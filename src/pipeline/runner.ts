@@ -138,10 +138,15 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
         scanWindows.push({ startSec: s, endSec: e });
       }
     } else {
-      const winLen = 180; // 3-minute slice per zone (~1 MB each!)
-      const anchors = [0.15, 0.45, 0.75];
-      for (const ratio of anchors) {
-        const s = Math.max(120, Math.floor(durationSec * ratio));
+      // Keep audio slices within the first 4–12 min on long VODs (past intros) so cloud runs finish in ~3-5 min instead of timing out seeking to minute 90+!
+      const winLen = 180; // 3-minute slice per zone
+      const starts = maxClips === 1
+        ? [Math.min(300, Math.max(120, Math.floor(durationSec * 0.15)))]
+        : [
+            Math.min(240, Math.max(120, Math.floor(durationSec * 0.15))),
+            Math.min(600, Math.max(360, Math.floor(durationSec * 0.35))),
+          ];
+      for (const s of starts) {
         const e = Math.min(durationSec, s + winLen);
         if (e - s >= 60) scanWindows.push({ startSec: s, endSec: e });
       }

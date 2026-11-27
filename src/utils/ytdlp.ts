@@ -137,6 +137,7 @@ export async function fetchRemoteSubtitles(
     await runProcess(bin, [
       ...BASE_YTDLP_ARGS,
       ...getCookieArgs(),
+      '--ignore-no-formats-error',
       '--skip-download',
       '--write-sub',
       '--write-auto-sub',
@@ -148,7 +149,8 @@ export async function fetchRemoteSubtitles(
       outTemplate,
       url,
     ]);
-  } catch {
+  } catch (err) {
+    onProgress?.(`Altyazı çekilemedi, ses taramasına geçiliyor: ${err instanceof Error ? err.message.slice(0, 120) : ''}`);
     return null;
   }
 
