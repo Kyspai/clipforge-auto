@@ -88,7 +88,7 @@ export async function extractAudioMp3(videoPath: string, outputMp3Path: string):
 }
 
 /**
- * Analyzes audio RMS energy in fixed windows using FFmpeg astats filter
+ * Analyzes audio RMS energy in fixed windows via 16-bit mono 8kHz PCM pipe
  * to detect yelling, laughing, hype reactions, and loud gaming moments.
  */
 export async function detectAudioPeaks(
@@ -96,32 +96,6 @@ export async function detectAudioPeaks(
   config: AudioAnalysisConfig
 ): Promise<AudioPeak[]> {
   const win = Math.max(1, config.windowSeconds);
-  // Output per-second-ish RMS and Peak levels via astats metadata
-  const { stderr } = await runProcess('ffmpeg', [
-    '-i',
-    videoPath,
-    '-vn',
-    '-af',
-    `asetnsamples=n=48000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-`,
-    '-f',
-    'null',
-    '-',
-  ]).catch(async () => {
-    // Fallback if ametadata to stdout fails on some builds: parse stderr via metadata print
-    return runProcess('ffmpeg', [
-      '-i',
-      videoPath,
-      '-vn',
-      '-af',
-      'astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level',
-      '-f',
-      'null',
-      '-',
-    ]);
-  });
-
-  // Also run a reliable cross-platform PCM RMS analyzer directly via FFmpeg pipe!
-  // Reading 16-bit mono 8kHz PCM samples gives exact RMS & Peak dB per window with zero regex fragility.
   return analyzePcmPeaks(videoPath, win, config.peakThresholdDb, config.topPeaksCount);
 }
 

@@ -1,8 +1,8 @@
 {
   "language": "tr-TR",
-  "maxClipsPerVideo": 0,
-  "minClipSeconds": 15,
-  "maxClipSeconds": 58,
+  "maxClipsPerVideo": 1,
+  "minClipSeconds": 18,
+  "maxClipSeconds": 45,
   "cropMode": "split",
   "webcamRegion": {
     "preset": "bottom-left",
@@ -30,7 +30,7 @@
   },
   "upload": {
     "autoUploadYoutube": false,
-    "youtubePrivacy": "private",
+    "youtubePrivacy": "public",
     "youtubeCategoryId": "20",
     "defaultTags": ["shorts", "gaming", "oyun", "komik", "yayın"]
   }

@@ -86,14 +86,6 @@ jobs:
           npm ci
           npm run build
 
-      - name: İşlenmiş Video Hafızasını Geri Yükle (state.json)
-        uses: actions/cache@v4
-        with:
-          path: state.json
-          key: clipforge-state-${{ github.run_id }}
-          restore-keys: |
-            clipforge-state-
-
       - name: Akıllı Bulut Klip & Yükleme Çalıştır (Tam Video İndirmeden)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

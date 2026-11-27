@@ -42,25 +42,38 @@ export async function transcribeAudio(
 
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response: any = await ai.interactions.create({
-      model: 'gemini-3.5-transcribe',
-      input: [
-        {
-          type: 'audio',
-          uri: uploaded.uri,
-          mime_type: uploaded.mimeType || 'audio/mp3',
-        },
-      ],
-      generation_config: {
-        transcription_config: {
-          language_codes: languageCode ? [languageCode] : [],
-          mode: {
-            type: 'verbatim',
-            timestamp_granularities: ['word'],
+    let response: any = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        response = await ai.interactions.create({
+          model: 'gemini-3.5-transcribe',
+          input: [
+            {
+              type: 'audio',
+              uri: uploaded.uri,
+              mime_type: uploaded.mimeType || 'audio/mp3',
+            },
+          ],
+          generation_config: {
+            transcription_config: {
+              language_codes: languageCode ? [languageCode] : [],
+              mode: {
+                type: 'verbatim',
+                timestamp_granularities: ['word'],
+              },
+            },
           },
-        },
-      },
-    } as never);
+        } as never);
+        break;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (attempt < 2 && /503|429|timeout|fetch failed|ECONNRESET/i.test(msg)) {
+          await new Promise((r) => setTimeout(r, (attempt + 1) * 3500));
+          continue;
+        }
+        throw err;
+      }
+    }
 
     const fullText: string = response.output_text || '';
     const words: WordTimestamp[] = [];

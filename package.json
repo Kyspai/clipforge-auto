@@ -11,6 +11,7 @@
     "ui": "node dist/src/cli.js ui",
     "auth:youtube": "node dist/src/cli.js auth:youtube",
     "setup:ytdlp": "node dist/src/cli.js setup:ytdlp",
+    "report": "node dist/scripts/daily-report.js",
     "test:smoke": "node dist/scripts/smoke-test.js"
   },
   "dependencies": {

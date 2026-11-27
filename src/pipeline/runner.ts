@@ -385,23 +385,36 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
               ...(streamerTag ? [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`] : []),
               ...config.upload.defaultTags,
             ];
-            const upRes = await youtubeUploader.upload({
-              videoPath: videoOut,
-              clip,
-              privacy,
-              publishAtIso,
-              categoryId: config.upload.youtubeCategoryId,
-              extraTags: mergedExtraTags,
-            });
-            rendered.uploaded = {
-              youtube: {
-                videoId: upRes.videoId,
-                url: upRes.url,
+            try {
+              const upRes = await youtubeUploader.upload({
+                videoPath: videoOut,
+                clip,
                 privacy,
-                uploadedAt: upRes.uploadedAt,
-              },
-            };
-            log('upload', `YouTube Shorts yüklendi: ${upRes.url}`, pctBase + 9);
+                publishAtIso,
+                categoryId: config.upload.youtubeCategoryId,
+                extraTags: mergedExtraTags,
+              });
+              rendered.uploaded = {
+                youtube: {
+                  videoId: upRes.videoId,
+                  url: upRes.url,
+                  privacy,
+                  uploadedAt: upRes.uploadedAt,
+                },
+              };
+              log('upload', `YouTube Shorts yüklendi: ${upRes.url}`, pctBase + 9);
+            } catch (upErr) {
+              const upMsg = upErr instanceof Error ? upErr.message : String(upErr);
+              if (/exceeded the number of videos|uploadLimitExceeded|quotaExceeded/i.test(upMsg)) {
+                log(
+                  'upload',
+                  `YouTube günlük yükleme/kota limiti dolu (${upMsg}). Klip output/ klasörüne yedeklendi; limit açılınca sonraki döngüde tekrar denenecek.`,
+                  pctBase + 9
+                );
+              } else {
+                throw upErr;
+              }
+            }
           } else {
             log('upload', 'YouTube OAuth bağlı değil — yükleme atlandı.', pctBase + 7);
           }
@@ -417,15 +430,20 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
       }
     }
 
-    markSourceProcessed(
-      url,
-      renderedClips.map((r) => r.clip.id)
-    );
-    if (meta.id) {
+    const anyUploadedOrLocal = !autoUpload || renderedClips.some((r) => Boolean(r.uploaded?.youtube));
+    if (anyUploadedOrLocal) {
       markSourceProcessed(
-        meta.id,
+        url,
         renderedClips.map((r) => r.clip.id)
       );
+      if (meta.id) {
+        markSourceProcessed(
+          meta.id,
+          renderedClips.map((r) => r.clip.id)
+        );
+      }
+    } else {
+      log('done', 'Yükleme limit nedeniyle ertelendiği için video işlendi olarak işaretlenmedi (sonraki turda tekrar denenecek).', 98);
     }
     log('done', `Tamamlandı! Tam video indirilmeden ${renderedClips.length} dikey klip üretildi.`, 100);
     return renderedClips;

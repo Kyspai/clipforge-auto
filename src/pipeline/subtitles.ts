@@ -54,6 +54,12 @@ export function generateKaraokeAss(params: {
     }
   }
 
+  // On Linux cloud runners, Windows fonts like "Arial Black" are unavailable; use installed bold-capable DejaVu Sans
+  const effectiveFont =
+    process.platform !== 'win32' && /arial|impact|segoe/i.test(config.fontName)
+      ? 'DejaVu Sans'
+      : config.fontName;
+
   const header = `[Script Info]
 Title: ClipForge Auto Subtitles
 ScriptType: v4.00+
@@ -64,8 +70,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,${config.fontName},${config.fontSize},${config.primaryColor},${config.highlightColor},${config.outlineColor},&H80000000,-1,0,0,0,100,100,1,0,1,${config.outlineWidth},3,2,60,60,${config.marginV},1
-Style: Hook,${config.fontName},58,&H00FFFFFF,&H0000E5FF,&H00000000,&HAA000000,-1,0,0,0,100,100,1,0,3,14,0,8,80,80,220,1
+Style: Default,${effectiveFont},${config.fontSize},${config.primaryColor},${config.highlightColor},${config.outlineColor},&H80000000,-1,0,0,0,100,100,1,0,1,${config.outlineWidth},3,2,60,60,${config.marginV},1
+Style: Hook,${effectiveFont},58,&H00FFFFFF,&H0000E5FF,&H00000000,&HAA000000,-1,0,0,0,100,100,1,0,3,14,0,8,80,80,220,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

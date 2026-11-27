@@ -70,7 +70,7 @@ export async function detectSmartCrop(params: {
     await runProcess('ffmpeg', [
       '-y',
       '-ss',
-      '2',
+      '4',
       '-i',
       params.videoPath,
       '-frames:v',
@@ -80,7 +80,22 @@ export async function detectSmartCrop(params: {
       '-q:v',
       '4',
       framePath,
-    ]);
+    ]).catch(() =>
+      runProcess('ffmpeg', [
+        '-y',
+        '-ss',
+        '0.5',
+        '-i',
+        params.videoPath,
+        '-frames:v',
+        '1',
+        '-vf',
+        'scale=768:-2',
+        '-q:v',
+        '4',
+        framePath,
+      ])
+    );
 
     if (!fs.existsSync(framePath)) {
       return {

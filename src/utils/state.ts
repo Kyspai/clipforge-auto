@@ -35,6 +35,9 @@ export function recordClip(rendered: RenderedClip): void {
   } else {
     state.clips.unshift(rendered);
   }
+  if (state.clips.length > 200) {
+    state.clips = state.clips.slice(0, 200);
+  }
   saveState(state);
 }
 
