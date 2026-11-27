@@ -116,6 +116,7 @@ export interface VideoProbeInfo {
 export interface PipelineOptions {
   sourcePath?: string;
   sourceUrl?: string;
+  streamerName?: string;
   cropMode?: CropMode;
   webcamPreset?: WebcamPreset;
   maxClips?: number;

@@ -54,7 +54,9 @@ on:
 jobs:
   clip-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    permissions:
+      contents: write
 
     steps:
       - name: Depoyu çek
@@ -112,8 +114,21 @@ jobs:
               --max "${{ inputs.max_clips }}" \
               $UPLOAD_FLAG
           else
-            echo "7/24 Kanal Radarı çalışıyor (sources.json)..."
-            npm run radar -- --max-videos 2
+            echo "7/24 Kanal Radarı çalışıyor (sources.json — her 6 saatte 1 video / 1 en viral Shorts)..."
+            npm run radar -- --max-videos 1
+          fi
+
+      - name: İşlenmiş Video Hafızasını GitHub'a Kalıcı Kaydet (state.json)
+        if: always()
+        run: |
+          if [ -f state.json ]; then
+            git config user.name "clipforge-bot"
+            git config user.email "clipforge-bot@users.noreply.github.com"
+            git add -f state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(state): update processed videos [skip ci]"
+              git push origin HEAD:main || true
+            fi
           fi
 
       - name: Üretilen Klipleri GitHub Artifact Olarak Yedekle

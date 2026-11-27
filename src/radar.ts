@@ -89,11 +89,19 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
   const state = loadState();
   let processedThisRun = 0;
 
-  // 1) Check monitored channels
-  for (const ch of sources.channels || []) {
+  // 1) Check monitored channels (rotate starting channel by 6-hour slot so all 6 streamers get equal airtime!)
+  const channels = sources.channels || [];
+  const rotationOffset = channels.length > 0 ? Math.floor(Date.now() / (6 * 3600 * 1000)) % channels.length : 0;
+  const orderedChannels =
+    channels.length > 0
+      ? [...channels.slice(rotationOffset), ...channels.slice(0, rotationOffset)]
+      : [];
+
+  for (const ch of orderedChannels) {
     if (!ch.channelUrl?.trim()) continue;
     if (processedThisRun >= maxNewVideosPerRun) break;
 
+    const cleanStreamerName = ch.label.replace(/\s*\(.*?\)\s*/g, '').trim();
     console.log(`\n[Radar] Kanal taranıyor: ${ch.label} (${ch.channelUrl})`);
     let latest: DiscoveredVideo[] = [];
     try {
@@ -113,9 +121,10 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
       console.log(`  [Yeni Video Bulundu!] ${vid.title} (${vid.url})`);
       await runPipeline({
         sourceUrl: vid.url,
+        streamerName: cleanStreamerName,
         cropMode: ch.mode || 'split',
         webcamPreset: ch.webcam || 'bottom-left',
-        maxClips: ch.maxClips ?? 3,
+        maxClips: ch.maxClips ?? 1,
         autoUpload: ch.autoUpload ?? false,
         privacy: ch.privacy || 'public',
         scheduleUploads: ch.scheduleUploads ?? false,

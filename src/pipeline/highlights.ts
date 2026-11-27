@@ -114,6 +114,18 @@ export interface SelectHighlightsParams {
   maxClips: number;
   minClipSeconds: number;
   maxClipSeconds: number;
+  streamerName?: string;
+  sourceTitle?: string;
+}
+
+const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğimin|orospu|piç|pic|yarrak|göt|gotunu|taşşak|pandik\w*|ananı|anani)\b/gi;
+
+function sanitizeTitleText(text: string): string {
+  return text
+    .replace(PROFANITY_REGEX, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([!?,.:;])/g, '$1')
+    .trim();
 }
 
 /**
@@ -124,7 +136,17 @@ export async function selectHighlightsHybrid(
   params: SelectHighlightsParams
 ): Promise<HighlightClip[]> {
   const { geminiApiKey } = getEnv();
-  const { transcript, audioPeaks, heatmapPeaks = [], durationSec, maxClips, minClipSeconds, maxClipSeconds } = params;
+  const {
+    transcript,
+    audioPeaks,
+    heatmapPeaks = [],
+    durationSec,
+    maxClips,
+    minClipSeconds,
+    maxClipSeconds,
+    streamerName,
+    sourceTitle,
+  } = params;
 
   if (!geminiApiKey) {
     return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
@@ -164,22 +186,29 @@ export async function selectHighlightsHybrid(
       ? `en fazla ${maxClips} adet EN KOMİK, EN KRİTİK veya EN VİRAL anı seçmek (sadece gerçekten kaliteli olanları seç, sayıyı doldurmak için zayıf an ekleme).`
       : `videodan çıkarılabilecek TÜM gerçekten komik, heyecanlı, izlenme/retention potansiyeli yüksek kaliteli anları seçmek (sabit bir sayı sınırı yok: 10 dakikalık videoda 6 harika an varsa 6'sını da seç, sadece 2 tane varsa 2'sini seç; sıkıcı veya sıradan anları kesinlikle alma, yalnızca viralityScore >= 72 olan güçlü anları döndür).`;
 
+  const streamerContext = streamerName
+    ? `Yayıncı / Kanal Adı: ${streamerName}${sourceTitle ? ` | Video Başlığı: ${sourceTitle}` : ''}`
+    : sourceTitle
+      ? `Video Başlığı: ${sourceTitle}`
+      : '';
+
   const prompt = `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
 
-Video Toplam Süresi: ${durationSec.toFixed(1)} saniye
+${streamerContext ? `${streamerContext}\n` : ''}Video Toplam Süresi: ${durationSec.toFixed(1)} saniye
 VİRAL PUANLAMA KRİTERLERİ (Toplam 100 Puan):
 - hookStrength (0-25): İlk 2 saniyede şok/merak/kahkaha ile kaydırmayı durduruyor mu?
 - humorOrShock (0-25): Gerçek bir kahkaha, rage, fail, beklenmedik oyun anı veya çarpıcı tepki var mı?
 - standaloneClarity (0-25): Yayının öncesini bilmeyen biri tek başına izleyip keyif alabilir mi?
 - retentionPacing (0-25): Sıkıcı boşluk olmadan sonuna kadar ve tekrar izletir mi?
 
-KESİN ELEME KURALLARI:
+KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
 1. YAYIN AÇILIŞI, KAMERA/MİKROFON TESTİ, "HOŞ GELDİNİZ / SESİM GELİYOR MU" GİBİ GİRİŞ ANLARINI KESİNLİKLE SEÇME!
 2. Her klip mutlaka ${minClipSeconds} ile ${maxClipSeconds} saniye arasında olmalı (video kısaysa mevcut süreyi aşma).
 3. Klipler birbirleriyle çakışmamalı.
 4. Klibi tam cümle/olay başlangıcından 1-2 saniye önce başlat, tepki/kahkaha bittikten 1-2 saniye sonra bitir.
 5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
-6. Başlık, kanca (hookText) ve açıklama doğal, enerjik ve akıcı Türkçe olsun.
+6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText) ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
+7. YAYINCI SEO KURALI: Yayıncı adı biliniyorsa (${streamerName || 'varsa'}) başlıkta yayıncının adını doğal şekilde geçir (ör: "${streamerName || 'Elraenn'} ..." gibi) ve hashtags listesine mutlaka yayıncının adını + oyunun adını ekle.
 
 --- İZLEYİCİ ISI HARİTASI (EN ÇOK TEKRAR İZLENEN ANLAR) ---
 ${heatmapSummary}
@@ -242,13 +271,16 @@ ${transcriptText}
         100,
         Math.max(0, c.viralityScore || hookStrength + humorOrShock + standaloneClarity + retentionPacing)
       );
+      const cleanTitle = sanitizeTitleText(c.title) || 'Efsane Yayın Anı!';
+      const cleanHook = sanitizeTitleText(c.hookText) || 'BU AN KAÇMAZ!';
+      const cleanDesc = sanitizeTitleText(c.description);
       return {
         id: crypto.randomBytes(5).toString('hex'),
         startSec: Math.round(startSec * 100) / 100,
         endSec: Math.round(endSec * 100) / 100,
-        title: c.title,
-        hookText: c.hookText,
-        description: c.description,
+        title: cleanTitle,
+        hookText: cleanHook,
+        description: cleanDesc,
         hashtags: (c.hashtags || []).map((t) => t.replace(/^#/, '').trim()).filter(Boolean),
         reason: c.reason,
         viralityScore: computedScore,

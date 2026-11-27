@@ -207,6 +207,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
 
   try {
     // 3. Hybrid AI Highlight Selection (Heatmap + Audio Peaks + Transcript)
+    const streamerName = (options.streamerName || meta.uploader || '').trim();
     log('highlights', 'En komik / viral kesitler seçiliyor (Hibrit AI)...', 62);
     const highlights = await selectHighlightsHybrid({
       transcript: transcript || { fullText: '', words: [] },
@@ -216,6 +217,8 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
       maxClips,
       minClipSeconds: config.minClipSeconds,
       maxClipSeconds: config.maxClipSeconds,
+      streamerName,
+      sourceTitle: meta.title,
     });
     log('highlights', `${highlights.length} adet yüksek potansiyelli klip seçildi.`, 68);
 
@@ -356,13 +359,34 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
               `YouTube Shorts'a yükleniyor${publishAtIso ? ` (Zamanlandı: ${publishAtIso})` : ''}: ${clip.title}`,
               pctBase + 7
             );
+            // Ensure streamer name is in title & tags for strong Turkish Shorts audience matching
+            const streamerTag = streamerName
+              .toLowerCase()
+              .replace(/ğ/g, 'g')
+              .replace(/ü/g, 'u')
+              .replace(/ş/g, 's')
+              .replace(/ı/g, 'i')
+              .replace(/ö/g, 'o')
+              .replace(/ç/g, 'c')
+              .replace(/[^a-z0-9]+/g, '');
+            if (
+              streamerName &&
+              !clip.title.toLowerCase().includes(streamerName.toLowerCase()) &&
+              clip.title.length + streamerName.length + 3 <= 82
+            ) {
+              clip.title = `${streamerName}: ${clip.title}`;
+            }
+            const mergedExtraTags = [
+              ...(streamerTag ? [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`] : []),
+              ...config.upload.defaultTags,
+            ];
             const upRes = await youtubeUploader.upload({
               videoPath: videoOut,
               clip,
               privacy,
               publishAtIso,
               categoryId: config.upload.youtubeCategoryId,
-              extraTags: config.upload.defaultTags,
+              extraTags: mergedExtraTags,
             });
             rendered.uploaded = {
               youtube: {
@@ -392,6 +416,12 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
       url,
       renderedClips.map((r) => r.clip.id)
     );
+    if (meta.id) {
+      markSourceProcessed(
+        meta.id,
+        renderedClips.map((r) => r.clip.id)
+      );
+    }
     log('done', `Tamamlandı! Tam video indirilmeden ${renderedClips.length} dikey klip üretildi.`, 100);
     return renderedClips;
   } finally {
