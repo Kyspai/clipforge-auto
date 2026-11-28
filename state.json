@@ -11,9 +11,59 @@
       "clipIds": [
         "22d2713648"
       ]
+    },
+    "https://www.youtube.com/watch?v=Xv2rmYef_34": {
+      "processedAt": "2026-11-28T15:58:46.197Z",
+      "clipIds": [
+        "9574b5a9e6"
+      ]
+    },
+    "Xv2rmYef_34": {
+      "processedAt": "2026-11-28T15:58:46.198Z",
+      "clipIds": [
+        "9574b5a9e6"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9574b5a9e6",
+        "startSec": 601,
+        "endSec": 620,
+        "title": "Elraenn'in Beklenmedik GTA 6 Tepkisi! 😱",
+        "hookText": "Böyle mi gireceğiz?!",
+        "description": "Elraenn GTA 6 oynarken binaya giriş şekline şaşkınlıkla tepki veriyor!",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "gta6",
+          "oyun"
+        ],
+        "reason": "Ses piklerinin ve yüksek şaşkınlık tepkisinin olduğu en eğlenceli an.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 21,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795881421084_1_elraenn-in-beklenmedik-gta-6-tepkisi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795881421084_1_elraenn-in-beklenmedik-gta-6-tepkisi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795881421084_1_elraenn-in-beklenmedik-gta-6-tepkisi.json",
+      "durationSec": 18,
+      "cropMode": "split",
+      "createdAt": "2026-11-28T15:58:44.626Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Y_JY_StSdQw",
+          "url": "https://youtube.com/shorts/Y_JY_StSdQw",
+          "privacy": "public",
+          "uploadedAt": "2026-11-28T15:58:46.195Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "22d2713648",
