@@ -1,4 +1,56 @@
 {
-  "processedSources": {},
-  "clips": []
+  "processedSources": {
+    "https://www.youtube.com/watch?v=2LfBgSPF7rs": {
+      "processedAt": "2026-11-28T11:43:35.940Z",
+      "clipIds": [
+        "22d2713648"
+      ]
+    },
+    "2LfBgSPF7rs": {
+      "processedAt": "2026-11-28T11:43:35.940Z",
+      "clipIds": [
+        "22d2713648"
+      ]
+    }
+  },
+  "clips": [
+    {
+      "clip": {
+        "id": "22d2713648",
+        "startSec": 433,
+        "endSec": 457,
+        "title": "Cordiseps: \"Hazır Mısın Pişman Olmaya?\" 😂",
+        "hookText": "Telefonu kontrol et dedi 👀",
+        "description": "Barıştık derken gelen beklenmedik telefon sürprizi ve olay tepki!",
+        "hashtags": [
+          "cordiseps",
+          "eightbornv",
+          "gtarp",
+          "shorts"
+        ],
+        "reason": "Barışma anının hemen ardından gelen tehditkar soru ve telefona bakıldığında yaşanan yüksek ses pikli şok tepki çok akıcı bir komedi anı oluşturuyor.",
+        "viralityScore": 85,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 20,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795866094052_1_cordiseps-hazir-misin-pisman-olmaya.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795866094052_1_cordiseps-hazir-misin-pisman-olmaya.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795866094052_1_cordiseps-hazir-misin-pisman-olmaya.json",
+      "durationSec": 21.31,
+      "cropMode": "center",
+      "createdAt": "2026-11-28T11:43:34.485Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "DLzi25aA5hk",
+          "url": "https://youtube.com/shorts/DLzi25aA5hk",
+          "privacy": "public",
+          "uploadedAt": "2026-11-28T11:43:35.938Z"
+        }
+      }
+    }
+  ]
 }
