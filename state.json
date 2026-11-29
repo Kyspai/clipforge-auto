@@ -35,9 +35,59 @@
       "clipIds": [
         "8dee29a5f2"
       ]
+    },
+    "https://www.youtube.com/watch?v=rzbier2azuM": {
+      "processedAt": "2026-11-29T15:43:44.091Z",
+      "clipIds": [
+        "4a915b0e3d"
+      ]
+    },
+    "rzbier2azuM": {
+      "processedAt": "2026-11-29T15:43:44.091Z",
+      "clipIds": [
+        "4a915b0e3d"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4a915b0e3d",
+        "startSec": 380,
+        "endSec": 404,
+        "title": "Holmes Beklemediği Anda Şoke Oldu! 👀",
+        "hookText": "Ana sinirli robot!",
+        "description": "Holmes oynarken beklenmedik olaylar karşısında şaşkınlığını gizleyemiyor! En komik anlar için takip etmeyi unutmayın.",
+        "hashtags": [
+          "shorts",
+          "holmes",
+          "dispatch",
+          "gaming"
+        ],
+        "reason": "Ses piklerinin ve yüksek tepkinin olduğu, oyunun en eğlenceli ve şaşırtıcı anlarından biri.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 21,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795966882890_1_holmes-beklemedigi-anda-soke-oldu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795966882890_1_holmes-beklemedigi-anda-soke-oldu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795966882890_1_holmes-beklemedigi-anda-soke-oldu.json",
+      "durationSec": 24,
+      "cropMode": "split",
+      "createdAt": "2026-11-29T15:43:42.663Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "spzJjAWtX-Y",
+          "url": "https://youtube.com/shorts/spzJjAWtX-Y",
+          "privacy": "public",
+          "uploadedAt": "2026-11-29T15:43:44.088Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "8dee29a5f2",
