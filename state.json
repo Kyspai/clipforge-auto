@@ -23,9 +23,59 @@
       "clipIds": [
         "9574b5a9e6"
       ]
+    },
+    "https://www.youtube.com/watch?v=ZCJHhzFzxqg": {
+      "processedAt": "2026-11-29T11:47:23.159Z",
+      "clipIds": [
+        "8dee29a5f2"
+      ]
+    },
+    "ZCJHhzFzxqg": {
+      "processedAt": "2026-11-29T11:47:23.159Z",
+      "clipIds": [
+        "8dee29a5f2"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "8dee29a5f2",
+        "startSec": 654,
+        "endSec": 685,
+        "title": "Hype Dans Videomuz İfşa mı Oldu? 😱",
+        "hookText": "Dans videolarımız ifşa oldu!",
+        "description": "Hype yayında sosyal medyaya düşen dans videolarını görünce şoke oluyor! GTA 6 komik anlar.",
+        "hashtags": [
+          "hype",
+          "gta6",
+          "shorts",
+          "komik"
+        ],
+        "reason": "Yayıncının dans videolarının başkasının eline geçmesiyle yaşadığı panik ve şok anı son derece eğlenceli.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 22,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795952692277_1_hype-dans-videomuz-i-fsa-mi-oldu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795952692277_1_hype-dans-videomuz-i-fsa-mi-oldu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795952692277_1_hype-dans-videomuz-i-fsa-mi-oldu.json",
+      "durationSec": 31.01,
+      "cropMode": "center",
+      "createdAt": "2026-11-29T11:47:21.830Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "QrKIvYtQEZQ",
+          "url": "https://youtube.com/shorts/QrKIvYtQEZQ",
+          "privacy": "public",
+          "uploadedAt": "2026-11-29T11:47:23.157Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9574b5a9e6",
