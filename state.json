@@ -47,9 +47,59 @@
       "clipIds": [
         "4a915b0e3d"
       ]
+    },
+    "https://www.youtube.com/watch?v=HPhLAyFfXCY": {
+      "processedAt": "2026-11-29T18:43:57.814Z",
+      "clipIds": [
+        "9daee60c52"
+      ]
+    },
+    "HPhLAyFfXCY": {
+      "processedAt": "2026-11-29T18:43:57.814Z",
+      "clipIds": [
+        "9daee60c52"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9daee60c52",
+        "startSec": 2638,
+        "endSec": 2665,
+        "title": "Cordiseps Aracı Hurdaya Çıkardı! 😱",
+        "hookText": "Ananı! Araba uçtu!",
+        "description": "Rob Run oynarken yapılan efsane kazadan sonra polisle yaşanan komik anlar! Daha fazlası için abone olmayı unutmayın.",
+        "hashtags": [
+          "shorts",
+          "cordiseps",
+          "robrun",
+          "oyun"
+        ],
+        "reason": "Yüksek ses piki ve %59 tekrar izlenme oranı ile tam bir viral kaza ve komedi anı.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795977725289_1_cordiseps-araci-hurdaya-cikardi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795977725289_1_cordiseps-araci-hurdaya-cikardi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1795977725289_1_cordiseps-araci-hurdaya-cikardi.json",
+      "durationSec": 27,
+      "cropMode": "split",
+      "createdAt": "2026-11-29T18:43:56.329Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "WKtU5NtiosQ",
+          "url": "https://youtube.com/shorts/WKtU5NtiosQ",
+          "privacy": "public",
+          "uploadedAt": "2026-11-29T18:43:57.812Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4a915b0e3d",
