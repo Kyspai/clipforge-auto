@@ -71,9 +71,59 @@
       "clipIds": [
         "de58949f3a"
       ]
+    },
+    "https://www.youtube.com/watch?v=cZWMYRlCRI0": {
+      "processedAt": "2026-11-30T16:02:44.676Z",
+      "clipIds": [
+        "820e67f77d"
+      ]
+    },
+    "cZWMYRlCRI0": {
+      "processedAt": "2026-11-30T16:02:44.676Z",
+      "clipIds": [
+        "820e67f77d"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "820e67f77d",
+        "startSec": 376,
+        "endSec": 403,
+        "title": "Ebonivon: \"Bu İş Çok Şüpheli, Araştırılsın!\" 😂",
+        "hookText": "Firavun Bizi Kandırıyor mu?!",
+        "description": "Ebonivon piramit yaparken taşların dizilişinden şüphelenip arkadaşını sorguya çekiyor! Sizce de bu işte bir tuhaflık yok mu?",
+        "hashtags": [
+          "ebonivon",
+          "howtheybuiltthepyramids",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Ses piklerinin zirve yaptığı bu anda Ebonivon'un piramit mantığını sorgulayıp arkadaşının bilgisinden şüphelenmesi komik ve akıcı bir diyalog oluşturuyor.",
+        "viralityScore": 84,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 22,
+          "standaloneClarity": 21,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796054222965_1_ebonivon-bu-i-s-cok-supheli-arastirilsin.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796054222965_1_ebonivon-bu-i-s-cok-supheli-arastirilsin.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796054222965_1_ebonivon-bu-i-s-cok-supheli-arastirilsin.json",
+      "durationSec": 25,
+      "cropMode": "split",
+      "createdAt": "2026-11-30T16:02:42.956Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "0zyMbs6EtxI",
+          "url": "https://youtube.com/shorts/0zyMbs6EtxI",
+          "privacy": "public",
+          "uploadedAt": "2026-11-30T16:02:44.674Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "de58949f3a",
