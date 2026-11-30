@@ -59,9 +59,59 @@
       "clipIds": [
         "9daee60c52"
       ]
+    },
+    "https://www.youtube.com/watch?v=fftaTcaQGyE": {
+      "processedAt": "2026-11-30T12:02:02.722Z",
+      "clipIds": [
+        "de58949f3a"
+      ]
+    },
+    "fftaTcaQGyE": {
+      "processedAt": "2026-11-30T12:02:02.722Z",
+      "clipIds": [
+        "de58949f3a"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "de58949f3a",
+        "startSec": 5930,
+        "endSec": 5955,
+        "title": "Rraenee Hayatının Şokunu Yaşadı! 😱",
+        "hookText": "PARALAR SİLİNDİ!",
+        "description": "Rraenee ve ekibi oyun oynarken paraların bir anda yok olmasıyla neye uğradığını şaşırdı!",
+        "hashtags": [
+          "shorts",
+          "rraenee",
+          "hirsizpolis",
+          "komik"
+        ],
+        "reason": "Paraların birden kaybolmasıyla yaşanan şok ve panik anı hem çok komik hem de izleyiciyi ekran başından ayırmayacak kadar yüksek bir şok barındırıyor.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796039986511_1_rraenee-hayatinin-sokunu-yasadi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796039986511_1_rraenee-hayatinin-sokunu-yasadi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796039986511_1_rraenee-hayatinin-sokunu-yasadi.json",
+      "durationSec": 25.01,
+      "cropMode": "split",
+      "createdAt": "2026-11-30T12:02:00.744Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "UudZK8RBMwo",
+          "url": "https://youtube.com/shorts/UudZK8RBMwo",
+          "privacy": "public",
+          "uploadedAt": "2026-11-30T12:02:02.720Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9daee60c52",
