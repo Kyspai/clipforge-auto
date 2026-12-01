@@ -308,9 +308,9 @@ export async function downloadAudioOnly(
     ]);
     return outMp3;
   } catch {
-    options?.onProgress?.('Doğrudan ses kesiti 403 verdi, yt-dlp --download-sections yedeği kullanılıyor...');
+    options?.onProgress?.('Doğrudan ses kesiti 403/zaman aşımı verdi, yt-dlp --download-sections yedeği kullanılıyor...');
     const outTpl = outMp3.replace(/\.mp3$/i, '.%(ext)s');
-    await runProcess(bin, [
+    const dlArgs = [
       ...DIRECT_URL_ARGS,
       ...getCookieArgs(),
       '-f',
@@ -323,7 +323,19 @@ export async function downloadAudioOnly(
       '-o',
       outTpl,
       url,
-    ]);
+    ];
+    try {
+      await runProcess(bin, dlArgs);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/timed out|ECONNRESET|code 146|403/i.test(msg)) {
+        options?.onProgress?.('Anlık ağ zaman aşımı — 5 sn sonra tekrar deneniyor...');
+        await new Promise((r) => setTimeout(r, 5000));
+        await runProcess(bin, dlArgs);
+      } else {
+        throw err;
+      }
+    }
     if (!fs.existsSync(outMp3)) {
       throw new Error(`Ses kesiti indirilemedi: ${outMp3}`);
     }
@@ -418,7 +430,7 @@ export async function downloadVideoSection(params: {
     }
   } catch {
     params.onProgress?.('Doğrudan FFmpeg akışı engellendi, yt-dlp --download-sections ile indiriliyor...');
-    await runProcess(bin, [
+    const dlArgs = [
       ...DIRECT_URL_ARGS,
       ...getCookieArgs(),
       '-f',
@@ -430,7 +442,19 @@ export async function downloadVideoSection(params: {
       '-o',
       params.outPath,
       params.url,
-    ]);
+    ];
+    try {
+      await runProcess(bin, dlArgs);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/timed out|ECONNRESET|code 146|403/i.test(msg)) {
+        params.onProgress?.('Kesit indirmede anlık ağ zaman aşımı — 5 sn sonra tekrar deneniyor...');
+        await new Promise((r) => setTimeout(r, 5000));
+        await runProcess(bin, dlArgs);
+      } else {
+        throw err;
+      }
+    }
   }
 
   if (!fs.existsSync(params.outPath)) {
