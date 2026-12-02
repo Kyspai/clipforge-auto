@@ -83,9 +83,59 @@
       "clipIds": [
         "820e67f77d"
       ]
+    },
+    "https://www.youtube.com/watch?v=7UxWQjiGZi8": {
+      "processedAt": "2026-12-02T21:17:31.109Z",
+      "clipIds": [
+        "5c1dcae85c"
+      ]
+    },
+    "7UxWQjiGZi8": {
+      "processedAt": "2026-12-02T21:17:31.110Z",
+      "clipIds": [
+        "5c1dcae85c"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "5c1dcae85c",
+        "startSec": 332,
+        "endSec": 360,
+        "title": "Elraenn'in Bacakları Koptu! 😱",
+        "hookText": "Bacaklarım koptu mu!",
+        "description": "Elraenn oyunda bacaklarını kaptırınca neye uğradığını şaşırdı!",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "gnomes",
+          "oyun"
+        ],
+        "reason": "Yayıncının ani panik ve şok tepkisi izleyiciyi ilk saniyede yakalıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796246063211_1_elraenn-in-bacaklari-koptu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796246063211_1_elraenn-in-bacaklari-koptu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796246063211_1_elraenn-in-bacaklari-koptu.json",
+      "durationSec": 28,
+      "cropMode": "split",
+      "createdAt": "2026-12-02T21:17:29.200Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "OCz995CAEGM",
+          "url": "https://youtube.com/shorts/OCz995CAEGM",
+          "privacy": "public",
+          "uploadedAt": "2026-12-02T21:17:31.107Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "820e67f77d",
