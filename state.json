@@ -107,9 +107,59 @@
       "clipIds": [
         "dcbcfc4d0e"
       ]
+    },
+    "https://www.youtube.com/watch?v=dsUd_2ffSuY": {
+      "processedAt": "2026-12-03T16:59:47.160Z",
+      "clipIds": [
+        "63df3da421"
+      ]
+    },
+    "dsUd_2ffSuY": {
+      "processedAt": "2026-12-03T16:59:47.160Z",
+      "clipIds": [
+        "63df3da421"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "63df3da421",
+        "startSec": 716,
+        "endSec": 740,
+        "title": "Hype Hızlı ve Öfkeli Arabasını Buluyor! 😱",
+        "hookText": "HIZLI VE ÖFKELİ ARABASI!",
+        "description": "Hype, oyunun en efsanevi arabasını bulduğu an! Sakın kaçırmayın.",
+        "hashtags": [
+          "shorts",
+          "gta6",
+          "hype",
+          "oyun"
+        ],
+        "reason": "Hızlı ve Öfkeli referansıyla izleyicide büyük merak uyandıran ve eğlenceli olan en net viral an.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 20,
+          "standaloneClarity": 24,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796317047111_1_hype-hizli-ve-ofkeli-arabasini-buluyor.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796317047111_1_hype-hizli-ve-ofkeli-arabasini-buluyor.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796317047111_1_hype-hizli-ve-ofkeli-arabasini-buluyor.json",
+      "durationSec": 18.46,
+      "cropMode": "split",
+      "createdAt": "2026-12-03T16:59:45.737Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "y15_IK7Fk2Y",
+          "url": "https://youtube.com/shorts/y15_IK7Fk2Y",
+          "privacy": "public",
+          "uploadedAt": "2026-12-03T16:59:47.158Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "dcbcfc4d0e",
