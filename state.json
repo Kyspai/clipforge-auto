@@ -95,9 +95,59 @@
       "clipIds": [
         "5c1dcae85c"
       ]
+    },
+    "https://www.youtube.com/watch?v=wQKRHGHHZrM": {
+      "processedAt": "2026-12-03T13:17:14.703Z",
+      "clipIds": [
+        "dcbcfc4d0e"
+      ]
+    },
+    "wQKRHGHHZrM": {
+      "processedAt": "2026-12-03T13:17:14.704Z",
+      "clipIds": [
+        "dcbcfc4d0e"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "dcbcfc4d0e",
+        "startSec": 515,
+        "endSec": 535,
+        "title": "Ebonivon Koltuğu Böyle Değerlendirdi! 😂",
+        "hookText": "Çalışmıyor! Oh be!",
+        "description": "Ebonivon'un oyun içindeki eğlenceli ve şaşkın anları!",
+        "hashtags": [
+          "shorts",
+          "ebonivon",
+          "playrooms",
+          "komik"
+        ],
+        "reason": "Yayıncının ani tepkisi ve kendi kendine komik konuşması viral potansiyel taşıyor.",
+        "viralityScore": 84,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 20,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796303708301_1_ebonivon-koltugu-boyle-degerlendirdi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796303708301_1_ebonivon-koltugu-boyle-degerlendirdi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796303708301_1_ebonivon-koltugu-boyle-degerlendirdi.json",
+      "durationSec": 20.01,
+      "cropMode": "center",
+      "createdAt": "2026-12-03T13:17:13.000Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "CH5MXtzc8mQ",
+          "url": "https://youtube.com/shorts/CH5MXtzc8mQ",
+          "privacy": "public",
+          "uploadedAt": "2026-12-03T13:17:14.700Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "5c1dcae85c",
