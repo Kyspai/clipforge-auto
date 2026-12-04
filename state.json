@@ -131,9 +131,59 @@
       "clipIds": [
         "f9a8746ade"
       ]
+    },
+    "https://www.youtube.com/watch?v=33uAQFmRIaA": {
+      "processedAt": "2026-12-04T16:05:04.567Z",
+      "clipIds": [
+        "08315a749d"
+      ]
+    },
+    "33uAQFmRIaA": {
+      "processedAt": "2026-12-04T16:05:04.567Z",
+      "clipIds": [
+        "08315a749d"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "08315a749d",
+        "startSec": 6605,
+        "endSec": 6635,
+        "title": "Rraenee Oyunda Sınırları Zorluyor! 😂",
+        "hookText": "Mevzu Finito!",
+        "description": "Rraenee oyunun final anlarında komik anlar yaşıyor ve izleyicileri kahkahaya boğuyor.",
+        "hashtags": [
+          "shorts",
+          "rraenee",
+          "playrooms",
+          "gaming"
+        ],
+        "reason": "Yüksek tekrar izlenme oranı ve ani ses pikleriyle izleyicinin dikkatini anında çeken eğlenceli bir final anı.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796400052239_1_rraenee-oyunda-sinirlari-zorluyor.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796400052239_1_rraenee-oyunda-sinirlari-zorluyor.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796400052239_1_rraenee-oyunda-sinirlari-zorluyor.json",
+      "durationSec": 30.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-04T16:05:02.043Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "DXKgBN0JKrc",
+          "url": "https://youtube.com/shorts/DXKgBN0JKrc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-04T16:05:04.564Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "f9a8746ade",
