@@ -143,9 +143,59 @@
       "clipIds": [
         "08315a749d"
       ]
+    },
+    "https://www.youtube.com/watch?v=TR_AazpAYts": {
+      "processedAt": "2026-12-04T18:58:01.504Z",
+      "clipIds": [
+        "fd5d21ccdb"
+      ]
+    },
+    "TR_AazpAYts": {
+      "processedAt": "2026-12-04T18:58:01.504Z",
+      "clipIds": [
+        "fd5d21ccdb"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "fd5d21ccdb",
+        "startSec": 356,
+        "endSec": 377,
+        "title": "Ebonivon Bunu Hiç Beklemiyordu! 😱",
+        "hookText": "ÜSTÜNE BİNİNCE OLANLAR!",
+        "description": "Ebonivon Dark Pals oynarken masumca eğlenmeye çalışıyor ama işler bir anda kontrolden çıkıyor! 😂 Sence oyunun en absürt sahnesi hangisi? Yorumlara yaz!",
+        "hashtags": [
+          "ebonivon",
+          "darkpals",
+          "korkuoyunu",
+          "shorts"
+        ],
+        "reason": "Videodaki en yüksek ses piklerinin arka arkaya geldiği, ani tepki ve kaotik eğlence dolu en dinamik an.",
+        "viralityScore": 83,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 19,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796410572673_1_ebonivon-bunu-hic-beklemiyordu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796410572673_1_ebonivon-bunu-hic-beklemiyordu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796410572673_1_ebonivon-bunu-hic-beklemiyordu.json",
+      "durationSec": 21.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-04T18:57:59.832Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "4IphhJHrzGc",
+          "url": "https://youtube.com/shorts/4IphhJHrzGc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-04T18:58:01.502Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "08315a749d",
