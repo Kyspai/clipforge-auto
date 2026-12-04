@@ -119,9 +119,59 @@
       "clipIds": [
         "63df3da421"
       ]
+    },
+    "https://www.youtube.com/watch?v=z7hQn6gYWLM": {
+      "processedAt": "2026-12-04T11:58:17.894Z",
+      "clipIds": [
+        "f9a8746ade"
+      ]
+    },
+    "z7hQn6gYWLM": {
+      "processedAt": "2026-12-04T11:58:17.895Z",
+      "clipIds": [
+        "f9a8746ade"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "f9a8746ade",
+        "startSec": 405,
+        "endSec": 438,
+        "title": "Elraenn: \"Ne Açık Bıraktınız Siz?!\" 😂",
+        "hookText": "Arkada Ne Oluyor?!",
+        "description": "Elraenn GTA 6'da karakterinin yanına gidince arka plandaki seslere ve ilişki barının düştüğünü görünce şok oluyor!",
+        "hashtags": [
+          "elraenn",
+          "gta6",
+          "gtavi",
+          "shorts"
+        ],
+        "reason": "Yüksek ses pikleriyle desteklenen, arkadaki beklenmedik seslere verilen ani tepki ve ekibin gizlice karakterlerin arasını bozduğunun ortaya çıkması oldukça eğlenceli bir an oluşturuyor.",
+        "viralityScore": 80,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 19,
+          "retentionPacing": 20
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796385377829_1_elraenn-ne-acik-biraktiniz-siz.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796385377829_1_elraenn-ne-acik-biraktiniz-siz.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796385377829_1_elraenn-ne-acik-biraktiniz-siz.json",
+      "durationSec": 32.19,
+      "cropMode": "split",
+      "createdAt": "2026-12-04T11:58:16.587Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "RJn80YyIzFc",
+          "url": "https://youtube.com/shorts/RJn80YyIzFc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-04T11:58:17.893Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "63df3da421",
