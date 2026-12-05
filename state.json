@@ -167,9 +167,59 @@
       "clipIds": [
         "6c559abbf9"
       ]
+    },
+    "https://www.youtube.com/watch?v=sT6Z8yIrD9I": {
+      "processedAt": "2026-12-05T15:42:07.092Z",
+      "clipIds": [
+        "fef199f8a7"
+      ]
+    },
+    "sT6Z8yIrD9I": {
+      "processedAt": "2026-12-05T15:42:07.093Z",
+      "clipIds": [
+        "fef199f8a7"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "fef199f8a7",
+        "startSec": 516,
+        "endSec": 536,
+        "title": "Holmes: Iron Man'in fakir hali 😂",
+        "hookText": "Demir Adam'ın Fakir Hali",
+        "description": "Holmes'tan efsane Iron Man benzetmesi! İzlemeden geçme.",
+        "hashtags": [
+          "shorts",
+          "holmes",
+          "dispatch",
+          "komik"
+        ],
+        "reason": "Yayıncının Iron Man'e yaptığı beklenmedik komik benzetme ve izleyicide bıraktığı şok etkisi.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796485227708_1_iron-man-in-fakir-hali.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796485227708_1_iron-man-in-fakir-hali.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796485227708_1_iron-man-in-fakir-hali.json",
+      "durationSec": 15.51,
+      "cropMode": "split",
+      "createdAt": "2026-12-05T15:42:05.124Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "j4HCgq4Q3hU",
+          "url": "https://youtube.com/shorts/j4HCgq4Q3hU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-05T15:42:07.090Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "6c559abbf9",
