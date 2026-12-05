@@ -155,9 +155,53 @@
       "clipIds": [
         "fd5d21ccdb"
       ]
+    },
+    "https://www.youtube.com/watch?v=cL1x1yrh4fs": {
+      "processedAt": "2026-12-05T11:48:21.947Z",
+      "clipIds": [
+        "6c559abbf9"
+      ]
+    },
+    "cL1x1yrh4fs": {
+      "processedAt": "2026-12-05T11:48:21.948Z",
+      "clipIds": [
+        "6c559abbf9"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "6c559abbf9",
+        "startSec": 369,
+        "endSec": 399,
+        "title": "Hype: Efsane Yayın Anı #1",
+        "hookText": "BU AN KAÇMAZ!",
+        "description": "Yayındaki en yüksek tepkili anlardan biri otomatik olarak kırpıldı.",
+        "hashtags": [
+          "shorts",
+          "gaming",
+          "oyun",
+          "yayın"
+        ],
+        "reason": "Ses enerjisi piki tespit edildi (-22.8 dB RMS).",
+        "viralityScore": 75
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796471217755_1_efsane-yayin-ani-1.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796471217755_1_efsane-yayin-ani-1.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796471217755_1_efsane-yayin-ani-1.json",
+      "durationSec": 30.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-05T11:48:19.342Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "ehVHkHrLjVc",
+          "url": "https://youtube.com/shorts/ehVHkHrLjVc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-05T11:48:21.946Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "fd5d21ccdb",
