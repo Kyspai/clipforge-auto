@@ -179,9 +179,59 @@
       "clipIds": [
         "fef199f8a7"
       ]
+    },
+    "https://www.youtube.com/watch?v=8R48tgbmhjo": {
+      "processedAt": "2026-12-05T18:46:13.106Z",
+      "clipIds": [
+        "efd826bafe"
+      ]
+    },
+    "8R48tgbmhjo": {
+      "processedAt": "2026-12-05T18:46:13.107Z",
+      "clipIds": [
+        "efd826bafe"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "efd826bafe",
+        "startSec": 360,
+        "endSec": 385,
+        "title": "Cordiseps: \"1000 Dolar Yatırıp 700 Dolar Kazandık\" 😂",
+        "hookText": "Efsane Yatırım Hesabı 😂",
+        "description": "Matematik sıfır çıkınca ortaya çıkan o efsane ticaret zekası! Sizce bu işten kim karlı çıktı? Yorumlara yazın!",
+        "hashtags": [
+          "cordiseps",
+          "eightbornv",
+          "gtarp",
+          "shorts"
+        ],
+        "reason": "1000 dolar yatırıp 700 dolar kazanmayı kar sanmaları ve üzerine gelen Matematiko şakası bağlam gerektirmeden tek başına çok komik bir an oluşturuyor.",
+        "viralityScore": 79,
+        "scoreBreakdown": {
+          "hookStrength": 18,
+          "humorOrShock": 20,
+          "standaloneClarity": 22,
+          "retentionPacing": 19
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796496316750_1_cordiseps-1000-dolar-yatirip-700-dolar-kazandik.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796496316750_1_cordiseps-1000-dolar-yatirip-700-dolar-kazandik.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796496316750_1_cordiseps-1000-dolar-yatirip-700-dolar-kazandik.json",
+      "durationSec": 20.47,
+      "cropMode": "center",
+      "createdAt": "2026-12-05T18:46:11.238Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "vTbMj-1JeNI",
+          "url": "https://youtube.com/shorts/vTbMj-1JeNI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-05T18:46:13.104Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "fef199f8a7",
