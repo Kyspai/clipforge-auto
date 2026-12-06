@@ -77,6 +77,30 @@
       "scheduleUploads": false,
       "privacy": "public",
       "checkLatestCount": 2
+    },
+    {
+      "label": "Eray",
+      "channelUrl": "https://www.youtube.com/@erayozkenar/videos",
+      "kickSlug": "eray",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "wtcN",
+      "channelUrl": "https://www.youtube.com/@wtcNFerit/videos",
+      "kickSlug": "wtcn",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
     }
   ],
   "urls": []

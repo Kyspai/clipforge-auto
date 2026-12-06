@@ -68,7 +68,7 @@ async function main() {
   }
 
   // Self-optimizing streamer weights: compute average views per streamer (only matured videos >= 50 views)
-  const knownStreamers = ['elraenn', 'rraenee', 'ebonivon', 'hype', 'holmes', 'cordiseps'];
+  const knownStreamers = ['elraenn', 'rraenee', 'ebonivon', 'hype', 'holmes', 'cordiseps', 'eray', 'wtcn'];
   const perStreamer: Record<string, number[]> = {};
   for (const s of stats) {
     if (s.views < 50) continue;
