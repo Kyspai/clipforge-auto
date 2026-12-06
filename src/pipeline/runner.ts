@@ -580,14 +580,16 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
       log('transcribe', `${transcript.words.length} kelime zaman damgasıyla çözümlendi.`, 58);
     }
 
+    const streamerName = (options.streamerName || '').trim();
     log('highlights', 'En komik ve kritik anlar seçiliyor (Hibrit AI)...', 65);
     const highlights = await selectHighlightsHybrid({
       transcript,
       audioPeaks,
       durationSec: probe.durationSec,
       maxClips,
-      minClipSeconds: config.minClipSeconds,
+      minClipSeconds: Math.min(config.minClipSeconds, Math.max(10, Math.floor(probe.durationSec - 1))),
       maxClipSeconds: config.maxClipSeconds,
+      streamerName,
     });
     log('highlights', `${highlights.length} adet klip adayı belirlendi.`, 72);
 
@@ -600,9 +602,14 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
       const metaOut = path.join(OUTPUT_DIR, `${baseName}.json`);
 
       const pctBase = 72 + Math.round((i / Math.max(1, highlights.length)) * 22);
+      const smart = await detectSmartCrop({
+        videoPath: workingSourcePath,
+        requestedMode: cropMode,
+        fallbackWebcam: webcamRegion,
+      });
       log(
         'render',
-        `Klip ${i + 1}/${highlights.length} işleniyor (${clip.startSec}s–${clip.endSec}s): ${clip.title}`,
+        `Klip ${i + 1}/${highlights.length} (${clip.startSec}s–${clip.endSec}s) | ${smart.reason}`,
         pctBase
       );
 
@@ -614,6 +621,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
           clipStartSec: clip.startSec,
           clipEndSec: clip.endSec,
           hookText: clip.hookText,
+          outroCta: clip.outroCta,
           config: config.subtitles,
           outputPath: assOut,
         });
@@ -625,8 +633,8 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
         startSec: clip.startSec,
         endSec: clip.endSec,
         probe,
-        cropMode,
-        webcamRegion,
+        cropMode: smart.cropMode,
+        webcamRegion: smart.webcamRegion,
         assSubtitlePath: subtitlePath,
       });
 
@@ -636,18 +644,37 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
         subtitlePath,
         metadataPath: metaOut,
         durationSec: Math.round((clip.endSec - clip.startSec) * 100) / 100,
-        cropMode,
+        cropMode: smart.cropMode,
         createdAt: new Date().toISOString(),
       };
 
       if (autoUpload && youtubeUploader.isAuthenticated()) {
+        const streamerTag = streamerName
+          .toLowerCase()
+          .replace(/ğ/g, 'g')
+          .replace(/ü/g, 'u')
+          .replace(/ş/g, 's')
+          .replace(/ı/g, 'i')
+          .replace(/ö/g, 'o')
+          .replace(/ç/g, 'c')
+          .replace(/[^a-z0-9]+/g, '');
+        if (
+          streamerName &&
+          !clip.title.toLowerCase().includes(streamerName.toLowerCase()) &&
+          clip.title.length + streamerName.length + 3 <= 82
+        ) {
+          clip.title = `${streamerName}: ${clip.title}`;
+        }
         log('upload', `YouTube Shorts'a yükleniyor: ${clip.title}`, pctBase + 4);
         const upRes = await youtubeUploader.upload({
           videoPath: videoOut,
           clip,
           privacy,
           categoryId: config.upload.youtubeCategoryId,
-          extraTags: config.upload.defaultTags,
+          extraTags: [
+            ...(streamerTag ? [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`] : []),
+            ...config.upload.defaultTags,
+          ],
         });
         rendered.uploaded = {
           youtube: {
@@ -657,6 +684,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
             uploadedAt: upRes.uploadedAt,
           },
         };
+        log('upload', `YouTube Shorts yüklendi: ${upRes.url}`, pctBase + 7);
       }
 
       fs.writeFileSync(metaOut, JSON.stringify(rendered, null, 2), 'utf-8');

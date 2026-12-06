@@ -4,12 +4,20 @@ import { ROOT_DIR } from './config.js';
 import { runPipeline } from './pipeline/runner.js';
 import { CropMode, WebcamPreset, YoutubePrivacy } from './types.js';
 import { runProcess } from './utils/ffmpeg.js';
-import { loadState } from './utils/state.js';
+import { loadState, markSourceProcessed } from './utils/state.js';
 import { ensureYtDlp, getCookieArgs } from './utils/ytdlp.js';
+import {
+  downloadKickClipToMp4,
+  fetchKickTopClips,
+  fetchTwitchTopClips,
+  LiveClipCandidate,
+} from './liveClips.js';
 
 export interface ChannelSource {
   label: string;
   channelUrl: string;
+  kickSlug?: string;
+  twitchLogin?: string;
   mode?: CropMode;
   webcam?: WebcamPreset;
   maxClips?: number;
@@ -96,7 +104,90 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
   const state = loadState();
   let processedThisRun = 0;
 
-  // 1) Scan all monitored channels and prioritize FRESHEST uploads (last 48h first), with 6-hour rotation tie-breaker!
+  // 0) FAIL-SAFE LIVE CLIP RADAR (Kick public API + optional Twitch Helix API):
+  // Grabs proven viral viewer-cut clips from the last 24h BEFORE YouTube VODs even exist!
+  // If Kick/Twitch is blocked, has no keys, or has no qualifying clips, silently falls back to YouTube VOD Radar below!
+  try {
+    const liveCandidates: Array<{ clip: LiveClipCandidate; ch: ChannelSource }> = [];
+    for (const ch of sources.channels || []) {
+      const cleanName = ch.label.replace(/\s*\(.*?\)\s*/g, '').trim();
+      if (ch.kickSlug) {
+        const kickClips = await fetchKickTopClips(ch.kickSlug, cleanName, 200);
+        for (const c of kickClips) {
+          if (!state.processedSources[c.id]) {
+            liveCandidates.push({ clip: c, ch });
+          }
+        }
+      }
+      if (ch.twitchLogin) {
+        const twClips = await fetchTwitchTopClips(ch.twitchLogin, cleanName, 200);
+        for (const c of twClips) {
+          if (!state.processedSources[c.id]) {
+            liveCandidates.push({ clip: c, ch });
+          }
+        }
+      }
+    }
+
+    // Pick the single highest-viewed fresh live clip across all monitored streamers!
+    liveCandidates.sort((a, b) => b.clip.views - a.clip.views);
+    for (const item of liveCandidates) {
+      if (processedThisRun >= maxNewVideosPerRun) break;
+      const { clip, ch } = item;
+      console.log(
+        `\n[Canlı Klip Radarı] [${clip.platform.toUpperCase()}] ${clip.streamerName} — "${clip.title}" (${clip.views} izlenme, ${clip.durationSec}s)`
+      );
+      let tempMp4 = '';
+      try {
+        if (clip.platform === 'kick') {
+          tempMp4 = await downloadKickClipToMp4(clip);
+          await runPipeline({
+            sourcePath: tempMp4,
+            streamerName: clip.streamerName,
+            cropMode: ch.mode || 'split',
+            webcamPreset: ch.webcam || 'bottom-left',
+            maxClips: 1,
+            autoUpload: ch.autoUpload ?? false,
+            privacy: ch.privacy || 'public',
+            scheduleUploads: ch.scheduleUploads ?? false,
+            onProgress: (stage, msg, pct) => {
+              console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
+            },
+          });
+        } else {
+          await runPipeline({
+            sourceUrl: clip.mediaUrl,
+            streamerName: clip.streamerName,
+            cropMode: ch.mode || 'split',
+            webcamPreset: ch.webcam || 'bottom-left',
+            maxClips: 1,
+            autoUpload: ch.autoUpload ?? false,
+            privacy: ch.privacy || 'public',
+            scheduleUploads: ch.scheduleUploads ?? false,
+            onProgress: (stage, msg, pct) => {
+              console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
+            },
+          });
+        }
+        markSourceProcessed(clip.id, [clip.id]);
+        processedThisRun++;
+      } catch (clipErr) {
+        console.warn(
+          `[Canlı Klip Radarı] ${clip.id} işlenemedi, YouTube VOD yedeğine düşülüyor:`,
+          clipErr instanceof Error ? clipErr.message.slice(0, 120) : clipErr
+        );
+      } finally {
+        if (tempMp4 && fs.existsSync(tempMp4)) fs.unlinkSync(tempMp4);
+      }
+    }
+  } catch (liveErr) {
+    console.warn(
+      '[Canlı Klip Radarı] Kick/Twitch erişilemedi — mevcut YouTube VOD radarı kesintisiz devam ediyor:',
+      liveErr instanceof Error ? liveErr.message.slice(0, 120) : liveErr
+    );
+  }
+
+  // 1) Scan all monitored YouTube channels (fail-safe primary/fallback engine)
   const channels = sources.channels || [];
   const rotationOffset = channels.length > 0 ? Math.floor(Date.now() / (6 * 3600 * 1000)) % channels.length : 0;
   const orderedChannels =

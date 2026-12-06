@@ -94,6 +94,8 @@ jobs:
           YOUTUBE_REDIRECT_URI: http://localhost:3457/oauth2callback
           YOUTUBE_TOKENS_JSON: ${{ secrets.YOUTUBE_TOKENS_JSON }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
         run: |
           if [ -n "${{ inputs.video_url }}" ]; then
             UPLOAD_FLAG=""

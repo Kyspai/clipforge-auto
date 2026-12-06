@@ -3,6 +3,8 @@
     {
       "label": "Elraenn",
       "channelUrl": "https://www.youtube.com/@Elraenn/videos",
+      "kickSlug": "elraenn",
+      "twitchLogin": "elraenn",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -14,6 +16,8 @@
     {
       "label": "Rraenee",
       "channelUrl": "https://www.youtube.com/@RRaenee/videos",
+      "kickSlug": "rraenee",
+      "twitchLogin": "rraenee",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -25,6 +29,8 @@
     {
       "label": "Ebonivon",
       "channelUrl": "https://www.youtube.com/@Ebonivon/videos",
+      "kickSlug": "ebonivon",
+      "twitchLogin": "ebonivon",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -36,6 +42,8 @@
     {
       "label": "Hype (Çağrı Ergün)",
       "channelUrl": "https://www.youtube.com/@AyniSinemalar/videos",
+      "kickSlug": "hype",
+      "twitchLogin": "hype",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -47,6 +55,8 @@
     {
       "label": "Holmes",
       "channelUrl": "https://www.youtube.com/@Holmeshub/videos",
+      "kickSlug": "holmes",
+      "twitchLogin": "holmes",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -58,6 +68,8 @@
     {
       "label": "Cordiseps",
       "channelUrl": "https://www.youtube.com/@cordisepsV2/videos",
+      "kickSlug": "cordiseps",
+      "twitchLogin": "cordiseps",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
