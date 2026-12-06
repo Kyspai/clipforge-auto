@@ -191,9 +191,59 @@
       "clipIds": [
         "efd826bafe"
       ]
+    },
+    "https://www.youtube.com/watch?v=9d3y9rgTgng": {
+      "processedAt": "2026-12-06T11:48:21.525Z",
+      "clipIds": [
+        "f7a1b28403"
+      ]
+    },
+    "9d3y9rgTgng": {
+      "processedAt": "2026-12-06T11:48:21.525Z",
+      "clipIds": [
+        "f7a1b28403"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "f7a1b28403",
+        "startSec": 590,
+        "endSec": 620,
+        "title": "Elraenn'in Safari Maceralarında Beklenmedik Olay! 😱",
+        "hookText": "Ağzıma bok çarptı!",
+        "description": "Safaritarihinin en komik ve şoke edici anlarından biri! İzlerken kahkahalara boğulacaksınız.",
+        "hashtags": [
+          "elraenn",
+          "safari",
+          "shorts",
+          "komik"
+        ],
+        "reason": "Yayıncının safaride yaşadığı absürt olay ve şaşkın tepkisi izleyicide büyük merak ve gülme etkisi yaratıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796557548295_1_elraenn-in-safari-maceralarinda-beklenmedik-olay.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796557548295_1_elraenn-in-safari-maceralarinda-beklenmedik-olay.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796557548295_1_elraenn-in-safari-maceralarinda-beklenmedik-olay.json",
+      "durationSec": 30.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-06T11:48:20.293Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "2nhDMcTuXn0",
+          "url": "https://youtube.com/shorts/2nhDMcTuXn0",
+          "privacy": "public",
+          "uploadedAt": "2026-12-06T11:48:21.522Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "efd826bafe",
