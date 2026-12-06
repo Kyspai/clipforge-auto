@@ -213,6 +213,7 @@ KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
    - Merak Boşluğu: "${streamerName || 'Rraenee'} Sonunda Bunu Beklemiyordu 👀"
    - Efsane Replik: "${streamerName || 'Elraenn'}: \\"Kısa komik replik\\" 😂"
    Hashtags listesine sadece en güçlü 3-4 etiketi koy (yayıncı adı + oyun adı + shorts).
+8. ETKİLEŞİM & YORUM TETİKLEYİCİ (10K+ DALGA KURALI): Açıklama (description) sonuna mutlaka izleyiciyi yorum yapmaya iten kısa, samimi bir soru ekle (ör: "Siz olsanız ne tepki verirdiniz? Yorumlara yazın 👇" veya "Bu anı canlı izleyenler var mı? 😂").
 
 --- İZLEYİCİ ISI HARİTASI (EN ÇOK TEKRAR İZLENEN ANLAR) ---
 ${heatmapSummary}
@@ -224,7 +225,7 @@ ${peaksSummary}
 ${transcriptText}
 `;
 
-  const models = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+  const models = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
   let rawJson = '';
   for (let attempt = 0; attempt < models.length; attempt++) {
     try {
