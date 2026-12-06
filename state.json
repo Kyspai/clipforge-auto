@@ -215,9 +215,59 @@
       "clipIds": [
         "0fcb30a596"
       ]
+    },
+    "https://www.youtube.com/watch?v=JYRiDZ9VGwQ": {
+      "processedAt": "2026-12-06T18:41:32.646Z",
+      "clipIds": [
+        "2253a653b7"
+      ]
+    },
+    "JYRiDZ9VGwQ": {
+      "processedAt": "2026-12-06T18:41:32.647Z",
+      "clipIds": [
+        "2253a653b7"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "2253a653b7",
+        "startSec": 35,
+        "endSec": 63,
+        "title": "Cordiseps: \"Günde 50 Dolar Kazanıp 70 Dolar Harcıyorum!\" 😂",
+        "hookText": "ADAM BATIYOR 💀",
+        "description": "Ekonomi anketi yaparken ortaya çıkan o absürt ve komik matematik hesabı! Siz olsanız bu bütçeyle ne yapardınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "shorts",
+          "gta5",
+          "roleplay",
+          "cordiseps"
+        ],
+        "reason": "Karakterin günlük kazancından fazla gideri olduğunu fark edip bunu mantığa oturtmaya çalıştığı an izleyiciyi kahkahaya boğuyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796582363797_1_cordiseps-gunde-50-dolar-kazanip-70-dolar-harciy.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796582363797_1_cordiseps-gunde-50-dolar-kazanip-70-dolar-harciy.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796582363797_1_cordiseps-gunde-50-dolar-kazanip-70-dolar-harciy.json",
+      "durationSec": 28,
+      "cropMode": "center",
+      "createdAt": "2026-12-06T18:41:30.845Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "FSy1FnH1lE8",
+          "url": "https://youtube.com/shorts/FSy1FnH1lE8",
+          "privacy": "public",
+          "uploadedAt": "2026-12-06T18:41:32.643Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "0fcb30a596",
