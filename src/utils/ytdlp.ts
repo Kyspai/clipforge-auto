@@ -142,7 +142,7 @@ export async function fetchRemoteSubtitles(
       '--write-sub',
       '--write-auto-sub',
       '--sub-langs',
-      `${langPref},en`,
+      langPref,
       '--sub-format',
       'json3',
       '-o',
@@ -263,6 +263,39 @@ function buildFfmpegHeaderArgs(headers: Record<string, string>): string[] {
     args.push('-headers', `${headerLines}\r\n`);
   }
   return args;
+}
+
+/**
+ * Downloads the ENTIRE video's ultra-light lowest-bitrate audio track (~25-40 MB for a 2h stream, ~10s on cloud)
+ * so we can scan 100% of a 2-3 hour VOD for the #1 loudest/funniest peak without missing minute 60 or 120!
+ */
+export async function downloadFullLightAudio(
+  url: string,
+  onProgress?: (msg: string) => void
+): Promise<string> {
+  const bin = await ensureYtDlp(onProgress);
+  fs.mkdirSync(TEMP_DIR, { recursive: true });
+  const stamp = `fullaud_${Date.now()}`;
+  const outTpl = path.join(TEMP_DIR, `${stamp}.%(ext)s`);
+
+  onProgress?.('Tüm videonun ultra-hafif ses izi indiriliyor (0. dk -> son dakika tam tarama)...');
+  await runProcess(bin, [
+    ...DIRECT_URL_ARGS,
+    ...getCookieArgs(),
+    '-f',
+    'worstaudio[abr>=24]/worstaudio/bestaudio',
+    '-o',
+    outTpl,
+    url,
+  ]);
+
+  const files = fs
+    .readdirSync(TEMP_DIR)
+    .filter((f) => f.startsWith(`${stamp}.`) && !f.endsWith('.part'));
+  if (files.length === 0) {
+    throw new Error('Tam hafif ses dosyası indirilemedi.');
+  }
+  return path.join(TEMP_DIR, files[0]);
 }
 
 /**

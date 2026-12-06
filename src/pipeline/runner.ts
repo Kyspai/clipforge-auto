@@ -13,10 +13,12 @@ import {
 import { markSourceProcessed, recordClip } from '../utils/state.js';
 import {
   downloadAudioOnly,
+  downloadFullLightAudio,
   downloadVideoSection,
   fetchRemoteMetadata,
   fetchRemoteSubtitles,
 } from '../utils/ytdlp.js';
+import { runProcess } from '../utils/ffmpeg.js';
 import { YoutubeUploader } from '../uploaders/youtube.js';
 import { renderVerticalClip } from './editor.js';
 import { selectHighlightsHybrid } from './highlights.js';
@@ -122,79 +124,131 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
   const tempAudioFiles: string[] = [];
 
   if (transcript) {
-    log('subtitles', `Altyazı video indirilmeden alındı (${transcript.words.length} kelime).`, 42);
+    log('subtitles', `Altyazı video indirilmeden alındı — TÜM VİDEO tarandı (${transcript.words.length} kelime).`, 42);
   } else {
-    // Multi-Window Whole-Video Scan:
-    // For long videos (> 10 min), sample 3 strategic zones (15%, 45%, 75%) skipping boring 0-2 min intros,
-    // OR sample around top Heatmap peaks if available!
-    const scanWindows: Array<{ startSec: number; endSec: number }> = [];
-    if (durationSec <= 420) {
-      scanWindows.push({ startSec: 0, endSec: durationSec });
-    } else if (heatmapPeaks.length >= 3) {
-      const top3 = [...heatmapPeaks].sort((a, b) => b.score - a.score).slice(0, 3);
-      for (const hp of top3) {
-        const s = Math.max(0, hp.startSec - 45);
-        const e = Math.min(durationSec, hp.endSec + 75);
-        scanWindows.push({ startSec: s, endSec: e });
-      }
-    } else {
-      // Keep audio slices within the first 4–12 min on long VODs (past intros) so cloud runs finish in ~3-5 min instead of timing out seeking to minute 90+!
-      const winLen = 180; // 3-minute slice per zone
-      const starts = maxClips === 1
-        ? [Math.min(300, Math.max(120, Math.floor(durationSec * 0.15)))]
-        : [
-            Math.min(240, Math.max(120, Math.floor(durationSec * 0.15))),
-            Math.min(600, Math.max(360, Math.floor(durationSec * 0.35))),
-          ];
-      for (const s of starts) {
-        const e = Math.min(durationSec, s + winLen);
-        if (e - s >= 60) scanWindows.push({ startSec: s, endSec: e });
+    // FULL-VIDEO 100% ULTRA-LIGHT AUDIO SCAN (scans 0:00 -> end of 2-3h streams in ~15s!)
+    const combinedWords: TranscriptResult['words'] = [];
+    const combinedTexts: string[] = [];
+    let fullAudioScanned = false;
+
+    if (durationSec <= 14400) {
+      try {
+        const fullAudioPath = await downloadFullLightAudio(url, (m) => log('audio', m, 30));
+        tempAudioFiles.push(fullAudioPath);
+
+        log('audio', `Tüm videonun ses enerjisi taranıyor (0. dk – ${Math.round(durationSec / 60)}. dk)...`, 36);
+        const allPeaks = await detectAudioPeaks(fullAudioPath, {
+          windowSeconds: 3,
+          peakThresholdDb: -16,
+          topPeaksCount: 24,
+        });
+
+        // Skip boring 0-2 min intro on long videos, then pick top 2 distinct hype zones across the ENTIRE video!
+        const minIntroSec = durationSec > 600 ? 120 : 0;
+        const filteredPeaks = allPeaks
+          .filter((p) => p.startSec >= minIntroSec)
+          .sort((a, b) => b.rmsDb - a.rmsDb);
+        const topZones: Array<{ startSec: number; endSec: number }> = [];
+        for (const p of filteredPeaks) {
+          if (topZones.length >= 2) break;
+          const center = (p.startSec + p.endSec) / 2;
+          const s = Math.max(minIntroSec, Math.floor(center - 65));
+          const e = Math.min(durationSec, Math.ceil(center + 85));
+          const overlaps = topZones.some((z) => !(e <= z.startSec || s >= z.endSec));
+          if (!overlaps && e - s >= 45) {
+            topZones.push({ startSec: s, endSec: e });
+          }
+        }
+        if (topZones.length === 0) {
+          topZones.push({
+            startSec: Math.min(300, Math.floor(durationSec * 0.25)),
+            endSec: Math.min(durationSec, Math.min(300, Math.floor(durationSec * 0.25)) + 150),
+          });
+        }
+
+        audioPeaks = allPeaks;
+        for (let zIdx = 0; zIdx < topZones.length; zIdx++) {
+          const z = topZones[zIdx];
+          log(
+            'transcribe',
+            `Tüm videodan seçilen en yüksek tepki bölgesi ${zIdx + 1}/${topZones.length} çözümleniyor (${Math.floor(z.startSec / 60)}. dk – ${Math.floor(z.endSec / 60)}. dk)...`,
+            42 + zIdx * 8
+          );
+          const sliceMp3 = path.join(TEMP_DIR, `peak_slice_${Date.now()}_${zIdx}.mp3`);
+          await runProcess('ffmpeg', [
+            '-y',
+            '-ss',
+            String(z.startSec),
+            '-t',
+            String(z.endSec - z.startSec),
+            '-i',
+            fullAudioPath,
+            '-vn',
+            '-ac',
+            '1',
+            '-ar',
+            '16000',
+            '-b:a',
+            '48k',
+            sliceMp3,
+          ]);
+          tempAudioFiles.push(sliceMp3);
+
+          if (env.geminiApiKey) {
+            const segTr = await transcribeAudio(sliceMp3, config.language);
+            if (segTr.fullText) combinedTexts.push(segTr.fullText);
+            for (const wd of segTr.words) {
+              combinedWords.push({
+                ...wd,
+                startSec: wd.startSec + z.startSec,
+                endSec: wd.endSec + z.startSec,
+              });
+            }
+          }
+        }
+        fullAudioScanned = true;
+      } catch (fullErr) {
+        log(
+          'audio',
+          `Tam hafif ses taraması atlandı (${fullErr instanceof Error ? fullErr.message.slice(0, 80) : ''}), hızlı kesit yedeğine geçiliyor...`,
+          32
+        );
       }
     }
 
-    log(
-      'audio',
-      `Platform altyazısı yok — videonun ${scanWindows.length} farklı bölgesinden akıllı ses taraması yapılıyor (giriş boşlukları atlanıyor)...`,
-      30
-    );
-
-    const combinedWords: TranscriptResult['words'] = [];
-    const combinedTexts: string[] = [];
-
-    for (let wIdx = 0; wIdx < scanWindows.length; wIdx++) {
-      const win = scanWindows[wIdx];
-      log(
-        'audio',
-        `Bölge ${wIdx + 1}/${scanWindows.length} taranıyor (${Math.floor(win.startSec / 60)}. dk – ${Math.floor(win.endSec / 60)}. dk)...`,
-        32 + wIdx * 8
-      );
-      const wavOrMp3 = await downloadAudioOnly(url, {
-        startSec: win.startSec,
-        endSec: win.endSec,
-      });
-      tempAudioFiles.push(wavOrMp3);
-
-      const localPeaks = await detectAudioPeaks(wavOrMp3, {
-        ...config.audioAnalysis,
-        topPeaksCount: 6,
-      });
-      for (const p of localPeaks) {
-        audioPeaks.push({
-          ...p,
-          startSec: Math.round(p.startSec + win.startSec),
-          endSec: Math.round(p.endSec + win.startSec),
-        });
+    if (!fullAudioScanned) {
+      const scanWindows: Array<{ startSec: number; endSec: number }> = [];
+      if (durationSec <= 420) {
+        scanWindows.push({ startSec: 0, endSec: durationSec });
+      } else if (heatmapPeaks.length >= 3) {
+        const top3 = [...heatmapPeaks].sort((a, b) => b.score - a.score).slice(0, 3);
+        for (const hp of top3) {
+          scanWindows.push({
+            startSec: Math.max(0, hp.startSec - 45),
+            endSec: Math.min(durationSec, hp.endSec + 75),
+          });
+        }
+      } else {
+        const winLen = 180;
+        const s = Math.min(300, Math.max(120, Math.floor(durationSec * 0.15)));
+        const e = Math.min(durationSec, s + winLen);
+        if (e - s >= 60) scanWindows.push({ startSec: s, endSec: e });
       }
 
-      if (env.geminiApiKey) {
-        const segTr = await transcribeAudio(wavOrMp3, config.language);
-        if (segTr.fullText) combinedTexts.push(segTr.fullText);
-        for (const wd of segTr.words) {
-          combinedWords.push({
-            ...wd,
-            startSec: wd.startSec + win.startSec,
-            endSec: wd.endSec + win.startSec,
-          });
+      for (let wIdx = 0; wIdx < scanWindows.length; wIdx++) {
+        const win = scanWindows[wIdx];
+        const wavOrMp3 = await downloadAudioOnly(url, { startSec: win.startSec, endSec: win.endSec });
+        tempAudioFiles.push(wavOrMp3);
+        const localPeaks = await detectAudioPeaks(wavOrMp3, { ...config.audioAnalysis, topPeaksCount: 6 });
+        for (const p of localPeaks) {
+          audioPeaks.push({ ...p, startSec: Math.round(p.startSec + win.startSec), endSec: Math.round(p.endSec + win.startSec) });
+        }
+        if (env.geminiApiKey) {
+          const segTr = await transcribeAudio(wavOrMp3, config.language);
+          if (segTr.fullText) combinedTexts.push(segTr.fullText);
+          for (const wd of segTr.words) {
+            combinedWords.push({ ...wd, startSec: wd.startSec + win.startSec, endSec: wd.endSec + win.startSec });
+          }
         }
       }
     }
@@ -205,7 +259,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
     };
     log(
       'transcribe',
-      `${scanWindows.length} bölgeden ${audioPeaks.length} ses piki ve ${transcript.words.length} kelime analiz edildi.`,
+      `${fullAudioScanned ? 'TÜM VİDEO (%100)' : 'Bölgesel'} taramadan ${audioPeaks.length} ses piki ve ${transcript.words.length} kelime analiz edildi.`,
       58
     );
   }

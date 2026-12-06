@@ -39,6 +39,7 @@ export interface DiscoveredVideo {
   id: string;
   url: string;
   title: string;
+  timestampSec: number;
 }
 
 /**
@@ -56,7 +57,7 @@ export async function fetchLatestChannelVideos(
     '--playlist-end',
     String(limit),
     '--print',
-    '%(id)s|||%(url)s|||%(title)s',
+    '%(id)s|||%(url)s|||%(title)s|||%(timestamp)s',
     channelUrl,
   ]);
 
@@ -64,12 +65,18 @@ export async function fetchLatestChannelVideos(
   for (const rawLine of stdout.split('\n')) {
     const line = rawLine.trim();
     if (!line || !line.includes('|||')) continue;
-    const [id, rawUrl, title] = line.split('|||');
+    const [id, rawUrl, title, rawTs] = line.split('|||');
     if (!id) continue;
     const url = rawUrl.startsWith('http')
       ? rawUrl
       : `https://www.youtube.com/watch?v=${id}`;
-    videos.push({ id: id.trim(), url: url.trim(), title: (title || id).trim() });
+    const parsedTs = Number.parseInt(rawTs || '0', 10);
+    videos.push({
+      id: id.trim(),
+      url: url.trim(),
+      title: (title || id).trim(),
+      timestampSec: Number.isFinite(parsedTs) ? parsedTs : 0,
+    });
   }
   return videos;
 }
@@ -89,7 +96,7 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
   const state = loadState();
   let processedThisRun = 0;
 
-  // 1) Check monitored channels (rotate starting channel by 6-hour slot so all 6 streamers get equal airtime!)
+  // 1) Scan all monitored channels and prioritize FRESHEST uploads (last 48h first), with 6-hour rotation tie-breaker!
   const channels = sources.channels || [];
   const rotationOffset = channels.length > 0 ? Math.floor(Date.now() / (6 * 3600 * 1000)) % channels.length : 0;
   const orderedChannels =
@@ -97,10 +104,17 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
       ? [...channels.slice(rotationOffset), ...channels.slice(0, rotationOffset)]
       : [];
 
-  for (const ch of orderedChannels) {
-    if (!ch.channelUrl?.trim()) continue;
-    if (processedThisRun >= maxNewVideosPerRun) break;
+  interface CandidateItem {
+    ch: ChannelSource;
+    cleanStreamerName: string;
+    vid: DiscoveredVideo;
+    channelRank: number;
+  }
 
+  const candidates: CandidateItem[] = [];
+  for (let cIdx = 0; cIdx < orderedChannels.length; cIdx++) {
+    const ch = orderedChannels[cIdx];
+    if (!ch.channelUrl?.trim()) continue;
     const cleanStreamerName = ch.label.replace(/\s*\(.*?\)\s*/g, '').trim();
     console.log(`\n[Radar] Kanal taranıyor: ${ch.label} (${ch.channelUrl})`);
     let latest: DiscoveredVideo[] = [];
@@ -112,28 +126,43 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
     }
 
     for (const vid of latest) {
-      if (processedThisRun >= maxNewVideosPerRun) break;
       if (state.processedSources[vid.url] || state.processedSources[vid.id]) {
         console.log(`  [Atlandı - zaten işlendi] ${vid.title}`);
         continue;
       }
-
-      console.log(`  [Yeni Video Bulundu!] ${vid.title} (${vid.url})`);
-      await runPipeline({
-        sourceUrl: vid.url,
-        streamerName: cleanStreamerName,
-        cropMode: ch.mode || 'split',
-        webcamPreset: ch.webcam || 'bottom-left',
-        maxClips: ch.maxClips ?? 1,
-        autoUpload: ch.autoUpload ?? false,
-        privacy: ch.privacy || 'public',
-        scheduleUploads: ch.scheduleUploads ?? false,
-        onProgress: (stage, msg, pct) => {
-          console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
-        },
-      });
-      processedThisRun++;
+      candidates.push({ ch, cleanStreamerName, vid, channelRank: cIdx });
     }
+  }
+
+  // Freshness priority: newest uploaded videos jump to the top; ties follow 6-hour channel rotation
+  candidates.sort((a, b) => {
+    if (b.vid.timestampSec !== a.vid.timestampSec) {
+      return b.vid.timestampSec - a.vid.timestampSec;
+    }
+    return a.channelRank - b.channelRank;
+  });
+
+  for (const item of candidates) {
+    if (processedThisRun >= maxNewVideosPerRun) break;
+    const { ch, cleanStreamerName, vid } = item;
+    const ageHours = vid.timestampSec > 0 ? Math.round((Date.now() / 1000 - vid.timestampSec) / 3600) : null;
+    console.log(
+      `\n[Radar] [Taze Öncelikli Seçim!] ${cleanStreamerName} — ${vid.title}${ageHours !== null ? ` (${ageHours} saat önce yüklendi)` : ''} (${vid.url})`
+    );
+    await runPipeline({
+      sourceUrl: vid.url,
+      streamerName: cleanStreamerName,
+      cropMode: ch.mode || 'split',
+      webcamPreset: ch.webcam || 'bottom-left',
+      maxClips: ch.maxClips ?? 1,
+      autoUpload: ch.autoUpload ?? false,
+      privacy: ch.privacy || 'public',
+      scheduleUploads: ch.scheduleUploads ?? false,
+      onProgress: (stage, msg, pct) => {
+        console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
+      },
+    });
+    processedThisRun++;
   }
 
   // 2) Check direct URLs list
