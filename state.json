@@ -203,9 +203,59 @@
       "clipIds": [
         "f7a1b28403"
       ]
+    },
+    "https://www.youtube.com/watch?v=tFk7AouGbxE": {
+      "processedAt": "2026-12-06T15:40:52.422Z",
+      "clipIds": [
+        "0fcb30a596"
+      ]
+    },
+    "tFk7AouGbxE": {
+      "processedAt": "2026-12-06T15:40:52.422Z",
+      "clipIds": [
+        "0fcb30a596"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "0fcb30a596",
+        "startSec": 1674,
+        "endSec": 1706,
+        "title": "Ebonivon: \"Etkinliklere Godzilla Olarak Gideceğim\" 😂",
+        "hookText": "ETKİNLİKTEKİ SURATA BAKIN",
+        "description": "Fortnite canlı etkinliğinde Godzilla kostümü ortalığı karıştırdı! Ebonivon'un bu absürt ana verdiği tepkiye gülenler burada mı? Siz olsanız ne yapardınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "ebonivon",
+          "fortnite",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Fortnite etkinliği sırasında Godzilla karakterinin absürt yüz ifadesi ve yayıncının gülme krizine girmesi yüksek viral potansiyel taşıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796571557098_1_ebonivon-etkinliklere-godzilla-olarak-gidecegim.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796571557098_1_ebonivon-etkinliklere-godzilla-olarak-gidecegim.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796571557098_1_ebonivon-etkinliklere-godzilla-olarak-gidecegim.json",
+      "durationSec": 29.55,
+      "cropMode": "split",
+      "createdAt": "2026-12-06T15:40:50.784Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "bW3qkx9vIl0",
+          "url": "https://youtube.com/shorts/bW3qkx9vIl0",
+          "privacy": "public",
+          "uploadedAt": "2026-12-06T15:40:52.420Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "f7a1b28403",
