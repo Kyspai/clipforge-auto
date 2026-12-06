@@ -134,11 +134,28 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
     }
   }
 
-  // Freshness priority: newest uploaded videos jump to the top; ties follow 6-hour channel rotation
-  candidates.sort((a, b) => {
-    if (b.vid.timestampSec !== a.vid.timestampSec) {
-      return b.vid.timestampSec - a.vid.timestampSec;
+  // Load optional self-optimizing streamer performance weights (written by `npm run report`)
+  const weightsPath = path.join(ROOT_DIR, 'channel-weights.json');
+  let streamerWeights: Record<string, number> = {};
+  if (fs.existsSync(weightsPath)) {
+    try {
+      streamerWeights = JSON.parse(fs.readFileSync(weightsPath, 'utf-8')) as Record<string, number>;
+    } catch {
+      streamerWeights = {};
     }
+  }
+
+  // Freshness + Self-Optimizing Performance Priority:
+  // Fresh videos (< 36h) always jump ahead; within similar freshness, higher-performing streamers win!
+  candidates.sort((a, b) => {
+    const nowSec = Date.now() / 1000;
+    const aFresh = a.vid.timestampSec > 0 && nowSec - a.vid.timestampSec < 36 * 3600 ? 1 : 0;
+    const bFresh = b.vid.timestampSec > 0 && nowSec - b.vid.timestampSec < 36 * 3600 ? 1 : 0;
+    if (bFresh !== aFresh) return bFresh - aFresh;
+    const aWeight = streamerWeights[a.cleanStreamerName.toLowerCase()] ?? 1.0;
+    const bWeight = streamerWeights[b.cleanStreamerName.toLowerCase()] ?? 1.0;
+    if (Math.abs(bWeight - aWeight) >= 0.15) return bWeight - aWeight;
+    if (b.vid.timestampSec !== a.vid.timestampSec) return b.vid.timestampSec - a.vid.timestampSec;
     return a.channelRank - b.channelRank;
   });
 

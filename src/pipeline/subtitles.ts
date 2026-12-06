@@ -21,20 +21,23 @@ interface RawEvent {
   text: string;
 }
 
+const EMOTION_WORD_REGEX = /^(OLAMAZ|PATLADI|ÇILDIRDI|HAYIR|YAKALANDIK|PARA|DOLAR|ŞAKA|YUH|OHA|DELİ|KAÇ|DUR|ÖLDÜM|BİTTİ|İMKANSIZ|EFSANE|REKOR|YANLIŞ|TROL|POLİS|KORKUNÇ|SAÇMA|BİR|SIFIR|MİLYON|BİN)$/i;
+
 /**
  * Generates an ASS subtitle file with word-by-word karaoke highlighting,
- * spring pop-up scale animation, and strict NON-OVERLAPPING timestamps
- * so two subtitle lines can NEVER stack on top of each other.
+ * emotion/shock keyword red-gold pop, spring pop-up scale animation,
+ * closing 2.2s comment-trigger CTA banner, and strict NON-OVERLAPPING timestamps.
  */
 export function generateKaraokeAss(params: {
   words: WordTimestamp[];
   clipStartSec: number;
   clipEndSec: number;
   hookText?: string;
+  outroCta?: string;
   config: SubtitleConfig;
   outputPath: string;
 }): string {
-  const { words, clipStartSec, clipEndSec, hookText, config, outputPath } = params;
+  const { words, clipStartSec, clipEndSec, hookText, outroCta, config, outputPath } = params;
   const clipDur = Math.max(1, clipEndSec - clipStartSec);
 
   // Filter, shift relative to clip start, sort chronologically, and clamp overlapping word bounds
@@ -72,6 +75,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,${effectiveFont},${config.fontSize},${config.primaryColor},${config.highlightColor},${config.outlineColor},&H80000000,-1,0,0,0,100,100,1,0,1,${config.outlineWidth},3,2,60,60,${config.marginV},1
 Style: Hook,${effectiveFont},58,&H00FFFFFF,&H0000E5FF,&H00000000,&HAA000000,-1,0,0,0,100,100,1,0,3,14,0,8,80,80,220,1
+Style: OutroCta,${effectiveFont},48,&H0000E5FF,&H00FFFFFF,&H00000000,&HCC000000,-1,0,0,0,100,100,1,0,3,12,0,8,70,70,235,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -85,6 +89,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const hookEnd = Math.min(2.4, Math.max(1.4, clipDur));
     linesOut.push(
       `Dialogue: 2,${formatAssTime(0.05)},${formatAssTime(hookEnd)},Hook,,0,0,0,,{\\fscx60\\fscy60\\t(0,140,\\fscx108\\fscy108)\\t(140,240,\\fscx100\\fscy100)\\fad(120,250)}${cleanHook}`
+    );
+  }
+
+  // Closing 2.2s comment-trigger CTA banner (drives comments/likes to unlock 10K+ wave!)
+  if (outroCta && outroCta.trim().length > 0 && clipDur >= 8) {
+    const cleanOutro = escapeAssText(outroCta.trim().toUpperCase());
+    const outroStart = Math.max(3.0, clipDur - 2.3);
+    linesOut.push(
+      `Dialogue: 2,${formatAssTime(outroStart)},${formatAssTime(clipDur - 0.05)},OutroCta,,0,0,0,,{\\fscx75\\fscy75\\t(0,140,\\fscx106\\fscy106)\\t(140,220,\\fscx100\\fscy100)\\fad(120,180)}${cleanOutro}`
     );
   }
 
@@ -114,9 +127,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const end = next ? next.startSec : active.endSec + 0.04;
 
       const lineParts = chunk.map((w, idx) => {
-        const txt = escapeAssText(w.text.toUpperCase());
+        const upper = w.text.toUpperCase();
+        const txt = escapeAssText(upper);
+        const stripped = upper.replace(/[^A-ZÇĞİÖŞÜ0-9]/gi, '');
+        const isEmotion = EMOTION_WORD_REGEX.test(stripped) || /\d{2,}/.test(stripped);
         if (idx === i) {
-          return `{\\c${config.highlightColor}\\fscx112\\fscy112\\t(0,80,\\fscx103\\fscy103)}${txt}{\\r}`;
+          const activeColor = isEmotion ? '&H003848FF' : config.highlightColor; // Vivid crimson-orange for shock words, gold for normal
+          const peakScale = isEmotion ? 122 : 112;
+          return `{\\c${activeColor}\\fscx${peakScale}\\fscy${peakScale}\\t(0,90,\\fscx104\\fscy104)}${txt}{\\r}`;
         }
         return txt;
       });

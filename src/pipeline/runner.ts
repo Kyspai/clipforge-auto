@@ -387,6 +387,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
             clipStartSec: 0,
             clipEndSec: finalDur,
             hookText: clip.hookText,
+            outroCta: clip.outroCta,
             config: config.subtitles,
             outputPath: assOut,
           });

@@ -50,7 +50,11 @@ const HIGHLIGHTS_SCHEMA = {
           },
           hookText: {
             type: 'string',
-            description: 'Videonun ilk 2.5 saniyesinde ekranda görünecek 2-5 kelimelik vurucu kanca',
+            description: 'Videonun ilk 2.4 saniyesinde ekranda görünecek, başlığı tekrar etmeyen 2-4 kelimelik vurucu kanca',
+          },
+          outroCta: {
+            type: 'string',
+            description: 'Videonun son 2.2 saniyesinde ekranda görünecek, izleyiciyi yoruma çeken 2-5 kelimelik kısa soru (örn: SEN OLSAN NE YAPARDIN? 👇)',
           },
           description: {
             type: 'string',
@@ -91,6 +95,7 @@ const HIGHLIGHTS_SCHEMA = {
           'endSec',
           'title',
           'hookText',
+          'outroCta',
           'description',
           'hashtags',
           'reason',
@@ -174,16 +179,27 @@ export async function selectHighlightsHybrid(
           .join('\n')
       : '(Belirgin ses piki yok)';
 
-  // Keep transcript compact for very long VODs (up to ~35,000 chars so Gemini stays fast & sharp)
+  // Full-video chunking: if a 2-3h VOD transcript exceeds 34,000 chars, split into up to 3 balanced chunks
+  // (beginning / middle / end) so ZERO minutes of a 3-hour stream are ever truncated!
   const rawTranscriptText = buildTimestampedTranscript(transcript);
-  const transcriptText =
-    rawTranscriptText.length > 35000
-      ? rawTranscriptText.slice(0, 35000) + '\n...(devamı kısaltıldı)'
-      : rawTranscriptText;
+  const MAX_CHUNK_CHARS = 34000;
+  const transcriptChunks: string[] = [];
+  if (rawTranscriptText.length <= MAX_CHUNK_CHARS) {
+    transcriptChunks.push(rawTranscriptText);
+  } else {
+    const numChunks = Math.min(3, Math.ceil(rawTranscriptText.length / MAX_CHUNK_CHARS));
+    const sliceLen = Math.ceil(rawTranscriptText.length / numChunks);
+    for (let c = 0; c < numChunks; c++) {
+      const startIdx = c * sliceLen;
+      const chunk = rawTranscriptText.slice(startIdx, startIdx + Math.min(sliceLen, MAX_CHUNK_CHARS));
+      if (chunk.trim().length > 100) transcriptChunks.push(chunk);
+    }
+  }
 
+  const perChunkMax = transcriptChunks.length > 1 ? Math.max(1, maxClips) : maxClips;
   const countInstruction =
-    maxClips > 0
-      ? `en fazla ${maxClips} adet EN KOMİK, EN KRİTİK veya EN VİRAL anı seçmek (sadece gerçekten kaliteli olanları seç, sayıyı doldurmak için zayıf an ekleme).`
+    perChunkMax > 0
+      ? `en fazla ${perChunkMax} adet EN KOMİK, EN KRİTİK veya EN VİRAL anı seçmek (sadece gerçekten kaliteli olanları seç, sayıyı doldurmak için zayıf an ekleme).`
       : `videodan çıkarılabilecek TÜM gerçekten komik, heyecanlı, izlenme/retention potansiyeli yüksek kaliteli anları seçmek (sabit bir sayı sınırı yok: 10 dakikalık videoda 6 harika an varsa 6'sını da seç, sadece 2 tane varsa 2'sini seç; sıkıcı veya sıradan anları kesinlikle alma, yalnızca viralityScore >= 72 olan güçlü anları döndür).`;
 
   const streamerContext = streamerName
@@ -192,9 +208,9 @@ export async function selectHighlightsHybrid(
       ? `Video Başlığı: ${sourceTitle}`
       : '';
 
-  const prompt = `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
+  const buildPromptForChunk = (chunkText: string, chunkIndex: number, totalChunks: number) => `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
 
-${streamerContext ? `${streamerContext}\n` : ''}Video Toplam Süresi: ${durationSec.toFixed(1)} saniye
+${streamerContext ? `${streamerContext}\n` : ''}Video Toplam Süresi: ${durationSec.toFixed(1)} saniye${totalChunks > 1 ? ` (Bölüm ${chunkIndex + 1}/${totalChunks})` : ''}
 VİRAL PUANLAMA KRİTERLERİ (Toplam 100 Puan):
 - hookStrength (0-25): İlk 2 saniyede şok/merak/kahkaha ile kaydırmayı durduruyor mu?
 - humorOrShock (0-25): Gerçek bir kahkaha, rage, fail, beklenmedik oyun anı veya çarpıcı tepki var mı?
@@ -207,12 +223,13 @@ KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
 3. Klipler birbirleriyle çakışmamalı.
 4. İLK YARIM SANİYE KURALI (0.18 sn MEDYAN): Klibi sakin boşluktan veya nefesten başlatma — konuşmanın/tepkilerin tam ilk hecesinden başlat; tepki/kahkaha biter bitmez kes (ideal süre 22-35 saniye).
 5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
-6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText) ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
+6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText), outroCta ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
 7. SOMUT & KISA BAŞLIK + "AI YAZMIŞ" İŞARETİ YASAĞI (<= 52 KARAKTER):
    - Başlık EN FAZLA 52 karakter olsun, yayıncı adı ve en vurucu/somut kelime EN BAŞTA gelsin.
    - "Beklenmedik Olay!", "Bunu Hiç Beklemiyordu!", "Sınırları Zorluyor!", uzun tire (—) gibi jenerik AI klişelerini YASAKLA! Onun yerine klibin içindeki SOMUT nesneyi, sayıyı veya gerçek repliği yaz (ör: "${streamerName || 'Cordiseps'}: \\"1000$ Yatırıp 700$ Kazandık\\" 😂" veya "${streamerName || 'Elraenn'}: \\"Ne Açık Bıraktınız?!\\" 😱").
    - VAAT TESTİ: Başlığın ve hookText'in verdiği söz klibin içinde gerçekten gerçekleşmeli (boş tıklama yemi yasak).
    - ÇİFT KATMAN KURALI: Ekrandaki hookText (2-4 kelime) ASLA başlığı tekrar etmesin; başlığı tamamlayan ikinci bir merak/gerilim cümlesi söylesin (ör: Başlık replikse, hookText "SON SANİYEYE DİKKAT" veya "3 SANİYE SONRA FARK ETTİ" gibi olsun).
+   - outroCta: Videonun son 2.2 saniyesinde ekranda çıkacak 2-5 kelimelik yorum sorusu (ör: "SEN OLSAN NE YAPARDIN? 👇" veya "SENCE HAKLI MI? 👇").
    - Hashtags listesine sadece en güçlü 3-4 etiketi koy (yayıncı adı + oyun adı + shorts).
 8. ETKİLEŞİM & YORUM TETİKLEYİCİ (10K+ DALGA KURALI): Açıklama (description) sonuna mutlaka izleyiciyi yorum yapmaya iten kısa, samimi bir soru ekle (ör: "Siz olsanız ne tepki verirdiniz? Yorumlara yazın 👇" veya "Bu anı canlı izleyenler var mı? 😂").
 
@@ -223,37 +240,8 @@ ${heatmapSummary}
 ${peaksSummary}
 
 --- ZAMAN DAMGALI TRANSKRİPT ---
-${transcriptText}
+${chunkText}
 `;
-
-  const models = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
-  let rawJson = '';
-  for (let attempt = 0; attempt < models.length; attempt++) {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const interaction: any = await ai.interactions.create({
-        model: models[attempt],
-        input: prompt,
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: HIGHLIGHTS_SCHEMA,
-        },
-      } as never);
-      rawJson = interaction.output_text || '';
-      break;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if ((msg.includes('503') || msg.includes('429')) && attempt < models.length - 1) {
-        await new Promise((r) => setTimeout(r, 4000));
-        continue;
-      }
-      throw err;
-    }
-  }
-  if (!rawJson) {
-    return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
-  }
 
   interface RawClip extends Omit<HighlightClip, 'id' | 'scoreBreakdown'> {
     hookStrength?: number;
@@ -262,8 +250,53 @@ ${transcriptText}
     retentionPacing?: number;
   }
 
-  const parsed = JSON.parse(rawJson) as { clips?: RawClip[] };
-  const rawClips = parsed.clips || [];
+  const models = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+  const allRawClips: RawClip[] = [];
+
+  for (let cIdx = 0; cIdx < transcriptChunks.length; cIdx++) {
+    const prompt = buildPromptForChunk(transcriptChunks[cIdx], cIdx, transcriptChunks.length);
+    let rawJson = '';
+    for (let attempt = 0; attempt < models.length; attempt++) {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const interaction: any = await ai.interactions.create({
+          model: models[attempt],
+          input: prompt,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: HIGHLIGHTS_SCHEMA,
+          },
+        } as never);
+        rawJson = interaction.output_text || '';
+        break;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if ((msg.includes('503') || msg.includes('429')) && attempt < models.length - 1) {
+          await new Promise((r) => setTimeout(r, 4000));
+          continue;
+        }
+        if (transcriptChunks.length > 1) break; // keep candidates from other chunks if one chunk fails
+        throw err;
+      }
+    }
+    if (rawJson) {
+      try {
+        const parsed = JSON.parse(rawJson) as { clips?: RawClip[] };
+        if (Array.isArray(parsed.clips)) {
+          allRawClips.push(...parsed.clips);
+        }
+      } catch {
+        // ignore malformed chunk JSON
+      }
+    }
+  }
+
+  if (allRawClips.length === 0) {
+    return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
+  }
+
+  const rawClips = allRawClips;
 
   const sanitized: HighlightClip[] = rawClips
     .map((c) => {
@@ -279,6 +312,7 @@ ${transcriptText}
       );
       const cleanTitle = sanitizeTitleText(c.title) || 'Efsane Yayın Anı!';
       const cleanHook = sanitizeTitleText(c.hookText) || 'BU AN KAÇMAZ!';
+      const cleanOutro = sanitizeTitleText(c.outroCta || '') || 'SEN OLSAN NE YAPARDIN? 👇';
       const cleanDesc = sanitizeTitleText(c.description);
       return {
         id: crypto.randomBytes(5).toString('hex'),
@@ -286,6 +320,7 @@ ${transcriptText}
         endSec: Math.round(endSec * 100) / 100,
         title: cleanTitle,
         hookText: cleanHook,
+        outroCta: cleanOutro,
         description: cleanDesc,
         hashtags: (c.hashtags || []).map((t) => t.replace(/^#/, '').trim()).filter(Boolean),
         reason: c.reason,

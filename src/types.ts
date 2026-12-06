@@ -75,6 +75,7 @@ export interface HighlightClip {
   endSec: number;
   title: string;
   hookText: string;
+  outroCta?: string;
   description: string;
   hashtags: string[];
   reason: string;

@@ -1,4 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { ROOT_DIR } from '../src/config.js';
 import { ensureYtDlp } from '../src/utils/ytdlp.js';
 
 const CHANNEL_HANDLE = process.env.CLIPFORGE_CHANNEL || '@Clipexe-40';
@@ -62,6 +65,29 @@ async function main() {
   console.log(`Kanal: ${CHANNEL_HANDLE} | Toplam Shorts: ${stats.length} | Toplam İzlenme: ${totalViews} | Ort. İzlenme: ${avgViews} | Beğeni: ${totalLikes}`);
   for (const s of stats) {
     console.log(`  - [${s.uploadDate}] (${s.duration}s) ${s.views} izlenme, ${s.likes} beğeni | ${s.title} -> https://youtube.com/shorts/${s.id}`);
+  }
+
+  // Self-optimizing streamer weights: compute average views per streamer (only matured videos >= 50 views)
+  const knownStreamers = ['elraenn', 'rraenee', 'ebonivon', 'hype', 'holmes', 'cordiseps'];
+  const perStreamer: Record<string, number[]> = {};
+  for (const s of stats) {
+    if (s.views < 50) continue;
+    const lower = s.title.toLowerCase();
+    const matched = knownStreamers.find((k) => lower.includes(k));
+    if (matched) {
+      (perStreamer[matched] ||= []).push(s.views);
+    }
+  }
+  const avgs = Object.entries(perStreamer).map(([k, arr]) => [k, arr.reduce((a, b) => a + b, 0) / arr.length] as const);
+  if (avgs.length >= 2) {
+    const overallAvg = avgs.reduce((a, [, v]) => a + v, 0) / avgs.length;
+    const weights: Record<string, number> = {};
+    for (const [k, v] of avgs) {
+      weights[k] = Math.round((v / Math.max(1, overallAvg)) * 100) / 100;
+    }
+    fs.writeFileSync(path.join(ROOT_DIR, 'channel-weights.json'), JSON.stringify(weights, null, 2), 'utf-8');
+    console.log('\n--- Otomatik Yayıncı Performans Ağırlıkları (channel-weights.json güncellendi) ---');
+    console.log(JSON.stringify(weights));
   }
 
   // 2) Fetch recent GitHub Actions runs
