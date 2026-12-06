@@ -205,14 +205,15 @@ KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
 1. YAYIN AÇILIŞI, KAMERA/MİKROFON TESTİ, "HOŞ GELDİNİZ / SESİM GELİYOR MU" GİBİ GİRİŞ ANLARINI KESİNLİKLE SEÇME!
 2. Her klip mutlaka ${minClipSeconds} ile ${maxClipSeconds} saniye arasında olmalı (video kısaysa mevcut süreyi aşma).
 3. Klipler birbirleriyle çakışmamalı.
-4. İLK 1 SANİYE AKSİYON & LOOP KURALI: Klibi sakin boşluktan başlatma — tam aksiyon, şok tepki veya komik cümlenin başladığı andan (0.5 sn önce) başlat; tepki/kahkaha biter bitmez kes (ideal süre 18-35 saniye, böylece izlenme yüzdesi %100'ü aşar).
+4. İLK YARIM SANİYE KURALI (0.18 sn MEDYAN): Klibi sakin boşluktan veya nefesten başlatma — konuşmanın/tepkilerin tam ilk hecesinden başlat; tepki/kahkaha biter bitmez kes (ideal süre 22-35 saniye).
 5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
 6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText) ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
-7. TÜRKİYE VİRAL BAŞLIK FORMÜLÜ & YAYINCI SEO: Başlık en fazla 55-65 karakter olsun, 0.5 saniyede okunsun ve şu 3 kanıtlanmış kalıptan birini kullansın:
-   - Tepki/Şok: "${streamerName || 'Elraenn'} Çıldırdı! 😱"
-   - Merak Boşluğu: "${streamerName || 'Rraenee'} Sonunda Bunu Beklemiyordu 👀"
-   - Efsane Replik: "${streamerName || 'Elraenn'}: \\"Kısa komik replik\\" 😂"
-   Hashtags listesine sadece en güçlü 3-4 etiketi koy (yayıncı adı + oyun adı + shorts).
+7. SOMUT & KISA BAŞLIK + "AI YAZMIŞ" İŞARETİ YASAĞI (<= 52 KARAKTER):
+   - Başlık EN FAZLA 52 karakter olsun, yayıncı adı ve en vurucu/somut kelime EN BAŞTA gelsin.
+   - "Beklenmedik Olay!", "Bunu Hiç Beklemiyordu!", "Sınırları Zorluyor!", uzun tire (—) gibi jenerik AI klişelerini YASAKLA! Onun yerine klibin içindeki SOMUT nesneyi, sayıyı veya gerçek repliği yaz (ör: "${streamerName || 'Cordiseps'}: \\"1000$ Yatırıp 700$ Kazandık\\" 😂" veya "${streamerName || 'Elraenn'}: \\"Ne Açık Bıraktınız?!\\" 😱").
+   - VAAT TESTİ: Başlığın ve hookText'in verdiği söz klibin içinde gerçekten gerçekleşmeli (boş tıklama yemi yasak).
+   - ÇİFT KATMAN KURALI: Ekrandaki hookText (2-4 kelime) ASLA başlığı tekrar etmesin; başlığı tamamlayan ikinci bir merak/gerilim cümlesi söylesin (ör: Başlık replikse, hookText "SON SANİYEYE DİKKAT" veya "3 SANİYE SONRA FARK ETTİ" gibi olsun).
+   - Hashtags listesine sadece en güçlü 3-4 etiketi koy (yayıncı adı + oyun adı + shorts).
 8. ETKİLEŞİM & YORUM TETİKLEYİCİ (10K+ DALGA KURALI): Açıklama (description) sonuna mutlaka izleyiciyi yorum yapmaya iten kısa, samimi bir soru ekle (ör: "Siz olsanız ne tepki verirdiniz? Yorumlara yazın 👇" veya "Bu anı canlı izleyenler var mı? 😂").
 
 --- İZLEYİCİ ISI HARİTASI (EN ÇOK TEKRAR İZLENEN ANLAR) ---

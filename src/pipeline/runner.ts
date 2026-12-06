@@ -280,7 +280,23 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
         const jumpCutSegments = segProbe.hasAudio
           ? await computeJumpCutSegments(tempSegPath, segDur, -34, 0.7)
           : [{ start: 0, end: segDur }];
-        const didJumpCut = jumpCutSegments.length > 1;
+
+        // First Half-Second Rule (0.18s median): trim leading dead air if first spoken word starts > 0.45s in
+        const firstWordStart = segWords.length > 0 ? segWords[0].startSec : 0;
+        if (
+          jumpCutSegments.length > 0 &&
+          jumpCutSegments[0].start === 0 &&
+          firstWordStart > 0.45 &&
+          firstWordStart < Math.min(3.5, segDur * 0.25) &&
+          jumpCutSegments[0].end > firstWordStart + 0.5
+        ) {
+          jumpCutSegments[0] = {
+            start: Math.max(0, firstWordStart - 0.15),
+            end: jumpCutSegments[0].end,
+          };
+        }
+
+        const didJumpCut = jumpCutSegments.length > 1 || (jumpCutSegments[0]?.start ?? 0) > 0.05;
         const finalDur = jumpCutSegments.reduce((s, seg) => s + (seg.end - seg.start), 0);
 
         // Remap karaoke subtitle word timings onto the new jump-cut timeline!
