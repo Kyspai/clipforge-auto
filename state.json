@@ -251,9 +251,60 @@
       "clipIds": [
         "1bdfba334e"
       ]
+    },
+    "https://www.youtube.com/watch?v=W14Zf7pnYI0": {
+      "processedAt": "2026-12-07T19:04:38.658Z",
+      "clipIds": [
+        "0902ae4d03"
+      ]
+    },
+    "W14Zf7pnYI0": {
+      "processedAt": "2026-12-07T19:04:38.659Z",
+      "clipIds": [
+        "0902ae4d03"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "0902ae4d03",
+        "startSec": 1678,
+        "endSec": 1708,
+        "title": "Eray: Polisler Bizi Korumaya Başladı! 😱",
+        "hookText": "BÖYLE BİR ŞEY OLMADI",
+        "outroCta": "BÖYLE POLİS GÖRDÜN MÜ? 👇",
+        "description": "Eray oyunda polisle anlaşıp soygun yaparken polislerin onları korumaya başladığını görünce gözlerine inanamıyor! Siz hiç böyle bir olay yaşadınız mı? Yorumlara yazın! 👇",
+        "hashtags": [
+          "eray",
+          "robrun",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Soygun yaparken polislerin kendilerini koruduğunu fark eden Eray'ın şaşkınlık ve eğlence dolu anı izleyiciyi hemen yakalıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796670088397_1_eray-polisler-bizi-korumaya-basladi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796670088397_1_eray-polisler-bizi-korumaya-basladi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796670088397_1_eray-polisler-bizi-korumaya-basladi.json",
+      "durationSec": 25.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-07T19:04:36.967Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "ceF36eCDPGo",
+          "url": "https://youtube.com/shorts/ceF36eCDPGo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-07T19:04:38.651Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1bdfba334e",
