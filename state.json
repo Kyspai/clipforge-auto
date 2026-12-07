@@ -239,9 +239,60 @@
       "clipIds": [
         "fec8f76f5d"
       ]
+    },
+    "https://www.youtube.com/watch?v=ctOju0hQpbc": {
+      "processedAt": "2026-12-07T16:03:03.630Z",
+      "clipIds": [
+        "1bdfba334e"
+      ]
+    },
+    "ctOju0hQpbc": {
+      "processedAt": "2026-12-07T16:03:03.630Z",
+      "clipIds": [
+        "1bdfba334e"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1bdfba334e",
+        "startSec": 28.08,
+        "endSec": 33.08,
+        "title": "Hype: \"Vallahi Sponsorluğu Yakıyorduk!\" 😱",
+        "hookText": "CANLI YAYINDA BÜYÜK ŞOK",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Hype canlı yayında gelen sürpriz mesajla neye uğradığını şaşırdı! Sponsorluk az daha gidiyordu... Sizce yayında ne yaşandı? Yorumlara yazın 👇",
+        "hashtags": [
+          "hype",
+          "tft",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Gelen beklenmedik mesaj sonrası Hype'ın sponsorluk endişesiyle verdiği anlık ve komik tepki izleyiciyi ekrana kilitliyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796659297289_1_hype-vallahi-sponsorlugu-yakiyorduk.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796659297289_1_hype-vallahi-sponsorlugu-yakiyorduk.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796659297289_1_hype-vallahi-sponsorlugu-yakiyorduk.json",
+      "durationSec": 4.47,
+      "cropMode": "center",
+      "createdAt": "2026-12-07T16:03:02.524Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "JBytvSIsmHU",
+          "url": "https://youtube.com/shorts/JBytvSIsmHU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-07T16:03:03.628Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "fec8f76f5d",
