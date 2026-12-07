@@ -227,9 +227,60 @@
       "clipIds": [
         "2253a653b7"
       ]
+    },
+    "https://www.youtube.com/watch?v=_LWSPgPI2ek": {
+      "processedAt": "2026-12-07T11:53:52.294Z",
+      "clipIds": [
+        "fec8f76f5d"
+      ]
+    },
+    "_LWSPgPI2ek": {
+      "processedAt": "2026-12-07T11:53:52.294Z",
+      "clipIds": [
+        "fec8f76f5d"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "fec8f76f5d",
+        "startSec": 738,
+        "endSec": 770,
+        "title": "Eray: \"Sesini Yükseltme Bana!\" 😂",
+        "hookText": "TAKIMA KAPTANLIK TASLIYOR",
+        "outroCta": "TAKIM KAPTANIN BÖYLE Mİ? 👇",
+        "description": "Eray roundu aldırınca takım arkadaşına bir anda kaptanlık taslamaya başlıyor. Sizin takımda da böyle emir yağdıran biri var mı? 😂",
+        "hashtags": [
+          "eray",
+          "cs2",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Eray'ın round içi gerginlikte takım arkadaşını azarlayıp kaptanlık tasladığı diyalog CS2 ekipleri için çok tanıdık ve komik bir an oluşturuyor.",
+        "viralityScore": 87,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796644297833_1_eray-sesini-yukseltme-bana.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796644297833_1_eray-sesini-yukseltme-bana.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796644297833_1_eray-sesini-yukseltme-bana.json",
+      "durationSec": 30.38,
+      "cropMode": "split",
+      "createdAt": "2026-12-07T11:53:50.456Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Exz9wIWbLEc",
+          "url": "https://youtube.com/shorts/Exz9wIWbLEc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-07T11:53:52.291Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "2253a653b7",
