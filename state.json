@@ -263,9 +263,60 @@
       "clipIds": [
         "0902ae4d03"
       ]
+    },
+    "https://www.youtube.com/watch?v=jMWA6orIDno": {
+      "processedAt": "2026-12-08T11:58:21.464Z",
+      "clipIds": [
+        "049e3728a8"
+      ]
+    },
+    "jMWA6orIDno": {
+      "processedAt": "2026-12-08T11:58:21.464Z",
+      "clipIds": [
+        "049e3728a8"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "049e3728a8",
+        "startSec": 1146,
+        "endSec": 1177,
+        "title": "Eray Ekibi Şokta: \"Roma Diktatörü Müydüm?\" 😂",
+        "hookText": "AZ ÖNCE İNSAN DEĞİLDİ",
+        "outroCta": "BU SORUYA PUANIN KAÇ? 👇",
+        "description": "Stuck On Me oyununda insan olmadığını öğrendikten hemen sonra Roma diktatörü olup olmadığını soran oyuncu Eray ve ekibini gülmekten kırdı! Siz bu soruyu duysanız ne tepki verirdiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "eray",
+          "stuckonme",
+          "shorts",
+          "oyun"
+        ],
+        "reason": "İnsan olmadığını öğrenen oyuncunun saniyeler sonra Roma diktatörü olup olmadığını sorması ve ekibin anında verdiği komik tepki tek başına son derece anlaşılır ve eğlenceli.",
+        "viralityScore": 85,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796730969783_1_eray-ekibi-sokta-roma-diktatoru-muydum.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796730969783_1_eray-ekibi-sokta-roma-diktatoru-muydum.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796730969783_1_eray-ekibi-sokta-roma-diktatoru-muydum.json",
+      "durationSec": 24.71,
+      "cropMode": "split",
+      "createdAt": "2026-12-08T11:58:19.435Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Fozj-iLpG7w",
+          "url": "https://youtube.com/shorts/Fozj-iLpG7w",
+          "privacy": "public",
+          "uploadedAt": "2026-12-08T11:58:21.461Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "0902ae4d03",
