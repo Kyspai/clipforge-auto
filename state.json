@@ -275,9 +275,60 @@
       "clipIds": [
         "049e3728a8"
       ]
+    },
+    "https://www.youtube.com/watch?v=iYJcVTMMb20": {
+      "processedAt": "2026-12-08T16:02:46.970Z",
+      "clipIds": [
+        "12c3b0bc0b"
+      ]
+    },
+    "iYJcVTMMb20": {
+      "processedAt": "2026-12-08T16:02:46.971Z",
+      "clipIds": [
+        "12c3b0bc0b"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "12c3b0bc0b",
+        "startSec": 5098,
+        "endSec": 5103,
+        "title": "Eray: \"Eray Yapma Dedikleri An!\" 😱",
+        "hookText": "OYUNU MAHVETTİ!",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Eray saatler süren emeğini bir anda silince ortalık karıştı! Canlı yayındaki bu komik ve şok edici anı kaçırmayın. Siz olsanız ne tepki verirdiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "eray",
+          "lostbitcoin",
+          "shorts",
+          "komikanlar"
+        ],
+        "reason": "Eray'ın yanlışlıkla her şeyi silmesiyle arkadaşının verdiği ani ve komik tepki videonun en yüksek etkileşim potansiyeline sahip anı.",
+        "viralityScore": 97,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 24,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796745654692_1_eray-eray-yapma-dedikleri-an.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796745654692_1_eray-eray-yapma-dedikleri-an.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796745654692_1_eray-eray-yapma-dedikleri-an.json",
+      "durationSec": 4.77,
+      "cropMode": "center",
+      "createdAt": "2026-12-08T16:02:45.121Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "-7lPZQHKvv4",
+          "url": "https://youtube.com/shorts/-7lPZQHKvv4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-08T16:02:46.968Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "049e3728a8",
