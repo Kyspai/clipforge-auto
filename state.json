@@ -287,9 +287,60 @@
       "clipIds": [
         "12c3b0bc0b"
       ]
+    },
+    "https://www.youtube.com/watch?v=mvbMWS6nHLM": {
+      "processedAt": "2026-12-08T18:51:37.343Z",
+      "clipIds": [
+        "1adebdc5c6"
+      ]
+    },
+    "mvbMWS6nHLM": {
+      "processedAt": "2026-12-08T18:51:37.344Z",
+      "clipIds": [
+        "1adebdc5c6"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1adebdc5c6",
+        "startSec": 1411,
+        "endSec": 1440,
+        "title": "wtcN: \"Pembe Saçlı Biri İçin Fazla Özgüvenlisin\" 😂",
+        "hookText": "CEVAP VEREMEYİNCE İSYAN ETTİ",
+        "outroCta": "PEMBE SAÇ YAKIŞMIŞ MI? 👇",
+        "description": "Chat'ten gelen pembe saç yorumuna wtcN'den iddia isyanı! Sizce pembe saç yakışmış mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "feritkarakaya",
+          "hunger",
+          "shorts"
+        ],
+        "reason": "İzleyicinin pembe saçla ilgili laf sokmasına wtcN'nin cevap veremeyip iddia defterini kapattığını söylediği çok samimi ve komik bir an.",
+        "viralityScore": 84,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 21,
+          "retentionPacing": 20
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796755716033_1_wtcn-pembe-sacli-biri-i-cin-fazla-ozguvenlisin.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796755716033_1_wtcn-pembe-sacli-biri-i-cin-fazla-ozguvenlisin.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796755716033_1_wtcn-pembe-sacli-biri-i-cin-fazla-ozguvenlisin.json",
+      "durationSec": 20.83,
+      "cropMode": "split",
+      "createdAt": "2026-12-08T18:51:35.433Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "cWth2gZBfIY",
+          "url": "https://youtube.com/shorts/cWth2gZBfIY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-08T18:51:37.331Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "12c3b0bc0b",
