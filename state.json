@@ -323,9 +323,60 @@
       "clipIds": [
         "572470a628"
       ]
+    },
+    "https://www.youtube.com/watch?v=kNcL3tMBg2k": {
+      "processedAt": "2026-12-09T18:58:24.270Z",
+      "clipIds": [
+        "f5e72db64c"
+      ]
+    },
+    "kNcL3tMBg2k": {
+      "processedAt": "2026-12-09T18:58:24.271Z",
+      "clipIds": [
+        "f5e72db64c"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "f5e72db64c",
+        "startSec": 4498,
+        "endSec": 4525,
+        "title": "Hype: \"Var Mı Yiyen?!\" Dedi Ve Olanlar Oldu 😂",
+        "hookText": "SÖZÜNÜ BİTİREMEDEN VURULDU",
+        "outroCta": "REFLEKS Mİ KORKU MU? 👇",
+        "description": "Goose Goose Duck oyununda tam meydan okurken yaşanan o anlar herkesi kahkahaya boğdu! Sizce bu bir refleks miydi? Yorumlara yazın 👇",
+        "hashtags": [
+          "hype",
+          "goosegooseduck",
+          "shorts",
+          "oyun"
+        ],
+        "reason": "Meydan okuma cümlesinin hemen ardından gelen beklenmedik infaz ve sonrasındaki komik savunma temposu çok yüksek bir etkileşim sunuyor.",
+        "viralityScore": 95,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796842593827_1_hype-var-mi-yiyen-dedi-ve-olanlar-oldu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796842593827_1_hype-var-mi-yiyen-dedi-ve-olanlar-oldu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796842593827_1_hype-var-mi-yiyen-dedi-ve-olanlar-oldu.json",
+      "durationSec": 24.48,
+      "cropMode": "split",
+      "createdAt": "2026-12-09T18:58:22.469Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "BPwmTjCIsO4",
+          "url": "https://youtube.com/shorts/BPwmTjCIsO4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-09T18:58:24.268Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "572470a628",
