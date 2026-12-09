@@ -311,9 +311,60 @@
       "clipIds": [
         "8a418793d9"
       ]
+    },
+    "https://www.youtube.com/watch?v=UrZt_Sk0BtY": {
+      "processedAt": "2026-12-09T16:37:58.748Z",
+      "clipIds": [
+        "572470a628"
+      ]
+    },
+    "UrZt_Sk0BtY": {
+      "processedAt": "2026-12-09T16:37:58.749Z",
+      "clipIds": [
+        "572470a628"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "572470a628",
+        "startSec": 2828,
+        "endSec": 2856,
+        "title": "Rraenee: \"Biz Müslüman Adamız!\" 😱",
+        "hookText": "KORKUDAN NE DİYECEĞİNİ ŞAŞIRDI",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Rraenee korku oyununda iblis ritüeli yaparken çareyi dualara sığınmakta buluyor! 😂 Siz böyle bir durumda kalsanız ne yapardınız? Yorumlarda buluşalım! 👇",
+        "hashtags": [
+          "rraenee",
+          "playablearchive",
+          "korkuoyunu",
+          "shorts"
+        ],
+        "reason": "Korku oyunundaki gerilimli ritüel anında Rraenee'nin iblislere karşı 'Biz Müslüman adamız' tepkisi aşırı komik ve anında viral olabilecek bir mizah barındırıyor.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796834117008_1_rraenee-biz-musluman-adamiz.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796834117008_1_rraenee-biz-musluman-adamiz.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796834117008_1_rraenee-biz-musluman-adamiz.json",
+      "durationSec": 25.69,
+      "cropMode": "split",
+      "createdAt": "2026-12-09T16:37:56.955Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "qR78asuhtvo",
+          "url": "https://youtube.com/shorts/qR78asuhtvo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-09T16:37:58.747Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "8a418793d9",
