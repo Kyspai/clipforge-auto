@@ -299,9 +299,60 @@
       "clipIds": [
         "1adebdc5c6"
       ]
+    },
+    "https://www.youtube.com/watch?v=tXrkFxfdGwQ": {
+      "processedAt": "2026-12-09T12:28:42.629Z",
+      "clipIds": [
+        "8a418793d9"
+      ]
+    },
+    "tXrkFxfdGwQ": {
+      "processedAt": "2026-12-09T12:28:42.630Z",
+      "clipIds": [
+        "8a418793d9"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "8a418793d9",
+        "startSec": 1437,
+        "endSec": 1442,
+        "title": "wtcN: \"Kanka Nasıl İneceğiz Oraya?!\" 😱",
+        "hookText": "GÖRKI YANLIŞLIKLA VURDU",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Ferit ve ekibinin kalede loot peşindeyken yaşadığı ani düşüş ve komik anlar! Siz olsanız o parkuru geçer miydiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "hunger",
+          "shorts",
+          "oyun"
+        ],
+        "reason": "wtcN'in ani düşüşü ve ekibin verdiği doğal, komik tepki viral potansiyeli çok yüksek bir an oluşturuyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796819258269_1_wtcn-kanka-nasil-i-necegiz-oraya.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796819258269_1_wtcn-kanka-nasil-i-necegiz-oraya.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796819258269_1_wtcn-kanka-nasil-i-necegiz-oraya.json",
+      "durationSec": 4.82,
+      "cropMode": "split",
+      "createdAt": "2026-12-09T12:28:41.143Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "BPxGAvd09LI",
+          "url": "https://youtube.com/shorts/BPxGAvd09LI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-09T12:28:42.628Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1adebdc5c6",
