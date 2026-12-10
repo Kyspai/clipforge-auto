@@ -347,9 +347,60 @@
       "clipIds": [
         "3a8c4968ef"
       ]
+    },
+    "https://www.youtube.com/watch?v=ttIIihzGVNs": {
+      "processedAt": "2026-12-10T16:42:08.022Z",
+      "clipIds": [
+        "20c3125546"
+      ]
+    },
+    "ttIIihzGVNs": {
+      "processedAt": "2026-12-10T16:42:08.023Z",
+      "clipIds": [
+        "20c3125546"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "20c3125546",
+        "startSec": 3735,
+        "endSec": 3765,
+        "title": "Elraenn: Araba Çöktü, 1 Saatlik Yol Bir Anda Gitti! 😱",
+        "hookText": "OYUN ÇÖKTÜ!",
+        "outroCta": "SEN OLSAN RAGE GEÇİRİR MİYDİN? 👇",
+        "description": "Elraenn en kritik yerde tam birinci oluyorken oyunun çöktüğü o efsane an! Canlı yayındaki bu şok anını kaçırmayın.",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "gaming",
+          "türkçe"
+        ],
+        "reason": "Yayıncının en iddialı olduğu anda oyunun crash yemesi ve anlık şok geçirmesi yüksek mizah ve şok barındırıyor.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796920714673_1_elraenn-araba-coktu-1-saatlik-yol-bir-anda-gitti.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796920714673_1_elraenn-araba-coktu-1-saatlik-yol-bir-anda-gitti.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796920714673_1_elraenn-araba-coktu-1-saatlik-yol-bir-anda-gitti.json",
+      "durationSec": 30.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-10T16:42:05.899Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "rdRhwXQTkLk",
+          "url": "https://youtube.com/shorts/rdRhwXQTkLk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-10T16:42:08.019Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "3a8c4968ef",
