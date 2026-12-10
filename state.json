@@ -335,9 +335,60 @@
       "clipIds": [
         "f5e72db64c"
       ]
+    },
+    "https://www.youtube.com/watch?v=m-UdLYyn1Tw": {
+      "processedAt": "2026-12-10T12:30:34.556Z",
+      "clipIds": [
+        "3a8c4968ef"
+      ]
+    },
+    "m-UdLYyn1Tw": {
+      "processedAt": "2026-12-10T12:30:34.556Z",
+      "clipIds": [
+        "3a8c4968ef"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "3a8c4968ef",
+        "startSec": 2468,
+        "endSec": 2473,
+        "title": "Eray: \"Mahmut Orhan'la Neler Yapıyorlar Böyle?!\" 💀",
+        "hookText": "MAHMUT ORHAN ŞOKU!",
+        "outroCta": "BÖYLE HİKAYE Mİ OLUR? 👇",
+        "description": "Gartic Phone hikaye modunda işler tamamen çığrından çıkıyor! Eray ve arkadaşları yazdıkları inanılmaz hikayeyi okurken kahkahaya boğuluyor. Siz olsanız bu hikayenin sonunu nasıl bağlardınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "shorts",
+          "eray",
+          "garticphone",
+          "komik"
+        ],
+        "reason": "Yayıncının hikaye modundaki absürt yazılan satırlara verdiği doğal ve isyankar tepki izleyiciyi koparıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796905763652_1_eray-mahmut-orhan-la-neler-yapiyorlar-boyle.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796905763652_1_eray-mahmut-orhan-la-neler-yapiyorlar-boyle.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796905763652_1_eray-mahmut-orhan-la-neler-yapiyorlar-boyle.json",
+      "durationSec": 5.02,
+      "cropMode": "center",
+      "createdAt": "2026-12-10T12:30:33.027Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "7AU9BgNTUeQ",
+          "url": "https://youtube.com/shorts/7AU9BgNTUeQ",
+          "privacy": "public",
+          "uploadedAt": "2026-12-10T12:30:34.553Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "f5e72db64c",
