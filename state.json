@@ -359,9 +359,60 @@
       "clipIds": [
         "20c3125546"
       ]
+    },
+    "https://www.youtube.com/watch?v=yPXqvs6uf9I": {
+      "processedAt": "2026-12-10T19:05:32.861Z",
+      "clipIds": [
+        "599781ddfb"
+      ]
+    },
+    "yPXqvs6uf9I": {
+      "processedAt": "2026-12-10T19:05:32.861Z",
+      "clipIds": [
+        "599781ddfb"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "599781ddfb",
+        "startSec": 226,
+        "endSec": 253,
+        "title": "wtcN: \"Yanlışlıkla Sıktım, Bütün Armor Gitti!\"",
+        "hookText": "BU HATA PAHALIYA PATLADI",
+        "outroCta": "SENİN BAŞINA GELDİ Mİ? 👇",
+        "description": "wtcN keyifli keyifli şarkı söylerken bir anda yanlışlıkla ateş edince olanlar oldu! Tüm zırhını sıfırladığı o anı kaçırmayın. Sizin de yanlış tuşa basıp her şeyi mahvettiğiniz oldu mu? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "hunger",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Keyifle şarkı söylerken yanlışlıkla ateş edip tüm zırhını kaybetmesi ve ardından kendi kendine verdiği samimi tepki yüksek komedi ve izleyici empatisi yaratıyor.",
+        "viralityScore": 84,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796929436467_1_wtcn-yanlislikla-siktim-butun-armor-gitti.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796929436467_1_wtcn-yanlislikla-siktim-butun-armor-gitti.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1796929436467_1_wtcn-yanlislikla-siktim-butun-armor-gitti.json",
+      "durationSec": 22.89,
+      "cropMode": "split",
+      "createdAt": "2026-12-10T19:05:30.605Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Td8hKAgMYSk",
+          "url": "https://youtube.com/shorts/Td8hKAgMYSk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-10T19:05:32.851Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "20c3125546",
