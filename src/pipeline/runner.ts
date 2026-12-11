@@ -350,7 +350,25 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
           };
         }
 
-        const didJumpCut = jumpCutSegments.length > 1 || (jumpCutSegments[0]?.start ?? 0) > 0.05;
+        // Hard-Loop Ending Trim (#3): cut dead silence after the last spoken word so the Short snaps cleanly back to 0:00
+        const lastWordEnd = segWords.length > 0 ? segWords[segWords.length - 1].endSec : segDur;
+        const lastSegIdx = jumpCutSegments.length - 1;
+        if (
+          lastSegIdx >= 0 &&
+          lastWordEnd > 12 &&
+          jumpCutSegments[lastSegIdx].end - lastWordEnd > 0.45 &&
+          lastWordEnd + 0.18 > jumpCutSegments[lastSegIdx].start + 1.0
+        ) {
+          jumpCutSegments[lastSegIdx] = {
+            start: jumpCutSegments[lastSegIdx].start,
+            end: Math.min(segDur, lastWordEnd + 0.18),
+          };
+        }
+
+        const didJumpCut =
+          jumpCutSegments.length > 1 ||
+          (jumpCutSegments[0]?.start ?? 0) > 0.05 ||
+          (jumpCutSegments[lastSegIdx]?.end ?? segDur) < segDur - 0.15;
         const finalDur = jumpCutSegments.reduce((s, seg) => s + (seg.end - seg.start), 0);
 
         // Remap karaoke subtitle word timings onto the new jump-cut timeline!

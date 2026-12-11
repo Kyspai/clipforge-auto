@@ -213,7 +213,7 @@ export async function selectHighlightsHybrid(
 ${streamerContext ? `${streamerContext}\n` : ''}Video Toplam Süresi: ${durationSec.toFixed(1)} saniye${totalChunks > 1 ? ` (Bölüm ${chunkIndex + 1}/${totalChunks})` : ''}
 VİRAL PUANLAMA KRİTERLERİ (Toplam 100 Puan):
 - hookStrength (0-25): İlk 2 saniyede şok/merak/kahkaha ile kaydırmayı durduruyor mu?
-- humorOrShock (0-25): Gerçek bir kahkaha, rage, fail, beklenmedik oyun anı veya çarpıcı tepki var mı?
+- humorOrShock (0-25): ÖNCELİK SIRASI: (1) Ekip içi sert tartışma/kavga/troll, (2) Büyük oyun faili veya 1 saatlik emeğin çöp olması, (3) Gerçek sinir krizi (rage) veya kahkaha patlaması, (4) Şok edici beklenmedik olay. Sakin, düz sohbet ve düşük enerjili anlara DÜŞÜK puan ver ve ele!
 - standaloneClarity (0-25): Yayının öncesini bilmeyen biri tek başına izleyip keyif alabilir mi?
 - retentionPacing (0-25): Sıkıcı boşluk olmadan sonuna kadar ve tekrar izletir mi?
 

@@ -88,7 +88,9 @@ export async function renderVerticalClip(params: RenderClipParams): Promise<stri
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   const duration = Math.max(1, endSec - startSec);
   const useJumpCut = Boolean(
-    jumpCutSegments && (jumpCutSegments.length > 1 || (jumpCutSegments.length === 1 && jumpCutSegments[0].start > 0.05))
+    jumpCutSegments &&
+      (jumpCutSegments.length > 1 ||
+        (jumpCutSegments.length === 1 && (jumpCutSegments[0].start > 0.05 || jumpCutSegments[0].end < duration - 0.15)))
   );
 
   const subSuffix = assSubtitlePath
