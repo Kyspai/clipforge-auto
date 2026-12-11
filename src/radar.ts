@@ -257,20 +257,30 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
     console.log(
       `\n[Radar] [Taze Öncelikli Seçim!] ${cleanStreamerName} — ${vid.title}${ageHours !== null ? ` (${ageHours} saat önce yüklendi)` : ''} (${vid.url})`
     );
-    await runPipeline({
-      sourceUrl: vid.url,
-      streamerName: cleanStreamerName,
-      cropMode: ch.mode || 'split',
-      webcamPreset: ch.webcam || 'bottom-left',
-      maxClips: ch.maxClips ?? 1,
-      autoUpload: ch.autoUpload ?? false,
-      privacy: ch.privacy || 'public',
-      scheduleUploads: ch.scheduleUploads ?? false,
-      onProgress: (stage, msg, pct) => {
-        console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
-      },
-    });
-    processedThisRun++;
+    try {
+      await runPipeline({
+        sourceUrl: vid.url,
+        streamerName: cleanStreamerName,
+        cropMode: ch.mode || 'split',
+        webcamPreset: ch.webcam || 'bottom-left',
+        maxClips: ch.maxClips ?? 1,
+        autoUpload: ch.autoUpload ?? false,
+        privacy: ch.privacy || 'public',
+        scheduleUploads: ch.scheduleUploads ?? false,
+        onProgress: (stage, msg, pct) => {
+          console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
+        },
+      });
+      processedThisRun++;
+    } catch (vidErr) {
+      const errMsg = vidErr instanceof Error ? vidErr.message : String(vidErr);
+      console.warn(`[Radar] Video atlandi (${vid.title}): ${errMsg.slice(0, 160)}`);
+      if (/This content isn|Private video|Members-only|Video unavailable/i.test(errMsg)) {
+        markSourceProcessed(vid.id, []);
+        continue;
+      }
+      throw vidErr;
+    }
   }
 
   // 2) Check direct URLs list

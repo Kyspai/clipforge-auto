@@ -300,8 +300,17 @@ ${chunkText}
 
   const sanitized: HighlightClip[] = rawClips
     .map((c) => {
-      const startSec = Math.max(0, Math.min(c.startSec, Math.max(0, durationSec - 5)));
-      const endSec = Math.min(durationSec, Math.max(startSec + 5, c.endSec));
+      const targetMin = Math.min(durationSec, Math.max(12, minClipSeconds));
+      const targetMax = Math.min(durationSec, Math.max(targetMin, maxClipSeconds));
+      let startSec = Math.max(0, Math.min(c.startSec, Math.max(0, durationSec - targetMin)));
+      let endSec = Math.min(durationSec, c.endSec);
+      if (endSec - startSec < targetMin) {
+        endSec = Math.min(durationSec, startSec + targetMin);
+        startSec = Math.max(0, endSec - targetMin);
+      }
+      if (endSec - startSec > targetMax) {
+        endSec = startSec + targetMax;
+      }
       const hookStrength = c.hookStrength ?? 18;
       const humorOrShock = c.humorOrShock ?? 18;
       const standaloneClarity = c.standaloneClarity ?? 18;
