@@ -1,0 +1,98 @@
+name: ClipForge Auto — Weekly 16:9 Compilation
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Son kaç günün klipleri derlensin?'
+        required: false
+        default: '14'
+        type: string
+      max_clips:
+        description: 'Maksimum klip sayısı (16 klip ≈ 8-9 dk mid-roll uygun)'
+        required: false
+        default: '16'
+        type: string
+      auto_upload:
+        description: "YouTube'a 16:9 yatay video olarak otomatik yükle"
+        required: false
+        default: true
+        type: boolean
+      privacy:
+        description: 'YouTube Gizlilik'
+        required: false
+        default: 'public'
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+
+  # Her Pazar 19:00 TR (16:00 UTC) otomatik haftalık 16:9 uzun derleme!
+  schedule:
+    - cron: '0 16 * * 0'
+
+jobs:
+  weekly-compilation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Deno kur (yt-dlp YouTube JS çözücü)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: FFmpeg, Türkçe Fontlar ve yt-dlp kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod a+rx /usr/local/bin/yt-dlp
+
+      - name: Bağımlılıkları kur ve derle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Haftalık 16:9 Yatay Derleme Üret & Yükle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REDIRECT_URI: http://localhost:3457/oauth2callback
+          YOUTUBE_TOKENS_JSON: ${{ secrets.YOUTUBE_TOKENS_JSON }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          DAYS="${{ inputs.days || '7' }}"
+          MAX_CLIPS="${{ inputs.max_clips || '16' }}"
+          PRIVACY="${{ inputs.privacy || 'public' }}"
+          UPLOAD_FLAG="--upload"
+          if [ "${{ inputs.auto_upload }}" = "false" ]; then
+            UPLOAD_FLAG=""
+          fi
+          npm run compile:weekly -- --days "$DAYS" --max-clips "$MAX_CLIPS" --privacy "$PRIVACY" $UPLOAD_FLAG
+
+      - name: Güncel state.json Dosyasını GitHub'a Kaydet
+        if: always()
+        run: |
+          if [ -f state.json ]; then
+            git config user.name "clipforge-bot"
+            git config user.email "clipforge-bot@users.noreply.github.com"
+            git add -f state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(weekly): mark clips included in weekly compilation [skip ci]"
+              git push origin HEAD:main || true
+            fi
+          fi

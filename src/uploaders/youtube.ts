@@ -192,4 +192,52 @@ export class YoutubeUploader implements SocialUploader {
       uploadedAt: new Date().toISOString(),
     };
   }
+
+  async uploadLongForm(params: {
+    videoPath: string;
+    title: string;
+    description: string;
+    tags: string[];
+    privacy?: YoutubePrivacy;
+    categoryId?: string;
+  }): Promise<UploadResult> {
+    const savedTokens = this.loadSavedTokens();
+    if (!savedTokens) {
+      throw new Error('YouTube hesabı bağlı değil (YOUTUBE_TOKENS_JSON eksik).');
+    }
+    const oauth2Client = createOAuthClient();
+    oauth2Client.setCredentials(savedTokens);
+    const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
+    const privacy = params.privacy || 'public';
+
+    const response = await youtube.videos.insert({
+      part: ['snippet', 'status'],
+      requestBody: {
+        snippet: {
+          title: params.title.slice(0, 98).trim(),
+          description: params.description.slice(0, 4900).trim(),
+          tags: params.tags.slice(0, 15),
+          categoryId: params.categoryId || '20',
+        },
+        status: {
+          privacyStatus: privacy,
+          selfDeclaredMadeForKids: false,
+        },
+      },
+      media: {
+        body: fs.createReadStream(params.videoPath),
+      },
+    });
+
+    const videoId = response.data.id || '';
+    if (!videoId) throw new Error('YouTube API video ID döndürmedi.');
+
+    return {
+      platform: 'youtube',
+      videoId,
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+      privacy,
+      uploadedAt: new Date().toISOString(),
+    };
+  }
 }
