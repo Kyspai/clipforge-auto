@@ -1,36 +1,43 @@
 name: ClipForge Auto — Weekly 16:9 Compilation
 
 on:
+  # Manuel tetikleme (varsayılan: unlisted önizleme — sen beğenince public yaparsın!)
   workflow_dispatch:
     inputs:
       days:
-        description: 'Son kaç günün klipleri derlensin?'
+        description: 'Son kaç günün kanıtlanmış viral klipleri derlensin?'
         required: false
         default: '14'
         type: string
       max_clips:
-        description: 'Maksimum klip sayısı (16 klip ≈ 8-9 dk mid-roll uygun)'
+        description: 'Maksimum klip sayısı'
         required: false
-        default: '16'
+        default: '12'
+        type: string
+      min_views:
+        description: 'Minimum Shorts izlenme eşiği (sadece tutan klipler!)'
+        required: false
+        default: '1000'
+        type: string
+      min_likes:
+        description: 'Minimum Shorts beğeni eşiği'
+        required: false
+        default: '4'
         type: string
       auto_upload:
-        description: "YouTube'a 16:9 yatay video olarak otomatik yükle"
+        description: "YouTube'a 16:9 yatay video olarak yükle"
         required: false
         default: true
         type: boolean
       privacy:
-        description: 'YouTube Gizlilik'
+        description: 'YouTube Gizlilik (önce unlisted kontrol önerilir)'
         required: false
-        default: 'public'
+        default: 'unlisted'
         type: choice
         options:
-          - public
           - unlisted
+          - public
           - private
-
-  # Her Pazar 19:00 TR (16:00 UTC) otomatik haftalık 16:9 uzun derleme!
-  schedule:
-    - cron: '0 16 * * 0'
 
 jobs:
   weekly-compilation:
@@ -66,7 +73,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Haftalık 16:9 Yatay Derleme Üret & Yükle
+      - name: Temiz 16:9 Yatay Derleme Üret & Yükle
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -75,14 +82,16 @@ jobs:
           YOUTUBE_TOKENS_JSON: ${{ secrets.YOUTUBE_TOKENS_JSON }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
-          DAYS="${{ inputs.days || '7' }}"
-          MAX_CLIPS="${{ inputs.max_clips || '16' }}"
-          PRIVACY="${{ inputs.privacy || 'public' }}"
+          DAYS="${{ inputs.days || '14' }}"
+          MAX_CLIPS="${{ inputs.max_clips || '12' }}"
+          MIN_VIEWS="${{ inputs.min_views || '1000' }}"
+          MIN_LIKES="${{ inputs.min_likes || '4' }}"
+          PRIVACY="${{ inputs.privacy || 'unlisted' }}"
           UPLOAD_FLAG="--upload"
           if [ "${{ inputs.auto_upload }}" = "false" ]; then
             UPLOAD_FLAG=""
           fi
-          npm run compile:weekly -- --days "$DAYS" --max-clips "$MAX_CLIPS" --privacy "$PRIVACY" $UPLOAD_FLAG
+          npm run compile:weekly -- --days "$DAYS" --max-clips "$MAX_CLIPS" --min-views "$MIN_VIEWS" --min-likes "$MIN_LIKES" --privacy "$PRIVACY" $UPLOAD_FLAG
 
       - name: Güncel state.json Dosyasını GitHub'a Kaydet
         if: always()

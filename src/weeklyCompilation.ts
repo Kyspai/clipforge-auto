@@ -1,18 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { ensureDirectories, OUTPUT_DIR, TEMP_DIR } from './config.js';
 import { YoutubeUploader } from './uploaders/youtube.js';
 import { probeVideo, runProcess } from './utils/ffmpeg.js';
 import { loadState, saveState } from './utils/state.js';
-import { downloadVideoSection } from './utils/ytdlp.js';
+import { downloadVideoSection, ensureYtDlp } from './utils/ytdlp.js';
 
 interface CompilationCandidate {
   clipId: string;
+  youtubeShortId: string;
   sourceUrl: string;
   title: string;
   startSec: number;
   endSec: number;
   viralityScore: number;
+  realViews: number;
+  realLikes: number;
   createdAt: string;
 }
 
@@ -44,51 +48,62 @@ function resolveLinuxFont(): string {
   return '';
 }
 
-async function renderBumperCard(indexNum: number, title: string, outPath: string): Promise<number> {
-  const fontFile = resolveLinuxFont();
-  const fontArg = fontFile ? `:fontfile='${fontFile}'` : '';
-  const cleanTitle = escapeDrawtext(title.replace(/#shorts/gi, '').slice(0, 48));
-  const numText = escapeDrawtext(`#${indexNum}`);
-  const duration = 1.4;
-
-  await runProcess('ffmpeg', [
-    '-y',
-    '-f', 'lavfi',
-    '-i', `color=c=#0d1117:s=1920x1080:r=30:d=${duration}`,
-    '-f', 'lavfi',
-    '-i', `aevalsrc='0.18*exp(-16*t)*sin(2*PI*(220+480*t)*t)':s=48000:d=${duration},aformat=channel_layouts=stereo`,
-    '-vf',
-    `drawbox=x=0:y=490:w=1920:h=140:color=#161b22@0.92:t=fill,drawtext=text='${numText}'${fontArg}:fontsize=96:fontcolor=#FFD600:x=(w-text_w)/2:y=350,drawtext=text='${cleanTitle}'${fontArg}:fontsize=44:fontcolor=white:x=(w-text_w)/2:y=535`,
-    '-c:v', 'libx264',
-    '-preset', 'fast',
-    '-crf', '20',
-    '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac',
-    '-b:a', '192k',
-    '-ar', '48000',
-    '-ac', '2',
-    '-shortest',
-    outPath,
-  ]);
-  return duration;
+function fetchShortLiveStats(ytdlpBin: string, videoId: string): { views: number; likes: number } {
+  try {
+    const out = execFileSync(
+      ytdlpBin,
+      ['--dump-json', '--no-warnings', '--ignore-no-formats-error', `https://www.youtube.com/shorts/${videoId}`],
+      { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 }
+    );
+    const d = JSON.parse(out.trim().split('\n').pop() || '{}') as Record<string, unknown>;
+    return {
+      views: Number(d.view_count || 0),
+      likes: Number(d.like_count || 0),
+    };
+  } catch {
+    return { views: 0, likes: 0 };
+  }
 }
 
-async function normalizeHorizontalSegment(
+/**
+ * Clean, zero-bumper horizontal segment:
+ * - Crisp 1920x1080 30fps with ultra-snappy 0.12s visual/audio micro-fade (no jarring clicks, no ugly black screens!)
+ * - Minimal top-left streamer pill that shows ONLY for the first 3.5 seconds so it never blocks game HUD
+ */
+async function normalizeCleanHorizontalSegment(
   inputPath: string,
-  indexNum: number,
   badgeText: string,
   outPath: string
 ): Promise<number> {
+  const rawProbe = await probeVideo(inputPath);
+  const dur = Math.max(2, rawProbe.durationSec || 25);
+  const fadeOutStart = Math.max(0.5, dur - 0.14).toFixed(2);
   const fontFile = resolveLinuxFont();
   const fontArg = fontFile ? `:fontfile='${fontFile}'` : '';
-  const cleanBadge = escapeDrawtext(`#${indexNum}  ${badgeText.slice(0, 26).toUpperCase()}`);
+  const cleanBadge = escapeDrawtext(badgeText.slice(0, 22).toUpperCase());
+
+  const vf = [
+    'scale=1920:1080:force_original_aspect_ratio=decrease',
+    'pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black',
+    'fps=30',
+    'setsar=1',
+    `drawbox=x=36:y=32:w=300:h=50:color=black@0.58:t=fill:enable='between(t,0.15,3.5)'`,
+    `drawtext=text='${cleanBadge}'${fontArg}:fontsize=25:fontcolor=#FFD600:x=54:y=45:enable='between(t,0.15,3.5)'`,
+    'fade=t=in:st=0:d=0.12',
+    `fade=t=out:st=${fadeOutStart}:d=0.12`,
+  ].join(',');
+
+  const af = [
+    'loudnorm=I=-14:TP=-1.5:LRA=11',
+    'afade=t=in:st=0:d=0.08',
+    `afade=t=out:st=${fadeOutStart}:d=0.10`,
+  ].join(',');
 
   await runProcess('ffmpeg', [
     '-y',
     '-i', inputPath,
-    '-vf',
-    `scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,setsar=1,drawbox=x=42:y=38:w=460:h=58:color=black@0.65:t=fill,drawtext=text='${cleanBadge}'${fontArg}:fontsize=28:fontcolor=#FFD600:x=62:y=53`,
-    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    '-vf', vf,
+    '-af', af,
     '-c:v', 'libx264',
     '-preset', 'fast',
     '-crf', '20',
@@ -100,7 +115,7 @@ async function normalizeHorizontalSegment(
     outPath,
   ]);
   const probe = await probeVideo(outPath);
-  return probe.durationSec || 25;
+  return probe.durationSec || dur;
 }
 
 async function main() {
@@ -111,10 +126,13 @@ async function main() {
     return i >= 0 && args[i + 1] ? args[i + 1] : def;
   };
   const days = Number(getArg('--days', '14'));
-  const maxClips = Number(getArg('--max-clips', '16'));
+  const maxClips = Number(getArg('--max-clips', '12'));
+  const minViews = Number(getArg('--min-views', '1000'));
+  const minLikes = Number(getArg('--min-likes', '4'));
   const autoUpload = args.includes('--upload');
-  const privacy = (getArg('--privacy', 'public') as 'public' | 'unlisted' | 'private');
+  const privacy = (getArg('--privacy', 'unlisted') as 'public' | 'unlisted' | 'private');
 
+  const ytdlpBin = await ensureYtDlp();
   const state = loadState();
   const clipIdToUrl = new Map<string, string>();
   for (const [key, val] of Object.entries(state.processedSources || {})) {
@@ -135,33 +153,42 @@ async function main() {
   const candidates: CompilationCandidate[] = [];
   for (const item of state.clips || []) {
     const c = item.clip;
-    if (!c || !c.id) continue;
+    const ytId = item.uploaded?.youtube?.videoId;
+    if (!c || !c.id || !ytId) continue;
     const createdMs = Date.parse(item.createdAt || '') || 0;
     if (createdMs < cutoffMs) continue;
     if (usedInComp.has(c.id)) continue;
     const sourceUrl = clipIdToUrl.get(c.id);
     if (!sourceUrl || !sourceUrl.includes('youtube.com')) continue;
     const dur = (c.endSec || 0) - (c.startSec || 0);
-    if (dur < 12 || dur > 55) continue;
+    if (dur < 15 || dur > 55) continue;
+
+    // REAL AUDIENCE PROOF: only promote Shorts that real viewers actually watched & liked!
+    const live = fetchShortLiveStats(ytdlpBin, ytId);
+    console.log(`[Weekly 16:9] Aday kontrol: ${c.title} -> ${live.views} izlenme, ${live.likes} beğeni`);
+    if (live.views < minViews || live.likes < minLikes) continue;
 
     candidates.push({
       clipId: c.id,
+      youtubeShortId: ytId,
       sourceUrl,
       title: c.title || 'Komik Yayın Anı',
       startSec: c.startSec,
       endSec: c.endSec,
       viralityScore: Number(c.viralityScore || 80),
+      realViews: live.views,
+      realLikes: live.likes,
       createdAt: item.createdAt,
     });
   }
 
-  // Sort by highest viralityScore, deduplicate by sourceUrl (at most 2 clips per VOD)
-  candidates.sort((a, b) => b.viralityScore - a.viralityScore);
+  // Rank strictly by REAL audience engagement (likes * 150 + views)
+  candidates.sort((a, b) => (b.realLikes * 150 + b.realViews) - (a.realLikes * 150 + a.realViews));
   const selected = candidates.slice(0, maxClips);
 
-  console.log(`[Weekly 16:9] Son ${days} günden ${selected.length} adet en viral klip seçildi.`);
+  console.log(`[Weekly 16:9] Gerçek izlenme/beğeni filtresini geçen ${selected.length} klip seçildi (min ${minViews} izlenme, ${minLikes} beğeni).`);
   if (selected.length < 4) {
-    console.log('[Weekly 16:9] Yeterli yeni klip yok (en az 4 klip gerekli). Bu hafta atlandı.');
+    console.log('[Weekly 16:9] Yeterli kanıtlanmış viral klip yok (en az 4 gerekli). Atlandı.');
     return;
   }
 
@@ -177,10 +204,9 @@ async function main() {
       const item = selected[i];
       const num = i + 1;
       const rawSeg = path.join(TEMP_DIR, `wraw_${stamp}_${num}.mp4`);
-      const bumperPath = path.join(TEMP_DIR, `wbump_${stamp}_${num}.mp4`);
       const normSeg = path.join(TEMP_DIR, `wnorm_${stamp}_${num}.mp4`);
 
-      console.log(`[Weekly 16:9] (${num}/${selected.length}) İndiriliyor: ${item.title} (${item.startSec}s–${item.endSec}s)`);
+      console.log(`[Weekly 16:9] (${num}/${selected.length}) İndiriliyor: ${item.title} (${item.realViews}v / ${item.realLikes}L)`);
       try {
         await downloadVideoSection({
           url: item.sourceUrl,
@@ -191,10 +217,7 @@ async function main() {
         tempFiles.push(rawSeg);
 
         const streamerBadge = item.title.split(':')[0] || `KLİP ${num}`;
-        const bumpDur = await renderBumperCard(num, item.title, bumperPath);
-        tempFiles.push(bumperPath);
-
-        const segDur = await normalizeHorizontalSegment(rawSeg, num, streamerBadge, normSeg);
+        const segDur = await normalizeCleanHorizontalSegment(rawSeg, streamerBadge, normSeg);
         tempFiles.push(normSeg);
 
         chapters.push({
@@ -202,8 +225,8 @@ async function main() {
           title: `#${num} ${item.title.replace(/#shorts/gi, '').trim()}`,
         });
 
-        concatParts.push(bumperPath, normSeg);
-        timelineSec += bumpDur + segDur;
+        concatParts.push(normSeg);
+        timelineSec += segDur;
         usedClipIds.push(item.clipId);
 
         if (fs.existsSync(rawSeg)) fs.unlinkSync(rawSeg);
@@ -213,7 +236,7 @@ async function main() {
     }
 
     if (usedClipIds.length < 3) {
-      throw new Error('Yeterli klip indirilemedi (en az 3 klip gerekli).');
+      throw new Error('Yeterli klip indirilemedi.');
     }
 
     const listPath = path.join(TEMP_DIR, `wconcat_${stamp}.txt`);
@@ -225,7 +248,6 @@ async function main() {
     tempFiles.push(listPath);
 
     const outVideo = path.join(OUTPUT_DIR, `weekly_compilation_${stamp}.mp4`);
-    console.log(`[Weekly 16:9] ${usedClipIds.length} klip birleştiriliyor (~${(timelineSec / 60).toFixed(1)} dk)...`);
     await runProcess('ffmpeg', [
       '-y',
       '-f', 'concat',
@@ -237,11 +259,11 @@ async function main() {
     ]);
 
     const dateLabel = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
-    const title = `HAFTANIN EN KOMİK YAYINCI ANLARI! 😂 (${dateLabel})`;
+    const title = `HAFTANIN EN ÇOK İZLENEN YAYINCI ANLARI! 😂 (${dateLabel})`;
     const chapterLines = chapters.map((c) => `${c.time} ${c.title}`).join('\n');
     const description = [
-      `Bu haftanın en çok güldüren, en şok edici Elraenn, Rraenee, Eray, wtcN, Hype, Ebonivon, Holmes ve Cordiseps yayın kesitlerini tek videoda derledik!`,
-      `En çok hangisine güldünüz? Numarasını yorumlara yazın 👇`,
+      `Bu haftanın en çok izlenen ve en çok beğenilen Elraenn, Rraenee, Eray, wtcN, Hype, Ebonivon, Holmes ve Cordiseps kesitleri tek videoda!`,
+      `En çok hangisine güldünüz? Yorumlarda yazın 👇`,
       '',
       'BÖLÜMLER:',
       chapterLines,
@@ -249,14 +271,8 @@ async function main() {
       '#elraenn #rraenee #eray #wtcn #komikanlar #oyun',
     ].join('\n');
 
-    console.log(`[Weekly 16:9] Derleme hazır: ${outVideo} (${(timelineSec / 60).toFixed(1)} dk)`);
-
     if (autoUpload) {
       const uploader = new YoutubeUploader();
-      if (!uploader.isAuthenticated()) {
-        throw new Error('YouTube OAuth bağlı değil.');
-      }
-      console.log(`[Weekly 16:9] YouTube'a yatay 16:9 video olarak yükleniyor (${privacy})...`);
       const res = await uploader.uploadLongForm({
         videoPath: outVideo,
         title,
@@ -265,9 +281,8 @@ async function main() {
         privacy,
         categoryId: '20',
       });
-      console.log(`[Weekly 16:9] YATAY VİDEO YÜKLENDİ: ${res.url}`);
+      console.log(`[Weekly 16:9] YATAY VİDEO YÜKLENDİ (${privacy}): ${res.url}`);
 
-      // Mark included clips so next week's compilation uses fresh clips
       const freshState = loadState();
       for (const cid of usedClipIds) {
         freshState.processedSources[`weekly_clip_${cid}`] = {
