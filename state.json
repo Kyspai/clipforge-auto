@@ -371,9 +371,60 @@
       "clipIds": [
         "599781ddfb"
       ]
+    },
+    "https://www.youtube.com/watch?v=8Emp3owwMks": {
+      "processedAt": "2026-12-11T16:32:39.736Z",
+      "clipIds": [
+        "b2c1fefb07"
+      ]
+    },
+    "8Emp3owwMks": {
+      "processedAt": "2026-12-11T16:32:39.738Z",
+      "clipIds": [
+        "b2c1fefb07"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "b2c1fefb07",
+        "startSec": 4423,
+        "endSec": 4445,
+        "title": "Rraenee: Kendi Kılıcıyla Ölen Yayıncı 😂",
+        "hookText": "KENDİ KILICINA ÖLDÜ",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Rraenee zorlu oyunda kendi kılıcına ölünce sinirden deliye dönüyor! Bu komik anı kaçırmayın. Siz olsanız ne tepki verirdiniz?",
+        "hashtags": [
+          "shorts",
+          "rraenee",
+          "gaming",
+          "fail"
+        ],
+        "reason": "Yayıncının kendi kılıcıyla vurulup ölümüne gösterdiği absürt ve komik tepki viral potansiyeli çok yüksek bir an.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797006682610_1_rraenee-kendi-kiliciyla-olen-yayinci.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797006682610_1_rraenee-kendi-kiliciyla-olen-yayinci.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797006682610_1_rraenee-kendi-kiliciyla-olen-yayinci.json",
+      "durationSec": 22.02,
+      "cropMode": "center",
+      "createdAt": "2026-12-11T16:32:38.551Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "XZZoha5mFhI",
+          "url": "https://youtube.com/shorts/XZZoha5mFhI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-11T16:32:39.735Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "599781ddfb",
