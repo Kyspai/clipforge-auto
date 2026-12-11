@@ -479,9 +479,60 @@
       "clipIds": [
         "jCNZcrkeoAk"
       ]
+    },
+    "https://www.youtube.com/watch?v=FL6XGkIEOf4": {
+      "processedAt": "2026-12-11T19:04:47.234Z",
+      "clipIds": [
+        "ddf479d350"
+      ]
+    },
+    "FL6XGkIEOf4": {
+      "processedAt": "2026-12-11T19:04:47.235Z",
+      "clipIds": [
+        "ddf479d350"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "ddf479d350",
+        "startSec": 5376,
+        "endSec": 5407,
+        "title": "Hype: Soygunda Polise \"Yanlış Geldik\" Dedi 😂",
+        "hookText": "POLİSİ GÖRÜNCE ÇARK ETTİ",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Hype, GTA 6 soygununda işler ters gidince görevden çıkmak için polislere yanlış geldiğini söylüyor. Sizce bu taktik tutar mıydı? Yorumlara yazın 👇",
+        "hashtags": [
+          "hype",
+          "gta6",
+          "shorts",
+          "oyun"
+        ],
+        "reason": "Soygun sırasında işler sarpa sarınca Hype'ın polislere dönüp ciddi ciddi yanlış geldiklerini söyleyerek görevi sıfırlamaya çalışması tek başına anlaşılır ve çok komik bir fail anı oluşturuyor.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 23,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797015697628_1_hype-soygunda-polise-yanlis-geldik-dedi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797015697628_1_hype-soygunda-polise-yanlis-geldik-dedi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797015697628_1_hype-soygunda-polise-yanlis-geldik-dedi.json",
+      "durationSec": 31,
+      "cropMode": "split",
+      "createdAt": "2026-12-11T19:04:45.828Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "bAaXb7gSTKA",
+          "url": "https://youtube.com/shorts/bAaXb7gSTKA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-11T19:04:47.228Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "b2c1fefb07",
