@@ -407,9 +407,60 @@
       "clipIds": [
         "c434684833"
       ]
+    },
+    "https://www.youtube.com/watch?v=77isN2wloO4": {
+      "processedAt": "2026-12-12T15:54:59.983Z",
+      "clipIds": [
+        "8a6ba02074"
+      ]
+    },
+    "77isN2wloO4": {
+      "processedAt": "2026-12-12T15:54:59.984Z",
+      "clipIds": [
+        "8a6ba02074"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "8a6ba02074",
+        "startSec": 1258.5,
+        "endSec": 1291.5,
+        "title": "Elraenn: \"İçimizde Bir Şey Patladı!\" 💥",
+        "hookText": "KİMSE NE OLDUĞUNU ANLAMADI",
+        "outroCta": "SENCE NE PATLADI? 👇",
+        "description": "Tam arkadaşlarını beklerken bir anda bütün ekip havaya uçtu, son anda Cordi kurtardı! Sizce o an içeride ne patladı? Yorumlara yazın 👇",
+        "hashtags": [
+          "elraenn",
+          "burglignomes",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "İlk bölümde tüm ekip bir anda ne olduğunu anlamadan patlayıp ölünce yaşanan panik ve ardından gelen son saniye kurtarışı yüksek şok ve komedi oluşturuyor.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797090752003_1_elraenn-i-cimizde-bir-sey-patladi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797090752003_1_elraenn-i-cimizde-bir-sey-patladi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797090752003_1_elraenn-i-cimizde-bir-sey-patladi.json",
+      "durationSec": 33.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-12T15:54:58.308Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "TOF4h9_0FmE",
+          "url": "https://youtube.com/shorts/TOF4h9_0FmE",
+          "privacy": "public",
+          "uploadedAt": "2026-12-12T15:54:59.979Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "c434684833",
