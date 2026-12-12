@@ -419,9 +419,60 @@
       "clipIds": [
         "8a6ba02074"
       ]
+    },
+    "https://www.youtube.com/watch?v=UiP4Ks2UVSU": {
+      "processedAt": "2026-12-12T18:58:20.297Z",
+      "clipIds": [
+        "92a0c33e85"
+      ]
+    },
+    "UiP4Ks2UVSU": {
+      "processedAt": "2026-12-12T18:58:20.298Z",
+      "clipIds": [
+        "92a0c33e85"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "92a0c33e85",
+        "startSec": 288,
+        "endSec": 318,
+        "title": "wtcN: \"33.000$'lık Kasa Açılımı\" 😱",
+        "hookText": "33 BİN DOLAR KAZANACAK MI?",
+        "outroCta": "SENCE ÇIKAR MIYDI? 👇",
+        "description": "wtcN 33.000 dolarlık devasa eşya için şansını denerken gerilim tavan yapıyor! Sizce bu risk alınır mıydı? Yorumlara yazın! 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "kasaacma",
+          "shorts"
+        ],
+        "reason": "33.000 dolarlık skin ihtimali ve wtcN'ın son saniyeye kadar sürdürdüğü yüksek gerilimli tepki anı izleyici tutuculuğu yüksek bir Shorts klibi oluşturuyor.",
+        "viralityScore": 84,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 20,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797101779886_1_wtcn-33-000-lik-kasa-acilimi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797101779886_1_wtcn-33-000-lik-kasa-acilimi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797101779886_1_wtcn-33-000-lik-kasa-acilimi.json",
+      "durationSec": 29.52,
+      "cropMode": "center",
+      "createdAt": "2026-12-12T18:58:18.638Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "V9axna-r-PI",
+          "url": "https://youtube.com/shorts/V9axna-r-PI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-12T18:58:20.291Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "8a6ba02074",
