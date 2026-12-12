@@ -395,9 +395,60 @@
       "clipIds": [
         "ddf479d350"
       ]
+    },
+    "https://www.youtube.com/watch?v=ChmsJbrXLv8": {
+      "processedAt": "2026-12-12T12:04:27.000Z",
+      "clipIds": [
+        "c434684833"
+      ]
+    },
+    "ChmsJbrXLv8": {
+      "processedAt": "2026-12-12T12:04:27.033Z",
+      "clipIds": [
+        "c434684833"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "c434684833",
+        "startSec": 2656,
+        "endSec": 2690,
+        "title": "Cordiseps: \"6 Saat Sonra Gelip Ağlıyorsun!\" 😂",
+        "hookText": "BU YORUMA ÇILDIRDI",
+        "outroCta": "SENCE KİM HAKLI? 👇",
+        "description": "Cordiseps 6 saatlik yayında ilk kez GTA RP girince chatteki yoruma fena patladı! Sizce kim haklı? Yorumlara yazın 👇",
+        "hashtags": [
+          "cordiseps",
+          "gtarp",
+          "eightbornv",
+          "shorts"
+        ],
+        "reason": "Cordiseps'in yayına 6 saat geç gelip RP'den şikayet eden izleyiciye verdiği sert ve komik cevap tek başına anlaşılır ve yüksek etkileşim potansiyeline sahip.",
+        "viralityScore": 86,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 24,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797076854774_1_cordiseps-6-saat-sonra-gelip-agliyorsun.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797076854774_1_cordiseps-6-saat-sonra-gelip-agliyorsun.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797076854774_1_cordiseps-6-saat-sonra-gelip-agliyorsun.json",
+      "durationSec": 29.85,
+      "cropMode": "split",
+      "createdAt": "2026-12-12T12:04:25.147Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "NqalkmeKdJc",
+          "url": "https://youtube.com/shorts/NqalkmeKdJc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-12T12:04:26.998Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "ddf479d350",
