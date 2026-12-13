@@ -431,9 +431,60 @@
       "clipIds": [
         "92a0c33e85"
       ]
+    },
+    "https://www.youtube.com/watch?v=_7yCBzY_uhU": {
+      "processedAt": "2026-12-13T12:00:16.373Z",
+      "clipIds": [
+        "4a5abb0cdc"
+      ]
+    },
+    "_7yCBzY_uhU": {
+      "processedAt": "2026-12-13T12:00:16.374Z",
+      "clipIds": [
+        "4a5abb0cdc"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4a5abb0cdc",
+        "startSec": 2309,
+        "endSec": 2336,
+        "title": "Unlost: \"Counter Benim Oyunumdur!\" Eray Çaresiz 😂",
+        "hookText": "ERAY CEVAP VEREMEDİ!",
+        "outroCta": "SENCE KİM KAZANIR? 👇",
+        "description": "Unlost, Dust 2 öncesi iddialı konuşup odadan çıkınca Eray ve ekibi çaresizce gerçeği itiraf ediyor 😂 Sizce bu dev VS'yi kim alır? Yorumlara yazın 👇",
+        "hashtags": [
+          "eray",
+          "unlost",
+          "cs2",
+          "shorts"
+        ],
+        "reason": "Unlost'un iddialı meydan okuması sonrası Eray'ın cevap veremeyip Dust 2'de heykeli dikilecek adam diyerek durumu kabullenmesi çok komik ve viral.",
+        "viralityScore": 91,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 24,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797163142015_1_unlost-counter-benim-oyunumdur-eray-caresiz.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797163142015_1_unlost-counter-benim-oyunumdur-eray-caresiz.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797163142015_1_unlost-counter-benim-oyunumdur-eray-caresiz.json",
+      "durationSec": 21.78,
+      "cropMode": "split",
+      "createdAt": "2026-12-13T12:00:14.805Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "KTqSqPhR-6w",
+          "url": "https://youtube.com/shorts/KTqSqPhR-6w",
+          "privacy": "public",
+          "uploadedAt": "2026-12-13T12:00:16.370Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "92a0c33e85",
