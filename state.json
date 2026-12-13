@@ -443,9 +443,60 @@
       "clipIds": [
         "4a5abb0cdc"
       ]
+    },
+    "https://www.youtube.com/watch?v=g2SFB5xk7xI": {
+      "processedAt": "2026-12-13T15:57:15.316Z",
+      "clipIds": [
+        "ca7c690594"
+      ]
+    },
+    "g2SFB5xk7xI": {
+      "processedAt": "2026-12-13T15:57:15.317Z",
+      "clipIds": [
+        "ca7c690594"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "ca7c690594",
+        "startSec": 3804,
+        "endSec": 3836,
+        "title": "Rraenee: \"Burnum 10 Yerinden Kırıldı!\" 😂",
+        "hookText": "KORKMUYORUM DEDİKTEN SONRA",
+        "outroCta": "SEN OLSAN KORKAR MIYDIN? 👇",
+        "description": "Last Bake oynarken burnunu kıran Rraenee, tam korkmadığını söylerken kürdanlı saldırıya uğruyor! Sizce oyunun en komik anı burası mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "rraenee",
+          "lastbake",
+          "korkuoyunu",
+          "shorts"
+        ],
+        "reason": "Yayıncının abartılı darbe tepkisinin hemen ardından tam korkmadığını söylediği anda kürdanla saldırıya uğraması yüksek komedi ve tempo yaratıyor.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 21,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797177345293_1_rraenee-burnum-10-yerinden-kirildi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797177345293_1_rraenee-burnum-10-yerinden-kirildi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797177345293_1_rraenee-burnum-10-yerinden-kirildi.json",
+      "durationSec": 29.54,
+      "cropMode": "split",
+      "createdAt": "2026-12-13T15:57:14.116Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "89-fi_qKBUk",
+          "url": "https://youtube.com/shorts/89-fi_qKBUk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-13T15:57:15.314Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4a5abb0cdc",
