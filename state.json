@@ -455,9 +455,60 @@
       "clipIds": [
         "ca7c690594"
       ]
+    },
+    "https://www.youtube.com/watch?v=D7f1f8ADWK0": {
+      "processedAt": "2026-12-13T18:59:59.538Z",
+      "clipIds": [
+        "b59fd88943"
+      ]
+    },
+    "D7f1f8ADWK0": {
+      "processedAt": "2026-12-13T18:59:59.539Z",
+      "clipIds": [
+        "b59fd88943"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "b59fd88943",
+        "startSec": 2266,
+        "endSec": 2300,
+        "title": "Cordiseps: \"Bunun İçin Mi Geldim?!\" 😱",
+        "hookText": "SEVİNCİ 3 SANİYE SÜRDÜ",
+        "outroCta": "SEN OLSAN ÇILDIRIR MIYDIN? 👇",
+        "description": "Cordiseps, Trees Hate You oyununda zorlu bölümü tam geçtim diye sevinirken oyunun acımasız tuzağına yakalanıyor! Siz bu noktada oyunu kapatır mıydınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "cordiseps",
+          "treeshateyou",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Zorlu engeli nihayet geçip sevinirken saniyeler içinde oyunun trolüne kurban gitmesi ve verdiği sert tepki izleyiciyi güldürüp sonuna kadar tutuyor.",
+        "viralityScore": 86,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797188276742_1_cordiseps-bunun-i-cin-mi-geldim.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797188276742_1_cordiseps-bunun-i-cin-mi-geldim.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797188276742_1_cordiseps-bunun-i-cin-mi-geldim.json",
+      "durationSec": 31.51,
+      "cropMode": "split",
+      "createdAt": "2026-12-13T18:59:58.072Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "iwiid9KL_lo",
+          "url": "https://youtube.com/shorts/iwiid9KL_lo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-13T18:59:59.535Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "ca7c690594",
