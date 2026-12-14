@@ -491,9 +491,60 @@
       "clipIds": [
         "ebc76db0bd"
       ]
+    },
+    "https://www.youtube.com/watch?v=Ubu6WI-DSUA": {
+      "processedAt": "2026-12-14T19:20:30.228Z",
+      "clipIds": [
+        "c1c9012d48"
+      ]
+    },
+    "Ubu6WI-DSUA": {
+      "processedAt": "2026-12-14T19:20:30.229Z",
+      "clipIds": [
+        "c1c9012d48"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "c1c9012d48",
+        "startSec": 2891,
+        "endSec": 2915,
+        "title": "Hype: \"Sen Troll Yapmıyorsun Oynayamıyorsun!\"",
+        "hookText": "GERÇEK TROLL NASIL YAPILIR",
+        "outroCta": "BÖYLE ARKADAŞIN VAR MI? 👇",
+        "description": "Hype, Pico Park oynarken oyunu sürekli bozan arkadaşına unutulmaz bir ders veriyor! Sizce kim haklı? Yorumlarda buluşalım 👇",
+        "hashtags": [
+          "hype",
+          "picopark",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Hype'ın oyun içinde trolleme bahanesi arkasına sığınan arkadaşına attığı tarihi ve son derece komik ayar tiradı.",
+        "viralityScore": 97,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 24,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797275932970_1_hype-sen-troll-yapmiyorsun-oynayamiyorsun.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797275932970_1_hype-sen-troll-yapmiyorsun-oynayamiyorsun.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797275932970_1_hype-sen-troll-yapmiyorsun-oynayamiyorsun.json",
+      "durationSec": 24.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-14T19:20:28.801Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "7K1TxAnW8xM",
+          "url": "https://youtube.com/shorts/7K1TxAnW8xM",
+          "privacy": "public",
+          "uploadedAt": "2026-12-14T19:20:30.226Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "ebc76db0bd",
