@@ -479,9 +479,60 @@
       "clipIds": [
         "850d4d374b"
       ]
+    },
+    "https://www.youtube.com/watch?v=9tAvX1mTey8": {
+      "processedAt": "2026-12-14T16:55:46.822Z",
+      "clipIds": [
+        "ebc76db0bd"
+      ]
+    },
+    "9tAvX1mTey8": {
+      "processedAt": "2026-12-14T16:55:46.823Z",
+      "clipIds": [
+        "ebc76db0bd"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "ebc76db0bd",
+        "startSec": 84.5,
+        "endSec": 106.5,
+        "title": "Elraenn: Banka Soygununa Pusu Kurduk! 😱",
+        "hookText": "ASANSÖRE PUSU KURDULAR",
+        "outroCta": "BUNU BEKLİYOR MUYDUNUZ? 👇",
+        "description": "Banka soygununda polislere ve rakiplere pusu kurup asansörde bomba patlattıkları an! Siz olsanız ne yapardınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "gaming",
+          "robrun"
+        ],
+        "reason": "Ekip arkadaşlarıyla birlikte banka basıp asansör çıkışında bomba patlattıkları ve büyük loot vurdukları en yüksek heyecanlı an.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797267254253_1_elraenn-banka-soygununa-pusu-kurduk.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797267254253_1_elraenn-banka-soygununa-pusu-kurduk.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797267254253_1_elraenn-banka-soygununa-pusu-kurduk.json",
+      "durationSec": 21.22,
+      "cropMode": "split",
+      "createdAt": "2026-12-14T16:55:45.041Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "fgvTEQ8lIvU",
+          "url": "https://youtube.com/shorts/fgvTEQ8lIvU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-14T16:55:46.820Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "850d4d374b",
