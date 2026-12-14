@@ -39,6 +39,10 @@ on:
           - public
           - private
 
+concurrency:
+  group: clipforge-main
+  cancel-in-progress: false
+
 jobs:
   weekly-compilation:
     runs-on: ubuntu-latest
@@ -63,9 +67,11 @@ jobs:
 
       - name: FFmpeg, Türkçe Fontlar ve yt-dlp kur
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
-          sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-dejavu-core fonts-liberation && break
+            echo "apt-get retry $i..." && sleep 5
+          done
+          sudo curl -fSL --retry 3 --retry-delay 3 https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
           sudo chmod a+rx /usr/local/bin/yt-dlp
 
       - name: Bağımlılıkları kur ve derle
@@ -102,6 +108,10 @@ jobs:
             git add -f state.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(weekly): mark clips included in weekly compilation [skip ci]"
-              git push origin HEAD:main || true
+              for i in 1 2 3; do
+                git pull --rebase --autostash origin main || true
+                git push origin HEAD:main && break
+                sleep 3
+              done
             fi
           fi
