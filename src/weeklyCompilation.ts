@@ -94,7 +94,7 @@ async function normalizeCleanHorizontalSegment(
   ].join(',');
 
   const af = [
-    'loudnorm=I=-14:TP=-1.5:LRA=11',
+    'aresample=48000:async=1,aformat=sample_fmts=fltp:channel_layouts=stereo,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120:makeup=2dB,alimiter=limit=0.95',
     'afade=t=in:st=0:d=0.08',
     `afade=t=out:st=${fadeOutStart}:d=0.10`,
   ].join(',');

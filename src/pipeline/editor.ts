@@ -149,27 +149,12 @@ export async function renderVerticalClip(params: RenderClipParams): Promise<stri
     );
   }
 
-  // 3) Broadcast Audio Mastering: -14 LUFS loudness normalization + opening hook pop SFX + peak zoom-punch SFX
+  // 3) Clean Zero-Latency Broadcast Audio Mastering (48kHz stereo, zero 3s loudnorm pumping/amix distortion)
   let finalAudioMap = audioOutLabel;
   if (probe.hasAudio) {
     const rawAudioRef = audioOutLabel === '[acut]' ? 'acut' : '0:a:0';
     filters.push(
-      `[${rawAudioRef}]loudnorm=I=-14:TP=-1.5:LRA=11[anorm]`,
-      `aevalsrc='0.14*exp(-22*t)*sin(2*PI*(240+520*t)*t)':s=48000:d=0.20,aformat=channel_layouts=stereo[sfx0]`
-    );
-    const mixInputs = ['[anorm]', '[sfx0]'];
-    const peaksForSfx = (punchWindows || []).filter((w) => w.start >= 1.2).slice(0, 2);
-    peaksForSfx.forEach((pw, idx) => {
-      const delayMs = Math.round(pw.start * 1000);
-      const label = `sfxp${idx}`;
-      // Subtle low-end punch/boom accent synced right to the zoom-punch peak
-      filters.push(
-        `aevalsrc='0.16*exp(-14*t)*sin(2*PI*(110-45*t)*t)':s=48000:d=0.28,aformat=channel_layouts=stereo,adelay=${delayMs}|${delayMs}[${label}]`
-      );
-      mixInputs.push(`[${label}]`);
-    });
-    filters.push(
-      `${mixInputs.join('')}amix=inputs=${mixInputs.length}:duration=first:dropout_transition=0:normalize=0[aout]`
+      `[${rawAudioRef}]aresample=48000:async=1,aformat=sample_fmts=fltp:channel_layouts=stereo,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120:makeup=2dB,alimiter=limit=0.95[aout]`
     );
     finalAudioMap = '[aout]';
   }
