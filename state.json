@@ -467,9 +467,60 @@
       "clipIds": [
         "b59fd88943"
       ]
+    },
+    "https://www.youtube.com/watch?v=Wef-oA5Ny3U": {
+      "processedAt": "2026-12-14T12:35:41.039Z",
+      "clipIds": [
+        "850d4d374b"
+      ]
+    },
+    "Wef-oA5Ny3U": {
+      "processedAt": "2026-12-14T12:35:41.041Z",
+      "clipIds": [
+        "850d4d374b"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "850d4d374b",
+        "startSec": 2576,
+        "endSec": 2610,
+        "title": "Eray: \"Yemin Ederim Görmüyorum Ya!\" 😂",
+        "hookText": "RENK OYUNUNDA RENK KÖRÜ",
+        "outroCta": "SENCE BU TUR SAYILIR MI? 👇",
+        "description": "Renk eşleştirme oyununda takım arkadaşı renk körü çıkınca Eray ve ekip paniğe kapılıyor. Sizce bu oyun adil mi? Yorumlara yazın 👇",
+        "hashtags": [
+          "eray",
+          "gaming",
+          "komik",
+          "shorts"
+        ],
+        "reason": "Renk oyununda renk körü olan oyuncunun panikle görmediğini bağırması ve ekibin yönlendirmeye çalışması tek başına anlaşılır, yüksek tempolu ve çok komik bir an yaratıyor.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797251486514_1_eray-yemin-ederim-gormuyorum-ya.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797251486514_1_eray-yemin-ederim-gormuyorum-ya.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797251486514_1_eray-yemin-ederim-gormuyorum-ya.json",
+      "durationSec": 32.47,
+      "cropMode": "split",
+      "createdAt": "2026-12-14T12:35:39.218Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Z-jJBcGoGHA",
+          "url": "https://youtube.com/shorts/Z-jJBcGoGHA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-14T12:35:41.036Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "b59fd88943",
