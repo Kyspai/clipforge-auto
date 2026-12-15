@@ -121,9 +121,10 @@ export interface SelectHighlightsParams {
   maxClipSeconds: number;
   streamerName?: string;
   sourceTitle?: string;
+  language?: string;
 }
 
-const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğimin|orospu|piç|pic|yarrak|göt|gotunu|taşşak|pandik\w*|ananı|anani)\b/gi;
+const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğimin|orospu|piç|pic|yarrak|göt|gotunu|taşşak|pandik\w*|ananı|anani|fuck\w*|shit\w*|bitch\w*|cunt\w*|nigg\w*|fagg\w*|retar\w*)\b/gi;
 
 function sanitizeTitleText(text: string): string {
   return text
@@ -151,7 +152,9 @@ export async function selectHighlightsHybrid(
     maxClipSeconds,
     streamerName,
     sourceTitle,
+    language = 'tr-TR',
   } = params;
+  const isEn = language.toLowerCase().startsWith('en');
 
   if (!geminiApiKey) {
     return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
@@ -208,7 +211,29 @@ export async function selectHighlightsHybrid(
       ? `Video Başlığı: ${sourceTitle}`
       : '';
 
-  const buildPromptForChunk = (chunkText: string, chunkIndex: number, totalChunks: number) => `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
+  const buildPromptForChunk = (chunkText: string, chunkIndex: number, totalChunks: number) => isEn ? `You are an elite viral YouTube Shorts / TikTok gaming clip editor. Analyze the heatmap, audio peaks, and timestamped transcript below to select at most ${perChunkMax || 1} HIGHEST-VIRALITY moment(s) from this stream.
+
+${streamerName ? `Streamer: ${streamerName}` : ''}${sourceTitle ? ` | Source Title: ${sourceTitle}` : ''}
+Total Video Duration: ${durationSec.toFixed(1)}s${totalChunks > 1 ? ` (Part ${chunkIndex + 1}/${totalChunks})` : ''}
+
+PRIORITY ORDER (humorOrShock 0-25): (1) Intense rage/freakout or squad argument, (2) Huge gaming fail / losing hours of progress, (3) Uncontrollable laugh / hilarious roast, (4) Insane unexpected plot twist. Reject calm intros, mic checks, or flat chatting!
+
+STRICT RULES:
+1. Clip duration MUST be strictly between ${minClipSeconds} and ${maxClipSeconds} seconds.
+2. Start right on the first syllable of action/reaction (0.18s rule); end cleanly right after the punchline.
+3. CLEAN TITLE & ZERO PROFANITY (MANDATORY): NEVER put profanity, slurs, or gambling terms in title, hookText, outroCta, or description.
+4. CONCRETE SHORT TITLE (<= 52 chars) + NO AI SLOP: Put streamer name + concrete quote/number/event first (e.g. "${streamerName || 'CaseOh'}: \\"Bro Lost 4 Hours In 2 Seconds!\\" 💀"). Ban generic clichés like "Unexpected Moment!" or "You Won't Believe!".
+5. DUAL-LAYER HOOK: hookText (2-4 words shown first 2.4s) MUST NOT repeat the title — add a complementary tension line (e.g. "WAIT FOR THE END" or "3 SECONDS LATER...").
+6. outroCta (2-5 words shown final 2.2s): Short comment-trigger question in English (e.g. "WHAT WOULD YOU DO? 👇" or "WAS HE COOKED? 👇").
+7. Hashtags: Only top 3-4 tags (streamer name, game name, shorts). End description with a short English comment question.
+
+--- HEATMAP ---
+${heatmapSummary}
+--- AUDIO PEAKS ---
+${peaksSummary}
+--- TRANSCRIPT ---
+${chunkText}
+` : `Sen dünyanın en iyi YouTube Shorts / TikTok viral içerik analisti ve oyun editörüsün. Görevin, aşağıdaki izleyici ısı haritası (en çok tekrar izlenen anlar), ses pikleri ve zaman damgalı konuşma metnini birlikte analiz ederek EN YÜKSEK İZLENME POTANSİYELİNE SAHİP ${countInstruction}
 
 ${streamerContext ? `${streamerContext}\n` : ''}Video Toplam Süresi: ${durationSec.toFixed(1)} saniye${totalChunks > 1 ? ` (Bölüm ${chunkIndex + 1}/${totalChunks})` : ''}
 VİRAL PUANLAMA KRİTERLERİ (Toplam 100 Puan):
@@ -321,7 +346,7 @@ ${chunkText}
       );
       const cleanTitle = sanitizeTitleText(c.title) || 'Efsane Yayın Anı!';
       const cleanHook = sanitizeTitleText(c.hookText) || 'BU AN KAÇMAZ!';
-      const cleanOutro = sanitizeTitleText(c.outroCta || '') || 'SEN OLSAN NE YAPARDIN? 👇';
+      const cleanOutro = sanitizeTitleText(c.outroCta || '') || (isEn ? 'WHAT WOULD YOU DO? 👇' : 'SEN OLSAN NE YAPARDIN? 👇');
       const cleanDesc = sanitizeTitleText(c.description);
       return {
         id: crypto.randomBytes(5).toString('hex'),

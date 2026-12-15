@@ -1,0 +1,114 @@
+name: ClipForge Auto — Global EN Shorts Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'YouTube / Twitch / Kick Video URL (leave empty to run 7/24 EN Radar)'
+        required: false
+        default: ''
+        type: string
+      crop_mode:
+        description: '9:16 Framing Mode'
+        required: false
+        default: 'split'
+        type: choice
+        options:
+          - split
+          - blur
+          - center
+      max_clips:
+        description: 'Max Clips'
+        required: false
+        default: '1'
+        type: string
+      auto_upload:
+        description: 'Auto-upload to Global EN YouTube Shorts'
+        required: false
+        default: true
+        type: boolean
+      privacy:
+        description: 'YouTube Privacy'
+        required: false
+        default: 'public'
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+
+  # US/EU Peak Hours (11:00, 15:00, 19:00 US Eastern) — uncommented automatically once YOUTUBE_TOKENS_EN is connected!
+  # schedule:
+  #   - cron: '0 16,20,0 * * *'
+
+jobs:
+  clip-and-upload-en:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Deno (yt-dlp YouTube JS runtime)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install FFmpeg, Fonts, and yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod a+rx /usr/local/bin/yt-dlp
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run Global EN Cloud Clip & Upload
+        env:
+          CLIPFORGE_PROFILE: en
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REDIRECT_URI: http://localhost:3457/oauth2callback
+          YOUTUBE_TOKENS_JSON: ${{ secrets.YOUTUBE_TOKENS_EN }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          if [ -n "${{ inputs.video_url }}" ]; then
+            UPLOAD_FLAG=""
+            if [ "${{ inputs.auto_upload }}" = "true" ]; then
+              UPLOAD_FLAG="--upload --privacy ${{ inputs.privacy }}"
+            fi
+            npm run clip -- \
+              --url "${{ inputs.video_url }}" \
+              --mode "${{ inputs.crop_mode }}" \
+              --max "${{ inputs.max_clips }}" \
+              $UPLOAD_FLAG
+          else
+            echo "Running 7/24 Global EN Channel Radar (sources-en.json)..."
+            npm run radar -- --max-videos 1
+          fi
+
+      - name: Persist state-en.json to GitHub
+        if: always()
+        run: |
+          if [ -f state-en.json ]; then
+            git config user.name "clipforge-bot"
+            git config user.email "clipforge-bot@users.noreply.github.com"
+            git add -f state-en.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(state-en): update processed EN videos [skip ci]"
+              git push origin HEAD:main || true
+            fi
+          fi

@@ -1,0 +1,42 @@
+{
+  "language": "en-US",
+  "maxClipsPerVideo": 1,
+  "minClipSeconds": 22,
+  "maxClipSeconds": 35,
+  "cropMode": "split",
+  "webcamRegion": {
+    "preset": "bottom-left",
+    "x": 0,
+    "y": 0.65,
+    "width": 0.28,
+    "height": 0.35
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontName": "DejaVu Sans",
+    "fontSize": 66,
+    "primaryColor": "&H00FFFFFF",
+    "highlightColor": "&H0000E5FF",
+    "outlineColor": "&H00000000",
+    "outlineWidth": 6,
+    "wordsPerLine": 3,
+    "marginV": 310,
+    "showHookTitle": true
+  },
+  "audioAnalysis": {
+    "windowSeconds": 2,
+    "peakThresholdDb": -14,
+    "topPeaksCount": 12
+  },
+  "upload": {
+    "autoUploadYoutube": true,
+    "youtubePrivacy": "public",
+    "youtubeCategoryId": "20",
+    "defaultTags": [
+      "shorts",
+      "gaming",
+      "clips",
+      "funny"
+    ]
+  }
+}

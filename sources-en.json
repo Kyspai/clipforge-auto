@@ -1,0 +1,83 @@
+{
+  "channels": [
+    {
+      "label": "CaseOh",
+      "channelUrl": "https://www.youtube.com/@caseoh_/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Jynxzi",
+      "channelUrl": "https://www.youtube.com/@Jynxzi/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "IShowSpeed",
+      "channelUrl": "https://www.youtube.com/@IShowSpeed/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Kai Cenat",
+      "channelUrl": "https://www.youtube.com/@KaiCenatLive/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "xQc",
+      "channelUrl": "https://www.youtube.com/@xQcOW/videos",
+      "kickSlug": "xqc",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Sketch",
+      "channelUrl": "https://www.youtube.com/@TheSketchReal/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Agent00",
+      "channelUrl": "https://www.youtube.com/@Agent00/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    }
+  ],
+  "urls": []
+}

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT_DIR } from './config.js';
+import { SOURCES_PATH, WEIGHTS_PATH } from './config.js';
 import { runPipeline } from './pipeline/runner.js';
 import { CropMode, WebcamPreset, YoutubePrivacy } from './types.js';
 import { runProcess } from './utils/ffmpeg.js';
@@ -95,7 +95,7 @@ export async function fetchLatestChannelVideos(
  * on every newly discovered video!
  */
 export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
-  const sourcesPath = path.join(ROOT_DIR, 'sources.json');
+  const sourcesPath = SOURCES_PATH;
   if (!fs.existsSync(sourcesPath)) {
     throw new Error('sources.json bulunamadı.');
   }
@@ -226,7 +226,7 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
   }
 
   // Load optional self-optimizing streamer performance weights (written by `npm run report`)
-  const weightsPath = path.join(ROOT_DIR, 'channel-weights.json');
+  const weightsPath = WEIGHTS_PATH;
   let streamerWeights: Record<string, number> = {};
   if (fs.existsSync(weightsPath)) {
     try {

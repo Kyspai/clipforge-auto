@@ -278,6 +278,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
       maxClipSeconds: config.maxClipSeconds,
       streamerName,
       sourceTitle: meta.title,
+      language: config.language,
     });
     log('highlights', `${highlights.length} adet yüksek potansiyelli klip seçildi.`, 68);
 
@@ -608,6 +609,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
       minClipSeconds: Math.min(config.minClipSeconds, Math.max(10, Math.floor(probe.durationSec - 1))),
       maxClipSeconds: config.maxClipSeconds,
       streamerName,
+      language: config.language,
     });
     log('highlights', `${highlights.length} adet klip adayı belirlendi.`, 72);
 

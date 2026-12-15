@@ -11,8 +11,11 @@ export const OUTPUT_DIR = path.join(ROOT_DIR, 'output');
 export const PROCESSED_DIR = path.join(ROOT_DIR, 'processed');
 export const TEMP_DIR = path.join(ROOT_DIR, 'temp');
 export const BIN_DIR = path.join(ROOT_DIR, 'bin');
-export const CONFIG_PATH = path.join(ROOT_DIR, 'config', 'config.json');
-export const STATE_PATH = path.join(ROOT_DIR, 'state.json');
+export const PROFILE = (process.env.CLIPFORGE_PROFILE || 'tr').toLowerCase().trim();
+export const CONFIG_PATH = path.join(ROOT_DIR, 'config', PROFILE === 'en' ? 'config-en.json' : 'config.json');
+export const SOURCES_PATH = path.join(ROOT_DIR, PROFILE === 'en' ? 'sources-en.json' : 'sources.json');
+export const WEIGHTS_PATH = path.join(ROOT_DIR, PROFILE === 'en' ? 'channel-weights-en.json' : 'channel-weights.json');
+export const STATE_PATH = path.join(ROOT_DIR, PROFILE === 'en' ? 'state-en.json' : 'state.json');
 export const YOUTUBE_TOKENS_PATH = path.join(ROOT_DIR, 'tokens.json');
 
 export function ensureDirectories(): void {
