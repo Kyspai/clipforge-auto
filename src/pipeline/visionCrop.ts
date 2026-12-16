@@ -8,6 +8,8 @@ import { runProcess } from '../utils/ffmpeg.js';
 export interface SmartCropResult {
   cropMode: CropMode;
   webcamRegion: WebcamRegion;
+  /** Horizontal center (0..1) of the main face/subject for center-mode 9:16 cropping */
+  subjectCenterX?: number;
   reason: string;
 }
 
@@ -31,9 +33,13 @@ const VISION_SCHEMA = {
       },
       required: ['x', 'y', 'width', 'height'],
     },
+    subjectCenterX: {
+      type: 'number',
+      description: 'Normalized 0..1 horizontal center X coordinate of the main human face or focal action in the 16:9 frame (0.5 = exact center). Always return the face center when a person is on screen.',
+    },
     reason: { type: 'string' },
   },
-  required: ['hasCornerWebcamOverlay', 'webcamBox', 'reason'],
+  required: ['hasCornerWebcamOverlay', 'webcamBox', 'subjectCenterX', 'reason'],
 };
 
 /**
@@ -112,7 +118,8 @@ export async function detectSmartCrop(params: {
 RULE:
 - Set hasCornerWebcamOverlay=true ONLY if you clearly see a REAL HUMAN streamer (face/person on camera, NOT a game character!) inside a corner/edge webcam box overlaid on top of the game/screen.
 - If hasCornerWebcamOverlay=true, return the EXACT tight normalized bounding box (0..1) of that webcam box: x (left), y (top), width, height.
-- If there is NO real human corner webcam overlay (pure gameplay, cutscene, game HUD, or full-screen camera), set hasCornerWebcamOverlay=false.`;
+- If there is NO real human corner webcam overlay (pure gameplay, cutscene, game HUD, or full-screen camera), set hasCornerWebcamOverlay=false.
+- Always set subjectCenterX (0.0 to 1.0) to the exact horizontal center of the main speaker's face (or main gameplay action if no person is visible) so 9:16 vertical crop keeps the face perfectly centered!`;
 
     const models = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
     let rawJson = '';
@@ -146,6 +153,7 @@ RULE:
     const parsed = JSON.parse(rawJson) as {
       hasCornerWebcamOverlay: boolean;
       webcamBox: { x: number; y: number; width: number; height: number };
+      subjectCenterX?: number;
       reason: string;
     };
 
@@ -169,11 +177,14 @@ RULE:
       };
     }
 
-    // No real streamer webcam visible -> full 9:16 stream content!
+    const cx = typeof parsed.subjectCenterX === 'number' && Number.isFinite(parsed.subjectCenterX)
+      ? Math.max(0.18, Math.min(0.82, parsed.subjectCenterX))
+      : 0.5;
     return {
       cropMode: 'center',
       webcamRegion: params.fallbackWebcam,
-      reason: `Yayıncı kamerası yok — tüm ekran yayın içeriği (9:16 tam ekran): ${parsed.reason}`,
+      subjectCenterX: cx,
+      reason: `Tam ekran 9:16 (yüz/odak merkezi X=${Math.round(cx * 100)}%): ${parsed.reason}`,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);

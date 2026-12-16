@@ -434,6 +434,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
           assSubtitlePath: subtitlePath,
           jumpCutSegments: didJumpCut ? jumpCutSegments : undefined,
           punchWindows,
+          subjectCenterX: smart.subjectCenterX,
         });
 
         const rendered: RenderedClip = {
@@ -656,6 +657,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
         cropMode: smart.cropMode,
         webcamRegion: smart.webcamRegion,
         assSubtitlePath: subtitlePath,
+        subjectCenterX: smart.subjectCenterX,
       });
 
       const rendered: RenderedClip = {

@@ -62,6 +62,8 @@ export interface RenderClipParams {
   jumpCutSegments?: TimeSegment[];
   /** Optional hype/laugh peak windows (on the final timeline) for 1.12x punch-in zoom */
   punchWindows?: TimeSegment[];
+  /** Optional normalized 0..1 horizontal center X for center-mode face framing */
+  subjectCenterX?: number;
 }
 
 /**
@@ -83,6 +85,7 @@ export async function renderVerticalClip(params: RenderClipParams): Promise<stri
     assSubtitlePath,
     jumpCutSegments,
     punchWindows,
+    subjectCenterX,
   } = params;
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -144,8 +147,10 @@ export async function renderVerticalClip(params: RenderClipParams): Promise<stri
       `[bg][fg]overlay=(W-w)/2:(H-h)/2${punchSuffix}${subSuffix}[vout]`
     );
   } else {
+    const cx = typeof subjectCenterX === 'number' ? Math.max(0.18, Math.min(0.82, subjectCenterX)) : 0.5;
+    const cropXExpr = `max(0,min(iw-1080,iw*${cx.toFixed(3)}-540))`;
     filters.push(
-      `[${videoInLabel}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1${punchSuffix}${subSuffix}[vout]`
+      `[${videoInLabel}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:${cropXExpr}:(ih-1920)/2,setsar=1${punchSuffix}${subSuffix}[vout]`
     );
   }
 
