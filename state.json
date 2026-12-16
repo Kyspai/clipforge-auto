@@ -63,7 +63,59 @@
     "aOggxFVWXsA": {
       "processedAt": "2026-12-15T19:29:56.580Z",
       "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=dVirWRoq0bI": {
+      "processedAt": "2026-12-16T22:33:35.318Z",
+      "clipIds": [
+        "c988aec3d7"
+      ]
+    },
+    "dVirWRoq0bI": {
+      "processedAt": "2026-12-16T22:33:35.318Z",
+      "clipIds": [
+        "c988aec3d7"
+      ]
     }
   },
-  "clips": []
+  "clips": [
+    {
+      "clip": {
+        "id": "c988aec3d7",
+        "startSec": 1130,
+        "endSec": 1158,
+        "title": "Elraenn: \"Dur Elinde Patlayacak!\" 💥",
+        "hookText": "SON SANİYEDE PATLADI",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Bombayı patlatmaya çalışırken elinde patlayan o efsane an! 😂 Sizce bu kazada suç kimin? Yorumlarda buluşalım 👇",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "burglingnomes",
+          "oyun"
+        ],
+        "reason": "Bombanın patlama zamanlamasındaki hata ve sonrasında yaşanan büyük ekip kahkahası yüksek izlenme potansiyeline sahip.",
+        "viralityScore": 95,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460294049_1_elraenn-dur-elinde-patlayacak.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460294049_1_elraenn-dur-elinde-patlayacak.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460294049_1_elraenn-dur-elinde-patlayacak.json",
+      "durationSec": 28,
+      "cropMode": "split",
+      "createdAt": "2026-12-16T22:33:33.680Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "uboif_rtAZ4",
+          "url": "https://youtube.com/shorts/uboif_rtAZ4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-16T22:33:35.316Z"
+        }
+      }
+    }
+  ]
 }
