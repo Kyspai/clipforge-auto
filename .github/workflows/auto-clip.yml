@@ -102,6 +102,8 @@ jobs:
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_TR }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_TR }}
         run: |
           if [ -n "${{ inputs.video_url }}" ]; then
             UPLOAD_FLAG=""

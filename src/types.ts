@@ -103,6 +103,11 @@ export interface RenderedClip {
       privacy: YoutubePrivacy;
       uploadedAt: string;
     };
+    instagram?: {
+      mediaId: string;
+      url: string;
+      uploadedAt: string;
+    };
   };
 }
 

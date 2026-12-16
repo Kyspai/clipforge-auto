@@ -20,6 +20,7 @@ import {
 } from '../utils/ytdlp.js';
 import { runProcess } from '../utils/ffmpeg.js';
 import { YoutubeUploader } from '../uploaders/youtube.js';
+import { InstagramUploader } from '../uploaders/instagram.js';
 import { renderVerticalClip } from './editor.js';
 import { selectHighlightsHybrid } from './highlights.js';
 import { generateKaraokeAss } from './subtitles.js';
@@ -284,6 +285,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
 
     // 4. Download ONLY each chosen 15-58s segment in 1080p, render 9:16, upload, delete temp!
     const youtubeUploader = new YoutubeUploader();
+    const instagramUploader = new InstagramUploader();
     const publishSlots = options.scheduleUploads ? computeStaggeredPublishSlots(highlights.length) : [];
     const renderedClips: RenderedClip[] = [];
 
@@ -509,6 +511,32 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
           } else {
             log('upload', 'YouTube OAuth bağlı değil — yükleme atlandı.', pctBase + 7);
           }
+
+          if (instagramUploader.isAuthenticated()) {
+            try {
+              log('upload', `Instagram Reels'e yükleniyor: ${clip.title}`, pctBase + 9);
+              const igRes = await instagramUploader.upload({
+                videoPath: videoOut,
+                clip,
+                extraTags: streamerName ? [streamerName] : [],
+              });
+              rendered.uploaded = {
+                ...(rendered.uploaded || {}),
+                instagram: {
+                  mediaId: igRes.videoId,
+                  url: igRes.url,
+                  uploadedAt: igRes.uploadedAt,
+                },
+              };
+              log('upload', `Instagram Reels yüklendi: ${igRes.url}`, pctBase + 10);
+            } catch (igErr) {
+              log(
+                'upload',
+                `Instagram Reels yükleme hatası (YouTube akışı etkilenmedi): ${igErr instanceof Error ? igErr.message : String(igErr)}`,
+                pctBase + 10
+              );
+            }
+          }
         }
 
         fs.writeFileSync(metaOut, JSON.stringify(rendered, null, 2), 'utf-8');
@@ -615,6 +643,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
     log('highlights', `${highlights.length} adet klip adayı belirlendi.`, 72);
 
     const youtubeUploader = new YoutubeUploader();
+    const instagramUploader = new InstagramUploader();
     for (let i = 0; i < highlights.length; i++) {
       const clip = highlights[i];
       const baseName = `${Date.now()}_${i + 1}_${slugify(clip.title)}`;
