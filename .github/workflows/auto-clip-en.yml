@@ -38,8 +38,8 @@ on:
           - private
 
   # US/EU Peak Hours (11:00, 15:00, 19:00 US Eastern) — uncommented automatically once YOUTUBE_TOKENS_EN is connected!
-  # schedule:
-  #   - cron: '0 16,20,0 * * *'
+  schedule:
+    - cron: '0 16,20,0 * * *'
 
 jobs:
   clip-and-upload-en:
