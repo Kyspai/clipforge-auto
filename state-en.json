@@ -1,4 +1,57 @@
 {
-  "processedSources": {},
-  "clips": []
+  "processedSources": {
+    "https://www.youtube.com/watch?v=UaYXd8EgI3E": {
+      "processedAt": "2026-12-16T22:31:13.485Z",
+      "clipIds": [
+        "039102871f"
+      ]
+    },
+    "UaYXd8EgI3E": {
+      "processedAt": "2026-12-16T22:31:13.485Z",
+      "clipIds": [
+        "039102871f"
+      ]
+    }
+  },
+  "clips": [
+    {
+      "clip": {
+        "id": "039102871f",
+        "startSec": 504,
+        "endSec": 534,
+        "title": "Agent00: \"You Are Not Invisible!\" 💀",
+        "hookText": "WORST PAINTBALL EVER",
+        "outroCta": "WOULD YOU WIN THIS? 👇",
+        "description": "Agent00 MrBeast'in gerçek hayattaki Call of Duty NukeTown paintball yarışmasını izlerken yarışmacıların felaket stratejilerine çıldırıyor! Who had the worst gameplay?",
+        "hashtags": [
+          "agent00",
+          "mrbeast",
+          "nuketown",
+          "shorts"
+        ],
+        "reason": "Agent00'ın MrBeast'in paintball videosundaki yarışmacıların hatalı saklanma teknikleriyle alay edip çıldırdığı komik an.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460132126_1_agent00-you-are-not-invisible.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460132126_1_agent00-you-are-not-invisible.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797460132126_1_agent00-you-are-not-invisible.json",
+      "durationSec": 30.01,
+      "cropMode": "center",
+      "createdAt": "2026-12-16T22:31:10.464Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "nhlrwsPX_lU",
+          "url": "https://youtube.com/shorts/nhlrwsPX_lU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-16T22:31:13.483Z"
+        }
+      }
+    }
+  ]
 }
