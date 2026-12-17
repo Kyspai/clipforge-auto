@@ -87,9 +87,60 @@
       "clipIds": [
         "44153492dd"
       ]
+    },
+    "https://www.youtube.com/watch?v=_CRhAa-CfMc": {
+      "processedAt": "2026-12-17T18:57:58.144Z",
+      "clipIds": [
+        "caa64d98b0"
+      ]
+    },
+    "_CRhAa-CfMc": {
+      "processedAt": "2026-12-17T18:57:58.145Z",
+      "clipIds": [
+        "caa64d98b0"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "caa64d98b0",
+        "startSec": 2845,
+        "endSec": 2878,
+        "title": "Rraenee: \"Elden Ring'i Bitireceğim\" Dediği An 😂",
+        "hookText": "SON 2 VURUŞ KALMIŞTI",
+        "outroCta": "NAZAR DEĞDİ Mİ SENCE? 👇",
+        "description": "Trees Hate You final boss'unda sadece 2 vuruş kalmışken iddialı konuşan Rraenee anında bedelini ödüyor. Sizce nazar mı değdi, yoksa tam bir odak kaybı mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "rraenee",
+          "treeshateyou",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Final boss'a sadece 2 vuruş kalmışken Elden Ring'i de bitireceğini söyleyip hemen ardından ölmesi mükemmel bir anlık karma ve fail anı yaratıyor.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797533614481_1_rraenee-elden-ring-i-bitirecegim-dedigi-an.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797533614481_1_rraenee-elden-ring-i-bitirecegim-dedigi-an.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797533614481_1_rraenee-elden-ring-i-bitirecegim-dedigi-an.json",
+      "durationSec": 28.09,
+      "cropMode": "split",
+      "createdAt": "2026-12-17T18:55:33.291Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "JvC22-Z1DM8",
+          "url": "https://youtube.com/shorts/JvC22-Z1DM8",
+          "privacy": "public",
+          "uploadedAt": "2026-12-17T18:55:35.458Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "44153492dd",
