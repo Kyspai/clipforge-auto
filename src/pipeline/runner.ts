@@ -737,6 +737,31 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
         };
         log('upload', `YouTube Shorts yüklendi: ${upRes.url}`, pctBase + 7);
       }
+      if (autoUpload && instagramUploader.isAuthenticated()) {
+        try {
+          log('upload', `Instagram Reels'e yükleniyor: ${clip.title}`, pctBase + 8);
+          const igRes = await instagramUploader.upload({
+            videoPath: videoOut,
+            clip,
+            extraTags: streamerName ? [streamerName] : [],
+          });
+          rendered.uploaded = {
+            ...(rendered.uploaded || {}),
+            instagram: {
+              mediaId: igRes.videoId,
+              url: igRes.url,
+              uploadedAt: igRes.uploadedAt,
+            },
+          };
+          log('upload', `Instagram Reels yüklendi: ${igRes.url}`, pctBase + 9);
+        } catch (igErr) {
+          log(
+            'upload',
+            `Instagram Reels yükleme hatası (YouTube akışı etkilenmedi): ${igErr instanceof Error ? igErr.message : String(igErr)}`,
+            pctBase + 9
+          );
+        }
+      }
 
       fs.writeFileSync(metaOut, JSON.stringify(rendered, null, 2), 'utf-8');
       recordClip(rendered);
