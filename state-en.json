@@ -11,9 +11,60 @@
       "clipIds": [
         "039102871f"
       ]
+    },
+    "https://www.youtube.com/watch?v=H0XZ8xHLvQg": {
+      "processedAt": "2026-12-17T00:33:03.202Z",
+      "clipIds": [
+        "87ef335ac7"
+      ]
+    },
+    "H0XZ8xHLvQg": {
+      "processedAt": "2026-12-17T00:33:03.321Z",
+      "clipIds": [
+        "87ef335ac7"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "87ef335ac7",
+        "startSec": 4905,
+        "endSec": 4937.5,
+        "title": "CaseOh: \"You Brought In Patient Zero?!\" 💀",
+        "hookText": "ALL THAT WORK FOR...",
+        "outroCta": "WAS THAT DESERVED? 👇",
+        "description": "CaseOh did all the bus driver work only to get eliminated at the quarantine zone for letting Patient Zero aboard. Did CaseOh deserve that ending?",
+        "hashtags": [
+          "caseoh",
+          "nomoreseats",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "CaseOh rants after working hard to reach the quarantine zone, only to get killed in a plot twist for accidentally bringing in Patient Zero.",
+        "viralityScore": 86,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797467531146_1_caseoh-you-brought-in-patient-zero.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797467531146_1_caseoh-you-brought-in-patient-zero.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797467531146_1_caseoh-you-brought-in-patient-zero.json",
+      "durationSec": 24.33,
+      "cropMode": "split",
+      "createdAt": "2026-12-17T00:33:01.513Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "fumFvjgnYFE",
+          "url": "https://youtube.com/shorts/fumFvjgnYFE",
+          "privacy": "public",
+          "uploadedAt": "2026-12-17T00:33:03.201Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "039102871f",
