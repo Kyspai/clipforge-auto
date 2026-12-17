@@ -75,9 +75,60 @@
       "clipIds": [
         "c988aec3d7"
       ]
+    },
+    "https://www.youtube.com/watch?v=FSFsbKIzJ9o": {
+      "processedAt": "2026-12-17T11:57:45.713Z",
+      "clipIds": [
+        "44153492dd"
+      ]
+    },
+    "FSFsbKIzJ9o": {
+      "processedAt": "2026-12-17T11:57:45.713Z",
+      "clipIds": [
+        "44153492dd"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "44153492dd",
+        "startSec": 1489,
+        "endSec": 1518,
+        "title": "Hype: \"Bitki Mi Abi Patates?!\" 😂",
+        "hookText": "BU CEVABA KAFASI PATLADI",
+        "outroCta": "SENCE PATATES CANLI MI? 👇",
+        "description": "Stuck On Me oyununda patates sorusu ekibi birbirine düşürdü! Sizce patates canlı sayılır mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "hype",
+          "stuckonme",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Kafası patlayıp sinir krizi geçiren yayıncının ekiple girdiği absürt patates canlı mı tartışması ilk saniyeden sonuna kadar yüksek tempo ve kahkaha sunuyor.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797508433541_1_hype-bitki-mi-abi-patates.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797508433541_1_hype-bitki-mi-abi-patates.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797508433541_1_hype-bitki-mi-abi-patates.json",
+      "durationSec": 28.67,
+      "cropMode": "split",
+      "createdAt": "2026-12-17T11:55:27.470Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "7ZGYp9Kdnao",
+          "url": "https://youtube.com/shorts/7ZGYp9Kdnao",
+          "privacy": "public",
+          "uploadedAt": "2026-12-17T11:55:29.193Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "c988aec3d7",
