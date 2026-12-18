@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import { PROFILE } from '../config.js';
 import { HighlightClip } from '../types.js';
 import { SocialUploader, UploadResult } from './base.js';
@@ -48,45 +47,6 @@ function buildReelsCaption(clip: HighlightClip, extraTags: string[] = []): strin
   return `${title}\n\n${cta}\n\n${finalTags}`.slice(0, 2100);
 }
 
-async function uploadToTempPublicHost(videoPath: string): Promise<string> {
-  const buf = fs.readFileSync(videoPath);
-  const fileName = path.basename(videoPath) || 'reel.mp4';
-
-  // Primary: Litterbox (1h temporary direct HTTPS MP4 host)
-  try {
-    const form = new FormData();
-    form.append('reqtype', 'fileupload');
-    form.append('time', '1h');
-    form.append('fileToUpload', new Blob([buf], { type: 'video/mp4' }), fileName);
-
-    const res = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', {
-      method: 'POST',
-      body: form,
-    });
-    const url = (await res.text()).trim();
-    if (res.ok && /^https:\/\//.test(url)) {
-      return url;
-    }
-    throw new Error(`Litterbox HTTP ${res.status}: ${url.slice(0, 120)}`);
-  } catch (err) {
-    console.warn('[InstagramUploader] Litterbox failed, trying tmpfiles.org:', err instanceof Error ? err.message : err);
-  }
-
-  // Fallback: tmpfiles.org
-  const form2 = new FormData();
-  form2.append('file', new Blob([buf], { type: 'video/mp4' }), fileName);
-  const res2 = await fetch('https://tmpfiles.org/api/v1/upload', {
-    method: 'POST',
-    body: form2,
-  });
-  const json2 = (await res2.json()) as { status?: string; data?: { url?: string } };
-  const rawUrl = json2?.data?.url || '';
-  if (!res2.ok || !rawUrl) {
-    throw new Error(`Temp host upload failed (tmpfiles HTTP ${res2.status})`);
-  }
-  return rawUrl.replace(/^http:\/\//, 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
-}
-
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -119,18 +79,17 @@ export class InstagramUploader implements SocialUploader {
       throw new Error('IG_ACCESS_TOKEN veya IG_USER_ID eksik.');
     }
 
-    // Automatically route Instagram Login tokens (IGAA...) vs Meta Graph tokens (EAA...)
     const apiBase = accessToken.startsWith('IG')
       ? 'https://graph.instagram.com/v21.0'
       : 'https://graph.facebook.com/v21.0';
 
-    const videoUrl = await uploadToTempPublicHost(params.videoPath);
+    const videoBuf = fs.readFileSync(params.videoPath);
     const caption = buildReelsCaption(params.clip, params.extraTags || []);
 
-    // Step 1: Create Reels media container
+    // Step 1: Initialize Resumable Reels Upload Container (official Meta direct upload — zero 3rd-party hosts!)
     const createParams = new URLSearchParams({
       media_type: 'REELS',
-      video_url: videoUrl,
+      upload_type: 'resumable',
       caption,
       share_to_feed: 'true',
       access_token: accessToken,
@@ -140,34 +99,57 @@ export class InstagramUploader implements SocialUploader {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: createParams.toString(),
     });
-    const createJson = (await createRes.json()) as { id?: string; error?: { message?: string } };
+    const createJson = (await createRes.json()) as {
+      id?: string;
+      uri?: string;
+      error?: { message?: string };
+    };
     if (!createRes.ok || !createJson.id) {
-      throw new Error(`Instagram container hatası: ${createJson?.error?.message || createRes.status}`);
+      throw new Error(`Instagram resumable container hatası: ${createJson?.error?.message || createRes.status}`);
     }
     const creationId = createJson.id;
+    const uploadUri = createJson.uri || `https://rupload.facebook.com/ig-api-upload/v21.0/${creationId}`;
 
-    // Step 2: Poll container processing status (up to 120s)
+    // Step 2: Upload raw MP4 bytes directly to Meta's rupload CDN
+    const upRes = await fetch(uploadUri, {
+      method: 'POST',
+      headers: {
+        Authorization: `OAuth ${accessToken}`,
+        offset: '0',
+        file_size: String(videoBuf.length),
+        'Content-Type': 'application/octet-stream',
+      },
+      body: videoBuf,
+    });
+    const upText = await upRes.text();
+    if (!upRes.ok) {
+      throw new Error(`Meta rupload hatası (HTTP ${upRes.status}): ${upText.slice(0, 200)}`);
+    }
+
+    // Step 3: Poll container processing status (up to 150s)
     let ready = false;
-    for (let attempt = 0; attempt < 24; attempt++) {
+    let lastStatus = 'UNKNOWN';
+    for (let attempt = 0; attempt < 30; attempt++) {
       await sleep(5000);
       const stRes = await fetch(
         `${apiBase}/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(accessToken)}`
       );
       const stJson = (await stRes.json()) as { status_code?: string; status?: string; error?: { message?: string } };
       const code = (stJson.status_code || '').toUpperCase();
+      lastStatus = `${code} (${stJson.status || ''})`;
       if (code === 'FINISHED' || code === 'PUBLISHED') {
         ready = true;
         break;
       }
       if (code === 'ERROR' || code === 'EXPIRED') {
-        throw new Error(`Instagram video işleme hatası: ${stJson.status || code}`);
+        throw new Error(`Instagram video işleme hatası: ${lastStatus}`);
       }
     }
     if (!ready) {
-      throw new Error('Instagram Reels video işleme zaman aşımına uğradı (120s).');
+      throw new Error(`Instagram Reels video işleme zaman aşımına uğradı (150s, son durum: ${lastStatus}).`);
     }
 
-    // Step 3: Publish Reel
+    // Step 4: Publish Reel
     const pubParams = new URLSearchParams({
       creation_id: creationId,
       access_token: accessToken,
@@ -183,7 +165,7 @@ export class InstagramUploader implements SocialUploader {
     }
     const mediaId = pubJson.id;
 
-    // Step 4: Try to fetch permalink
+    // Step 5: Fetch permalink
     let url = `https://www.instagram.com/reel/${mediaId}/`;
     try {
       const linkRes = await fetch(
