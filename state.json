@@ -99,9 +99,60 @@
       "clipIds": [
         "caa64d98b0"
       ]
+    },
+    "https://www.youtube.com/watch?v=yCcMBXZmyD0": {
+      "processedAt": "2026-12-18T19:02:13.612Z",
+      "clipIds": [
+        "1a3866a856"
+      ]
+    },
+    "yCcMBXZmyD0": {
+      "processedAt": "2026-12-18T19:02:13.612Z",
+      "clipIds": [
+        "1a3866a856"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1a3866a856",
+        "startSec": 4525,
+        "endSec": 4558,
+        "title": "Elraenn: \"Bayağı İyi Dojladım Kanka\" 😂",
+        "hookText": "BÖYLE DODGE GÖRÜLMEDİ 💀",
+        "outroCta": "BÖYLE BOSS ELENİR Mİ? 👇",
+        "description": "Elraenn ve ekibi PoE 2'de boss savaşında dodge şov yaparken tam dayağı yiyor! 😂 Sizce bu dodge kaç puanlık? Yorumlara yazın 👇",
+        "hashtags": [
+          "elraenn",
+          "poe2",
+          "pathofexile2",
+          "shorts"
+        ],
+        "reason": "Elraenn'in boss atağını mükemmel kaçırdığını iddia ederken tam yüzüne darbe alıp fena yemesi ve ekibin kahkaha patlatması mükemmel bir Shorts anı.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797620357919_1_elraenn-bayagi-i-yi-dojladim-kanka.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797620357919_1_elraenn-bayagi-i-yi-dojladim-kanka.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797620357919_1_elraenn-bayagi-i-yi-dojladim-kanka.json",
+      "durationSec": 33.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-18T19:01:33.439Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Svfe2wivkAc",
+          "url": "https://youtube.com/shorts/Svfe2wivkAc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-18T19:01:36.353Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "caa64d98b0",
