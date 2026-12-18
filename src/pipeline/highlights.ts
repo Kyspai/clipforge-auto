@@ -216,7 +216,13 @@ export async function selectHighlightsHybrid(
 ${streamerName ? `Streamer: ${streamerName}` : ''}${sourceTitle ? ` | Source Title: ${sourceTitle}` : ''}
 Total Video Duration: ${durationSec.toFixed(1)}s${totalChunks > 1 ? ` (Part ${chunkIndex + 1}/${totalChunks})` : ''}
 
-PRIORITY ORDER (humorOrShock 0-25): (1) Intense rage/freakout or squad argument, (2) Huge gaming fail / losing hours of progress, (3) Uncontrollable laugh / hilarious roast, (4) Insane unexpected plot twist. Reject calm intros, mic checks, or flat chatting!
+HIGH-ENERGY CHAOS STANDARD (MANDATORY):
+ONLY pick explosive, loud, high-stakes moments with a real vocal/emotional/action spike:
+(1) Sudden panic, disaster, explosion, or jumpscare freakout,
+(2) Intense rage, screaming, or heated squad argument/betrayal,
+(3) Huge gaming fail / losing progress in 2 seconds,
+(4) Uncontrollable contagious laughter or brutal roast with an immediate payoff.
+HARD REJECT (give humorOrShock <= 8, viralityScore <= 45, NEVER select): calm chatting, dry trivia/wordplay, random Q&A, slow stories, normal walking/looting, mild chuckles, or any flat-audio segment without an obvious climax! Prefer clips overlapping HEATMAP or AUDIO PEAKS.
 
 STRICT RULES:
 1. Clip duration MUST be strictly between ${minClipSeconds} and ${maxClipSeconds} seconds.
@@ -247,7 +253,10 @@ KESİN ELEME & YOUTUBE ALGORİTMA KURALLARI:
 2. Her klip mutlaka ${minClipSeconds} ile ${maxClipSeconds} saniye arasında olmalı (video kısaysa mevcut süreyi aşma).
 3. Klipler birbirleriyle çakışmamalı.
 4. İLK YARIM SANİYE KURALI (0.18 sn MEDYAN): Klibi sakin boşluktan veya nefesten başlatma — konuşmanın/tepkilerin tam ilk hecesinden başlat; tepki/kahkaha biter bitmez kes (ideal süre 22-35 saniye).
-5. İzleyici ısı haritası (Heatmap) ve ses piklerinin yüksek olduğu anlara öncelik ver, ama diyalog çok komikse sessiz anları da seçebilirsin.
+5. ELRAENN KAOS & ENERJİ STANDARDI (ZORUNLU — KURU SOHBET YASAĞI):
+   - SADECE gerçek ses/tepki patlaması olan yüksek enerjili anları seç: ani panik/patlama/felaket ("Dur elinde patlayacak!" tarzı), büyük oyun fail'i, kontrolden çıkan kahkaha/çığlık, ekip içi hararetli kavga/ihanet veya ani jumpscare/şok anı.
+   - KESİN RED (ASLA SEÇME — humorOrShock <= 8, viralityScore <= 45 ver): sakin muhabbet, kuru kelime şakası/genel kültür tartışması ("patates bitki mi sebze mi?" tarzı boş sohbet), yavaş hikâye anlatımı, düz soru-cevap, sıradan yürüyüş/envanter düzenleme veya sadece hafif gülümseten anlar!
+   - İzleyici ısı haritası (Heatmap) veya yüksek SES PİKİ (dB) ile çakışan kaotik anları mutlaka öne al; ses piki olmayan düz konuşmaları seçme.
 6. TEMİZ BAŞLIK & KÜFÜR YASAĞI (ZORUNLU): Başlık (title), ekrandaki kanca (hookText), outroCta ve açıklama (description) içinde ASLA ağır küfür, argo veya müstehcen ifade kullanma (YouTube Keşfet algoritması başlıkta küfür olan Shorts'ları 0 izlenmede bırakır). Küfürlü bir an seçtiysen bile başlığı tamamen temiz, yüksek merak uyandıran viral bir ifadeyle yaz!
 7. SOMUT & KISA BAŞLIK + "AI YAZMIŞ" İŞARETİ YASAĞI (<= 52 KARAKTER):
    - Başlık EN FAZLA 52 karakter olsun, yayıncı adı ve en vurucu/somut kelime EN BAŞTA gelsin.
@@ -367,7 +376,25 @@ ${chunkText}
         },
       };
     })
-    .filter((c) => c.endSec - c.startSec >= 5 && (maxClips > 0 || c.viralityScore >= 70))
+    .map((c) => {
+      // Real acoustic & replay energy verification: reward explosive/replayed moments, penalize flat calm talking!
+      const hasHeatmap = heatmapPeaks.some((h) => h.endSec >= c.startSec && h.startSec <= c.endSec && h.score >= 0.45);
+      const hasAudioPeak = audioPeaks.some((p) => p.endSec >= c.startSec && p.startSec <= c.endSec);
+      let adjusted = c.viralityScore;
+      if (hasHeatmap) adjusted += 8;
+      if (hasAudioPeak) adjusted += 6;
+      if (!hasHeatmap && !hasAudioPeak && audioPeaks.length > 0) {
+        adjusted -= 14; // Hard penalty for flat, quiet chat clips
+      }
+      if ((c.scoreBreakdown?.humorOrShock ?? 18) < 17) {
+        adjusted -= 12; // Penalize low-comedy / dry moments
+      }
+      return {
+        ...c,
+        viralityScore: Math.max(0, Math.min(100, Math.round(adjusted))),
+      };
+    })
+    .filter((c) => c.endSec - c.startSec >= 5 && (maxClips > 0 || c.viralityScore >= 72))
     .sort((a, b) => b.viralityScore - a.viralityScore);
 
   const finalClips = maxClips > 0 ? sanitized.slice(0, maxClips) : sanitized;
