@@ -59,9 +59,65 @@
       "clipIds": [
         "40c7502f8a"
       ]
+    },
+    "https://www.youtube.com/watch?v=WExBE9BEEzc": {
+      "processedAt": "2026-12-19T20:23:05.785Z",
+      "clipIds": [
+        "4dcb973087"
+      ]
+    },
+    "WExBE9BEEzc": {
+      "processedAt": "2026-12-19T20:23:05.786Z",
+      "clipIds": [
+        "4dcb973087"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4dcb973087",
+        "startSec": 2638,
+        "endSec": 2665,
+        "title": "xQc: \"That's Diabolical AI Work!\" 💀",
+        "hookText": "AI GOES WILD",
+        "outroCta": "IS AI TOO REAL NOW? 👇",
+        "description": "xQc AI'ın Unreal Engine 5'te ürettiği koda ve yaptığı hamleye inanamıyor! #xqc #unrealengine #ai #shorts",
+        "hashtags": [
+          "xqc",
+          "unrealengine",
+          "ai",
+          "shorts"
+        ],
+        "reason": "AI'ın beklenmedik ve garip kodlama hamlesi üzerine xQc'nin verdiği yüksek sesli şaşkınlık tepkisi yayındaki en yüksek ses tepe noktasıyla eşleşiyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 21,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797711665910_1_xqc-that-s-diabolical-ai-work.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797711665910_1_xqc-that-s-diabolical-ai-work.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797711665910_1_xqc-that-s-diabolical-ai-work.json",
+      "durationSec": 14.3,
+      "cropMode": "split",
+      "createdAt": "2026-12-19T20:22:26.149Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "eYlZO5k_Cik",
+          "url": "https://youtube.com/shorts/eYlZO5k_Cik",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T20:22:27.601Z"
+        },
+        "instagram": {
+          "mediaId": "18029567510933676",
+          "url": "https://www.instagram.com/reel/DhJLTT7h_5u/",
+          "uploadedAt": "2026-12-19T20:23:05.783Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "40c7502f8a",
