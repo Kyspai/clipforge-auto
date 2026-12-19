@@ -47,9 +47,65 @@
       "clipIds": [
         "50e03bbed6"
       ]
+    },
+    "https://www.youtube.com/watch?v=bLbUf0ziQBE": {
+      "processedAt": "2026-12-19T16:33:40.406Z",
+      "clipIds": [
+        "40c7502f8a"
+      ]
+    },
+    "bLbUf0ziQBE": {
+      "processedAt": "2026-12-19T16:33:40.407Z",
+      "clipIds": [
+        "40c7502f8a"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "40c7502f8a",
+        "startSec": 30,
+        "endSec": 60,
+        "title": "Kai Cenat: \"I'll Gift You $50K To Jump!\" 💀",
+        "hookText": "HE JUMPED WITH MIC",
+        "outroCta": "WAS THE 50K WORTH IT? 👇",
+        "description": "Kai offered 50k for jumping into freezing water, but he forgot to take off his wireless microphone! Did he just ruin his stream gear?",
+        "hashtags": [
+          "kaicenat",
+          "amp",
+          "funny",
+          "shorts"
+        ],
+        "reason": "High-energy sudden chaos where someone jumps into water for a 50k bet while still wearing their stream mic, causing instant screaming and panic.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797697835508_1_kai-cenat-i-ll-gift-you-50k-to-jump.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797697835508_1_kai-cenat-i-ll-gift-you-50k-to-jump.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797697835508_1_kai-cenat-i-ll-gift-you-50k-to-jump.json",
+      "durationSec": 30.03,
+      "cropMode": "center",
+      "createdAt": "2026-12-19T16:32:48.902Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Dn9ZR6Z9nhM",
+          "url": "https://youtube.com/shorts/Dn9ZR6Z9nhM",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T16:32:50.308Z"
+        },
+        "instagram": {
+          "mediaId": "18123178039791441",
+          "url": "https://www.instagram.com/reel/DhIxBP-A6Cc/",
+          "uploadedAt": "2026-12-19T16:33:40.404Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "50e03bbed6",
