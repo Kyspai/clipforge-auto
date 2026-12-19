@@ -123,9 +123,60 @@
       "clipIds": [
         "ae3b32b738"
       ]
+    },
+    "https://www.youtube.com/watch?v=VpRXQEmTIJU": {
+      "processedAt": "2026-12-19T15:49:44.847Z",
+      "clipIds": [
+        "053f327791"
+      ]
+    },
+    "VpRXQEmTIJU": {
+      "processedAt": "2026-12-19T15:49:44.848Z",
+      "clipIds": [
+        "053f327791"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "053f327791",
+        "startSec": 828,
+        "endSec": 858,
+        "title": "Rraenee: \"Düğün Altınlarını Mı Taktın?\" 😂",
+        "hookText": "KARAKTERİ GÖRÜNCE ÇILDIRDI",
+        "outroCta": "SENCE ZIRH NASIL OLMUŞ? 👇",
+        "description": "Path of Exile 2'de Elraenn'in altın kaplama karakterini gören Rraenee ve ekip kahkahaya boğuldu! Sizce zırh nasıl olmuş? Yorumlara yazın 👇",
+        "hashtags": [
+          "rraenee",
+          "elraenn",
+          "poe2",
+          "shorts"
+        ],
+        "reason": "Elraenn'in şaşaalı zırhı üzerine yapılan eğlenceli düğün altını benzetmesi ve ekibin kahkahaları izleyiciyi anında yakalıyor.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797695248730_1_rraenee-dugun-altinlarini-mi-taktin.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797695248730_1_rraenee-dugun-altinlarini-mi-taktin.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797695248730_1_rraenee-dugun-altinlarini-mi-taktin.json",
+      "durationSec": 28.22,
+      "cropMode": "split",
+      "createdAt": "2026-12-19T15:49:09.188Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "wVRwfY8FE_c",
+          "url": "https://youtube.com/shorts/wVRwfY8FE_c",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T15:49:10.760Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "ae3b32b738",
