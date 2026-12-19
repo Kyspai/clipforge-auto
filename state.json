@@ -111,9 +111,65 @@
       "clipIds": [
         "1a3866a856"
       ]
+    },
+    "https://www.youtube.com/watch?v=M3Qd_xJASok": {
+      "processedAt": "2026-12-19T11:46:59.322Z",
+      "clipIds": [
+        "ae3b32b738"
+      ]
+    },
+    "M3Qd_xJASok": {
+      "processedAt": "2026-12-19T11:46:59.323Z",
+      "clipIds": [
+        "ae3b32b738"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "ae3b32b738",
+        "startSec": 705,
+        "endSec": 733,
+        "title": "Hype: \"Elimi Çöz Lan!\" 😱",
+        "hookText": "PERVER'E YAKALANDI",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Perver'in beklenmedik tuzağına düşen Hype kelepçelenince panik dolu anlar yaşandı! 😂 Sizce bu durumda ne yapmalıydı? Yorumlara yazın! 👇",
+        "hashtags": [
+          "shorts",
+          "hype",
+          "dawsonoaks",
+          "gaming"
+        ],
+        "reason": "Perver'in beklenmedik tuzağı ve Hype'ın kelepçelenip panikle bağırması yüksek tempo ve mizah barındırıyor.",
+        "viralityScore": 90,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797680672176_1_hype-elimi-coz-lan.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797680672176_1_hype-elimi-coz-lan.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797680672176_1_hype-elimi-coz-lan.json",
+      "durationSec": 19.69,
+      "cropMode": "split",
+      "createdAt": "2026-12-19T11:46:15.463Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "rmIwhJYXgX4",
+          "url": "https://youtube.com/shorts/rmIwhJYXgX4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T11:46:17.559Z"
+        },
+        "instagram": {
+          "mediaId": "17946049935206119",
+          "url": "https://www.instagram.com/reel/DhIQOPOBafj/",
+          "uploadedAt": "2026-12-19T11:46:59.320Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1a3866a856",
