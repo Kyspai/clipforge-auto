@@ -35,9 +35,65 @@
       "clipIds": [
         "13b179d909"
       ]
+    },
+    "https://www.youtube.com/watch?v=c2_MzBFsjrs": {
+      "processedAt": "2026-12-19T00:36:00.754Z",
+      "clipIds": [
+        "50e03bbed6"
+      ]
+    },
+    "c2_MzBFsjrs": {
+      "processedAt": "2026-12-19T00:36:00.754Z",
+      "clipIds": [
+        "50e03bbed6"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "50e03bbed6",
+        "startSec": 2560,
+        "endSec": 2593,
+        "title": "Jynxzi Gets Wall Banged With 10s Left! 💀",
+        "hookText": "CHAMPION VS 4 SILVERS",
+        "outroCta": "WAS THAT PURE LUCK? 👇",
+        "description": "Jynxzi loses the final round against 4 Silvers after getting wall banged with 10 seconds left on the clock. Would you demand a rematch after dying like that?",
+        "hashtags": [
+          "jynxzi",
+          "rainbowsixsiege",
+          "r6",
+          "shorts"
+        ],
+        "reason": "High-stakes final round climax where Jynxzi gets suddenly wall banged with 10 seconds left, triggering an immediate disbelief rant and audio peak.",
+        "viralityScore": 89,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 22,
+          "retentionPacing": 20
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797640401500_1_jynxzi-gets-wall-banged-with-10s-left.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797640401500_1_jynxzi-gets-wall-banged-with-10s-left.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797640401500_1_jynxzi-gets-wall-banged-with-10s-left.json",
+      "durationSec": 33.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-19T00:35:18.176Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "OYkTiv98wtY",
+          "url": "https://youtube.com/shorts/OYkTiv98wtY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T00:35:19.880Z"
+        },
+        "instagram": {
+          "mediaId": "18115107602632987",
+          "url": "https://www.instagram.com/reel/DhHDb9lSuzT/",
+          "uploadedAt": "2026-12-19T00:36:00.752Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "13b179d909",
