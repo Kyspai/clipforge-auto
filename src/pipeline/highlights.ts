@@ -124,7 +124,7 @@ export interface SelectHighlightsParams {
   language?: string;
 }
 
-const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğimin|orospu|piç|pic|yarrak|göt|gotunu|taşşak|pandik\w*|ananı|anani|fuck\w*|shit\w*|bitch\w*|cunt\w*|nigg\w*|fagg\w*|retar\w*)\b/gi;
+const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğimin|orospu|piç|pic|yarrak|göt|gotunu|taşşak|pandik\w*|ananı|anani|fuck\w*|shit\w*|bitch\w*|cunt\w*|nigg\w*|fagg\w*|retar\w*|banged|murder\w*|suicide|naked|nude|porn\w*)\b/gi;
 
 function sanitizeTitleText(text: string): string {
   return text

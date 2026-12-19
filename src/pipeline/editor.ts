@@ -148,7 +148,8 @@ export async function renderVerticalClip(params: RenderClipParams): Promise<stri
     );
   } else {
     const cx = typeof subjectCenterX === 'number' ? Math.max(0.18, Math.min(0.82, subjectCenterX)) : 0.5;
-    const cropXExpr = `max(0\,min(iw-1080\,iw*${cx.toFixed(3)}-540))`;
+    const safeCx = Math.max(0.285, Math.min(0.715, cx));
+    const cropXExpr = `iw*${safeCx.toFixed(3)}-540`;
     filters.push(
       `[${videoInLabel}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:${cropXExpr}:(ih-1920)/2,setsar=1${punchSuffix}${subSuffix}[vout]`
     );
