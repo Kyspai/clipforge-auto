@@ -135,9 +135,65 @@
       "clipIds": [
         "053f327791"
       ]
+    },
+    "https://www.youtube.com/watch?v=1pJ4rwbejSc": {
+      "processedAt": "2026-12-19T18:53:03.567Z",
+      "clipIds": [
+        "15448b5c8c"
+      ]
+    },
+    "1pJ4rwbejSc": {
+      "processedAt": "2026-12-19T18:53:03.567Z",
+      "clipIds": [
+        "15448b5c8c"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "15448b5c8c",
+        "startSec": 5878,
+        "endSec": 5910,
+        "title": "Cordiseps: \"Bitcoin Alacağına LoL'e Gel\" 🤦‍♂️",
+        "hookText": "TARİHİ VİZYONSUZLUK ANISI",
+        "outroCta": "HİÇ BÖYLE FIRSAT KAÇIRDIN MI? 👇",
+        "description": "Bitcoin henüz kuruşlarken arkadaşının tavsiyesini dinlemeyip onu LoL oynamaya çağıran Cordiseps'in dramatik vizyonu! Siz hiç böyle büyük bir fırsat kaçırdınız mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "cordiseps",
+          "bitcoin",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Cordiseps'in henüz kuruşlarken Bitcoin almayıp arkadaşını LoL'e çağırmasını samimi ve komik bir dille anlattığı, yüksek etkileşim potansiyeline sahip hikaye anı.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797706185179_1_cordiseps-bitcoin-alacagina-lol-e-gel.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797706185179_1_cordiseps-bitcoin-alacagina-lol-e-gel.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797706185179_1_cordiseps-bitcoin-alacagina-lol-e-gel.json",
+      "durationSec": 32,
+      "cropMode": "center",
+      "createdAt": "2026-12-19T18:52:10.799Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "25xuHxZXZS8",
+          "url": "https://youtube.com/shorts/25xuHxZXZS8",
+          "privacy": "public",
+          "uploadedAt": "2026-12-19T18:52:13.079Z"
+        },
+        "instagram": {
+          "mediaId": "18113379838959125",
+          "url": "https://www.instagram.com/reel/DhJA-KWONKW/",
+          "uploadedAt": "2026-12-19T18:53:03.556Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "053f327791",
