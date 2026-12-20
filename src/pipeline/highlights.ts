@@ -353,8 +353,8 @@ ${chunkText}
         100,
         Math.max(0, c.viralityScore || hookStrength + humorOrShock + standaloneClarity + retentionPacing)
       );
-      const cleanTitle = sanitizeTitleText(c.title) || 'Efsane Yayın Anı!';
-      const cleanHook = sanitizeTitleText(c.hookText) || 'BU AN KAÇMAZ!';
+      const cleanTitle = sanitizeTitleText(c.title) || (isEn ? 'Wild Stream Moment!' : 'Efsane Yayın Anı!');
+      const cleanHook = sanitizeTitleText(c.hookText) || (isEn ? 'WAIT FOR THIS!' : 'BU AN KAÇMAZ!');
       const cleanOutro = sanitizeTitleText(c.outroCta || '') || (isEn ? 'WHAT WOULD YOU DO? 👇' : 'SEN OLSAN NE YAPARDIN? 👇');
       const cleanDesc = sanitizeTitleText(c.description);
       return {

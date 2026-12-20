@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import { URL } from 'node:url';
 import { google } from 'googleapis';
-import { getEnv, YOUTUBE_TOKENS_PATH } from '../config.js';
+import { getEnv, PROFILE, YOUTUBE_TOKENS_PATH } from '../config.js';
 import { HighlightClip, YoutubePrivacy } from '../types.js';
 import { SocialUploader, UploadResult } from './base.js';
 
@@ -170,6 +170,8 @@ export class YoutubeUploader implements SocialUploader {
           title,
           description,
           tags: uniqueTags.slice(0, 15),
+          defaultLanguage: PROFILE === 'en' ? 'en' : 'tr',
+          defaultAudioLanguage: PROFILE === 'en' ? 'en' : 'tr',
           categoryId: params.categoryId || '20', // 20 = Gaming
         },
         status: statusBody,

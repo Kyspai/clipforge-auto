@@ -501,7 +501,7 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
               clip.title = `${streamerName}: ${clip.title}`;
             }
             const mergedExtraTags = [
-              ...(streamerTag ? [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`] : []),
+              ...(streamerTag ? (config.language.toLowerCase().startsWith('en') ? [streamerTag, `${streamerTag}clips`, `${streamerTag}funny`] : [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`]) : []),
               ...config.upload.defaultTags,
             ];
             try {
@@ -749,7 +749,7 @@ export async function runPipeline(options: PipelineOptions): Promise<RenderedCli
           privacy,
           categoryId: config.upload.youtubeCategoryId,
           extraTags: [
-            ...(streamerTag ? [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`] : []),
+            ...(streamerTag ? (config.language.toLowerCase().startsWith('en') ? [streamerTag, `${streamerTag}clips`, `${streamerTag}funny`] : [streamerTag, `${streamerTag}komik`, `${streamerTag}klip`]) : []),
             ...config.upload.defaultTags,
           ],
         });
