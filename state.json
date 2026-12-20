@@ -159,9 +159,65 @@
       "clipIds": [
         "11e7e84773"
       ]
+    },
+    "https://www.youtube.com/watch?v=HYcNH8ZPnLA": {
+      "processedAt": "2026-12-20T19:26:09.983Z",
+      "clipIds": [
+        "c982e24bac"
+      ]
+    },
+    "HYcNH8ZPnLA": {
+      "processedAt": "2026-12-20T19:26:09.984Z",
+      "clipIds": [
+        "c982e24bac"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "c982e24bac",
+        "startSec": 3346,
+        "endSec": 3375,
+        "title": "Elraenn: \"Biri Ulti Açtı İnanmayın!\" 😂",
+        "hookText": "YARATIK BİRİNİ YEDİ 😱",
+        "outroCta": "EKİPTEKİ O ARKADAŞ KİM? 👇",
+        "description": "Elraenn ve ekibi korku oyununda karanlıkta yaratıkla baş başa kalmışken birisi ışığı açınca ortalık tam anlamıyla kaosa dönüyor! Siz böyle bir durumda ne yapardınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "thecabingame",
+          "korkuoyunu"
+        ],
+        "reason": "Karanlıkta yaratık avlanırken gruptan birinin aniden ışık açıp 'RP yapıyor inanmayın' demesi ve ardından gelen kahkaha dolu panik anı yüksek viral potansiyele sahip.",
+        "viralityScore": 95,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797794635921_1_elraenn-biri-ulti-acti-i-nanmayin.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797794635921_1_elraenn-biri-ulti-acti-i-nanmayin.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797794635921_1_elraenn-biri-ulti-acti-i-nanmayin.json",
+      "durationSec": 28.21,
+      "cropMode": "split",
+      "createdAt": "2026-12-20T19:25:24.633Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "9Bc20SbacvY",
+          "url": "https://youtube.com/shorts/9Bc20SbacvY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-20T19:25:26.173Z"
+        },
+        "instagram": {
+          "mediaId": "17882855478634184",
+          "url": "https://www.instagram.com/reel/DhLpj0kOi2Y/",
+          "uploadedAt": "2026-12-20T19:26:09.982Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "11e7e84773",
