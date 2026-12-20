@@ -126,6 +126,32 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
 
   if (transcript) {
     log('subtitles', `Altyazı video indirilmeden alındı — TÜM VİDEO tarandı (${transcript.words.length} kelime).`, 42);
+    // CRITICAL: Even when subtitles exist, scan light audio for real dB scream/laugh/chaos peaks!
+    // Without audioPeaks, horror screams & explosive reactions are invisible in plain text subtitles.
+    if (durationSec <= 14400) {
+      try {
+        const fullAudioPath = await downloadFullLightAudio(url, (m) => log('audio', m, 46));
+        tempAudioFiles.push(fullAudioPath);
+        const minIntroSec = durationSec > 600 ? 120 : 0;
+        const scannedPeaks = await detectAudioPeaks(fullAudioPath, {
+          windowSeconds: 3,
+          peakThresholdDb: -16,
+          topPeaksCount: 24,
+        });
+        audioPeaks = scannedPeaks
+          .filter((p) => p.startSec >= minIntroSec)
+          .sort((a, b) => b.rmsDb - a.rmsDb)
+          .slice(0, 18)
+          .sort((a, b) => a.startSec - b.startSec);
+        log('audio', `Tüm videodan ${audioPeaks.length} gerçek çığlık/kahkaha ses piki (dB) çıkarıldı.`, 54);
+      } catch (peakErr) {
+        log(
+          'audio',
+          `Hafif ses piki taraması atlandı (${peakErr instanceof Error ? peakErr.message.slice(0, 60) : ''}), altyazı+heatmap ile devam ediliyor.`,
+          50
+        );
+      }
+    }
   } else {
     // FULL-VIDEO 100% ULTRA-LIGHT AUDIO SCAN (scans 0:00 -> end of 2-3h streams in ~15s!)
     const combinedWords: TranscriptResult['words'] = [];
