@@ -71,9 +71,65 @@
       "clipIds": [
         "4dcb973087"
       ]
+    },
+    "https://www.youtube.com/watch?v=_9r06LcpX7U": {
+      "processedAt": "2026-12-20T00:24:34.315Z",
+      "clipIds": [
+        "e90c974af8"
+      ]
+    },
+    "_9r06LcpX7U": {
+      "processedAt": "2026-12-20T00:24:34.316Z",
+      "clipIds": [
+        "e90c974af8"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "e90c974af8",
+        "startSec": 2008,
+        "endSec": 2038,
+        "title": "Sketch: \"Sell Everything For $1,700!\" 💀",
+        "hookText": "HUGE CARD PULL",
+        "outroCta": "WOULD YOU SELL THIS? 👇",
+        "description": "Sketch inanılmaz nadir Pokemon kartlarını açarken adeta kendinden geçiyor ve devasa bir kazanç elde ediyor! WOULD YOU KEEP OR SELL IT? 👇",
+        "hashtags": [
+          "sketch",
+          "pokemon",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Sketch'in nadir kartları açarken yaşadığı büyük coşku ve anında 1700 dolarlık satış kararı vermesi yüksek heyecan sunuyor.",
+        "viralityScore": 86,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 21,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797726138336_1_sketch-sell-everything-for-1-700.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797726138336_1_sketch-sell-everything-for-1-700.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797726138336_1_sketch-sell-everything-for-1-700.json",
+      "durationSec": 22.42,
+      "cropMode": "split",
+      "createdAt": "2026-12-20T00:23:44.690Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "PsJsEcPpxI0",
+          "url": "https://youtube.com/shorts/PsJsEcPpxI0",
+          "privacy": "public",
+          "uploadedAt": "2026-12-20T00:23:46.504Z"
+        },
+        "instagram": {
+          "mediaId": "18123537791085049",
+          "url": "https://www.instagram.com/reel/DhJm6dzK08l/",
+          "uploadedAt": "2026-12-20T00:24:34.312Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4dcb973087",
