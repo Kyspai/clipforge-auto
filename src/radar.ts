@@ -258,7 +258,7 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
       `\n[Radar] [Taze Öncelikli Seçim!] ${cleanStreamerName} — ${vid.title}${ageHours !== null ? ` (${ageHours} saat önce yüklendi)` : ''} (${vid.url})`
     );
     try {
-      await runPipeline({
+      const produced = await runPipeline({
         sourceUrl: vid.url,
         streamerName: cleanStreamerName,
         cropMode: ch.mode || 'split',
@@ -271,6 +271,11 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
           console.log(`    [${stage}]${typeof pct === 'number' ? ` (${pct}%)` : ''} ${msg}`);
         },
       });
+      if (!produced || produced.length === 0) {
+        console.log(`[Radar] Kalite barajını geçen klip çıkmadı (${vid.title}) — sıradaki yayıncıya geçiliyor...`);
+        markSourceProcessed(vid.id, []);
+        continue;
+      }
       processedThisRun++;
     } catch (vidErr) {
       const errMsg = vidErr instanceof Error ? vidErr.message : String(vidErr);

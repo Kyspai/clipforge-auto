@@ -226,7 +226,7 @@ HARD REJECT (give humorOrShock <= 8, viralityScore <= 45, NEVER select): calm ch
 
 STRICT RULES:
 1. Clip duration MUST be strictly between ${minClipSeconds} and ${maxClipSeconds} seconds.
-2. Start right on the first syllable of action/reaction (0.18s rule); end cleanly right after the punchline.
+2. MID-ACTION START & SEAMLESS LOOP: Cut 100% of slow setup/context — drop viewers straight into the exact scream, dare, insult, or shocking line on frame 1 (0.18s rule). Cut cleanly right as the reaction peaks so viewers naturally loop the clip (>100% retention).
 3. CLEAN TITLE & ZERO PROFANITY (MANDATORY): NEVER put profanity, slurs, or gambling terms in title, hookText, outroCta, or description.
 4. CONCRETE SHORT TITLE (<= 52 chars) + NO AI SLOP: Put streamer name + concrete quote/number/event first (e.g. "${streamerName || 'CaseOh'}: \\"Bro Lost 4 Hours In 2 Seconds!\\" 💀"). Ban generic clichés like "Unexpected Moment!" or "You Won't Believe!".
 5. DUAL-LAYER HOOK: hookText (2-4 words shown first 2.4s) MUST NOT repeat the title — add a complementary tension line (e.g. "WAIT FOR THE END" or "3 SECONDS LATER...").
@@ -394,19 +394,16 @@ ${chunkText}
         viralityScore: Math.max(0, Math.min(100, Math.round(adjusted))),
       };
     })
-    .filter((c) => c.endSec - c.startSec >= 5 && (maxClips > 0 || c.viralityScore >= 72))
+    .filter((c) => c.endSec - c.startSec >= 5 && c.viralityScore >= 80 && (c.scoreBreakdown?.humorOrShock ?? 18) >= 18)
     .sort((a, b) => b.viralityScore - a.viralityScore);
 
   const finalClips = maxClips > 0 ? sanitized.slice(0, maxClips) : sanitized;
 
+  // STRICT QUALITY GATE: If Gemini analyzed the VOD and ZERO clips passed the 80+ / high-energy bar,
+  // return [] so Radar skips this boring VOD and picks a better streamer instead of uploading filler!
   if (finalClips.length === 0) {
-    return fallbackHighlightsFromPeaks(
-      audioPeaks,
-      durationSec,
-      maxClips > 0 ? maxClips : 5,
-      minClipSeconds,
-      maxClipSeconds
-    );
+    console.warn('[Highlights] Kalite barajını (80+ viral, 18+ komedi/kaos) geçen klip yok — sıkıcı VOD atlanıyor.');
+    return [];
   }
 
   return finalClips;
