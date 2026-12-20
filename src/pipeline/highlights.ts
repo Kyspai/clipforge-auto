@@ -226,7 +226,7 @@ HARD REJECT (give humorOrShock <= 8, viralityScore <= 45, NEVER select): calm ch
 
 STRICT RULES:
 1. Clip duration MUST be strictly between ${minClipSeconds} and ${maxClipSeconds} seconds.
-2. MID-ACTION START & SEAMLESS LOOP: Cut 100% of slow setup/context — drop viewers straight into the exact scream, dare, insult, or shocking line on frame 1 (0.18s rule). Cut cleanly right as the reaction peaks so viewers naturally loop the clip (>100% retention).
+2. COMPLETE MINI-STORY (CLEAR SETUP + PAYOFF, ZERO DEAD AIR): NEVER drop viewers into a random mid-sentence scream without context! Always start cleanly on the exact 1-3 second trigger/setup line (e.g., the dare, question, or moment right before disaster) so a stranger who didn't watch the stream understands 100% of the clip from start to finish — only trim slow rambling/dead air before that trigger, and end cleanly right after the punchline/reaction.
 3. CLEAN TITLE & ZERO PROFANITY (MANDATORY): NEVER put profanity, slurs, or gambling terms in title, hookText, outroCta, or description.
 4. CONCRETE SHORT TITLE (<= 52 chars) + NO AI SLOP: Put streamer name + concrete quote/number/event first (e.g. "${streamerName || 'CaseOh'}: \\"Bro Lost 4 Hours In 2 Seconds!\\" 💀"). Ban generic clichés like "Unexpected Moment!" or "You Won't Believe!".
 5. DUAL-LAYER HOOK: hookText (2-4 words shown first 2.4s) MUST NOT repeat the title — add a complementary tension line (e.g. "WAIT FOR THE END" or "3 SECONDS LATER...").
