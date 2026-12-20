@@ -83,9 +83,65 @@
       "clipIds": [
         "e90c974af8"
       ]
+    },
+    "https://www.youtube.com/watch?v=_H9u222avuU": {
+      "processedAt": "2026-12-20T19:12:11.950Z",
+      "clipIds": [
+        "0465386c58"
+      ]
+    },
+    "_H9u222avuU": {
+      "processedAt": "2026-12-20T19:12:11.950Z",
+      "clipIds": [
+        "0465386c58"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "0465386c58",
+        "startSec": 314,
+        "endSec": 341,
+        "title": "CaseOh: \"Who Is Standing In The Dark?!\" 💀",
+        "hookText": "DON'T LOOK IN THERE",
+        "outroCta": "WOULD YOU ENTER THIS ROOM? 👇",
+        "description": "CaseOh karanlık odada gizemli birini görünce neye uğradığını şaşırıyor! Would you go inside that room?",
+        "hashtags": [
+          "shorts",
+          "caseoh",
+          "gaming",
+          "scary"
+        ],
+        "reason": "CaseOh'nun karanlık odadaki gizemli figürü fark edip ışıklar açılmayınca paniklemesi komik ve yüksek gerilimli bir an oluşturuyor.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797793775977_1_caseoh-who-is-standing-in-the-dark.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797793775977_1_caseoh-who-is-standing-in-the-dark.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797793775977_1_caseoh-who-is-standing-in-the-dark.json",
+      "durationSec": 27,
+      "cropMode": "split",
+      "createdAt": "2026-12-20T19:11:30.662Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "3LhdB1QVVs8",
+          "url": "https://youtube.com/shorts/3LhdB1QVVs8",
+          "privacy": "public",
+          "uploadedAt": "2026-12-20T19:11:33.025Z"
+        },
+        "instagram": {
+          "mediaId": "18135593897479491",
+          "url": "https://www.instagram.com/reel/DhLn-BwS8X5/",
+          "uploadedAt": "2026-12-20T19:12:11.946Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "e90c974af8",
