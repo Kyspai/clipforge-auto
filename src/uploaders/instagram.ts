@@ -110,20 +110,30 @@ export class InstagramUploader implements SocialUploader {
     const creationId = createJson.id;
     const uploadUri = createJson.uri || `https://rupload.facebook.com/ig-api-upload/v21.0/${creationId}`;
 
-    // Step 2: Upload raw MP4 bytes directly to Meta's rupload CDN
-    const upRes = await fetch(uploadUri, {
-      method: 'POST',
-      headers: {
-        Authorization: `OAuth ${accessToken}`,
-        offset: '0',
-        file_size: String(videoBuf.length),
-        'Content-Type': 'application/octet-stream',
-      },
-      body: videoBuf,
-    });
-    const upText = await upRes.text();
-    if (!upRes.ok) {
-      throw new Error(`Meta rupload hatası (HTTP ${upRes.status}): ${upText.slice(0, 200)}`);
+    // Step 2: Upload raw MP4 bytes directly to Meta's rupload CDN (with 1 automatic retry on transient edge hiccups)
+    let upOk = false;
+    let lastUpErr = '';
+    for (let tryIdx = 0; tryIdx < 2; tryIdx++) {
+      const upRes = await fetch(uploadUri, {
+        method: 'POST',
+        headers: {
+          Authorization: `OAuth ${accessToken}`,
+          offset: '0',
+          file_size: String(videoBuf.length),
+          'Content-Type': 'application/octet-stream',
+        },
+        body: videoBuf,
+      });
+      const upText = await upRes.text();
+      if (upRes.ok) {
+        upOk = true;
+        break;
+      }
+      lastUpErr = `HTTP ${upRes.status}: ${upText.slice(0, 200)}`;
+      if (tryIdx === 0) await sleep(5000);
+    }
+    if (!upOk) {
+      throw new Error(`Meta rupload hatası (${lastUpErr})`);
     }
 
     // Step 3: Poll container processing status (up to 150s)

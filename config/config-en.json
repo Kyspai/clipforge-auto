@@ -1,8 +1,8 @@
 {
   "language": "en-US",
   "maxClipsPerVideo": 1,
-  "minClipSeconds": 22,
-  "maxClipSeconds": 35,
+  "minClipSeconds": 16,
+  "maxClipSeconds": 32,
   "cropMode": "split",
   "webcamRegion": {
     "preset": "bottom-left",
@@ -26,7 +26,7 @@
   "audioAnalysis": {
     "windowSeconds": 2,
     "peakThresholdDb": -14,
-    "topPeaksCount": 12
+    "topPeaksCount": 16
   },
   "upload": {
     "autoUploadYoutube": true,

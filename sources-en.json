@@ -77,6 +77,28 @@
       "scheduleUploads": false,
       "privacy": "public",
       "checkLatestCount": 2
+    },
+    {
+      "label": "PlaqueBoyMax",
+      "channelUrl": "https://www.youtube.com/@PlaqueboymaxLive/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
+    },
+    {
+      "label": "Fanum",
+      "channelUrl": "https://www.youtube.com/@FanumLive/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 2
     }
   ],
   "urls": []
