@@ -10,6 +10,8 @@ export interface SmartCropResult {
   webcamRegion: WebcamRegion;
   /** Horizontal center (0..1) of the main face/subject for center-mode 9:16 cropping */
   subjectCenterX?: number;
+  /** True when the frame is a black screen, scrolling end credits, or unusable static outro card */
+  isUnusableFrame?: boolean;
   reason: string;
 }
 
@@ -37,9 +39,14 @@ const VISION_SCHEMA = {
       type: 'number',
       description: 'Normalized 0..1 horizontal center X coordinate of the main human face or focal action in the 16:9 frame (0.5 = exact center). Always return the face center when a person is on screen.',
     },
+    isUnusableFrame: {
+      type: 'boolean',
+      description:
+        'True ONLY if this frame is a solid black screen, scrolling end credits, loading screen, BRB/Stream Starting Soon card, or static outro card with no real gameplay or human face. False for normal dark horror gameplay where environment/characters/UI are visible.',
+    },
     reason: { type: 'string' },
   },
-  required: ['hasCornerWebcamOverlay', 'webcamBox', 'subjectCenterX', 'reason'],
+  required: ['hasCornerWebcamOverlay', 'webcamBox', 'subjectCenterX', 'isUnusableFrame', 'reason'],
 };
 
 /**
@@ -115,6 +122,7 @@ export async function detectSmartCrop(params: {
     const ai = new GoogleGenAI({ apiKey: geminiApiKey });
 
     const prompt = `Look carefully at this 16:9 gaming/stream video frame.
+- Set isUnusableFrame=true if this frame is a plain black screen, scrolling end credits, BRB card, or static outro screen with no real gameplay/person.
 RULE:
 - Set hasCornerWebcamOverlay=true ONLY if you clearly see a REAL HUMAN streamer (face/person on camera, NOT a game character!) inside a corner/edge webcam box overlaid on top of the game/screen.
 - If hasCornerWebcamOverlay=true, return the EXACT tight normalized bounding box (0..1) of that webcam box: x (left), y (top), width, height.
@@ -184,6 +192,7 @@ RULE:
       cropMode: 'center',
       webcamRegion: params.fallbackWebcam,
       subjectCenterX: cx,
+      isUnusableFrame: Boolean(parsed.isUnusableFrame || /scrolling credits|black background|black screen|solid black|end credits|starting soon|be right back|outro card/i.test(parsed.reason || '')),
       reason: `Tam ekran 9:16 (yüz/odak merkezi X=${Math.round(cx * 100)}%): ${parsed.reason}`,
     };
   } catch (err) {

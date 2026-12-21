@@ -191,6 +191,7 @@ const PROFANITY_REGEX = /\b(amk|aq|amına|amina|sikeyim|sikerim|siktir|siktiğim
 
 function sanitizeTitleText(text: string): string {
   return text
+    .replace(/\[\s*(?:__|music|applause|laughter|gasp|cheering|müzik|alkış|kahkaha)\s*\]/gi, '')
     .replace(PROFANITY_REGEX, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+([!?,.:;])/g, '$1')
@@ -463,7 +464,7 @@ ${chunkText}
         viralityScore: Math.max(0, Math.min(100, Math.round(adjusted))),
       };
     })
-    .filter((c) => c.endSec - c.startSec >= 5 && c.viralityScore >= 80 && (c.scoreBreakdown?.humorOrShock ?? 18) >= 18)
+    .filter((c) => c.endSec - c.startSec >= 5 && c.viralityScore >= 80 && (c.scoreBreakdown?.humorOrShock ?? 18) >= 18 && (durationSec <= 600 || c.startSec < durationSec - 120))
     .sort((a, b) => b.viralityScore - a.viralityScore);
 
   const finalClips = maxClips > 0 ? sanitized.slice(0, maxClips) : sanitized;

@@ -446,6 +446,14 @@ async function runRemoteStreamPipeline(options: PipelineOptions): Promise<Render
           requestedMode: cropMode,
           fallbackWebcam: webcamRegion,
         });
+        if (smart.isUnusableFrame) {
+          log(
+            'render',
+            `Klip ${i + 1}/${highlights.length} REDDEDİLDİ (siyah ekran / jenerik / kullanılamaz kare tespit edildi): ${smart.reason}`,
+            pctBase + 4
+          );
+          continue;
+        }
         log(
           'render',
           `Klip ${i + 1}/${highlights.length} | Viral Skor: ${clip.viralityScore}/100 | Jump-Cut: ${didJumpCut ? `${jumpCutSegments.length} parça` : 'yok'} | Zoom-Punch: ${punchWindows.length} an | ${smart.reason}`,
