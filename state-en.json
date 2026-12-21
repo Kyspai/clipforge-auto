@@ -119,9 +119,65 @@
       "clipIds": [
         "6d9538a099"
       ]
+    },
+    "https://www.youtube.com/watch?v=8HacYIVWwh4": {
+      "processedAt": "2026-12-21T22:34:28.415Z",
+      "clipIds": [
+        "004309db3f"
+      ]
+    },
+    "8HacYIVWwh4": {
+      "processedAt": "2026-12-21T22:34:28.415Z",
+      "clipIds": [
+        "004309db3f"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "004309db3f",
+        "startSec": 2542,
+        "endSec": 2562,
+        "title": "Kai Cenat: \"Are You Insane?! He Ordered DoorDash At Waffle House!\" 💀",
+        "hookText": "HE ORDERED DOORDASH?!",
+        "outroCta": "WAS HE CRAZY? 👇",
+        "description": "Kai Cenat and the AMP crew lose their minds when they find out someone actually ordered DoorDash while sitting inside a Waffle House! What would you do? 👇",
+        "hashtags": [
+          "shorts",
+          "kaicenat",
+          "amp",
+          "funny"
+        ],
+        "reason": "Hilarious outburst and chaos when the crew discovers someone ordering DoorDash at Waffle House.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 24,
+          "standaloneClarity": 24,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797892311693_1_kai-cenat-are-you-insane-he-ordered-doordash-at-.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797892311693_1_kai-cenat-are-you-insane-he-ordered-doordash-at-.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797892311693_1_kai-cenat-are-you-insane-he-ordered-doordash-at-.json",
+      "durationSec": 20.02,
+      "cropMode": "center",
+      "createdAt": "2026-12-21T22:33:45.058Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "2FnB_BhcTMc",
+          "url": "https://youtube.com/shorts/2FnB_BhcTMc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-21T22:33:46.972Z"
+        },
+        "instagram": {
+          "mediaId": "18114063011338204",
+          "url": "https://www.instagram.com/reel/DhOj6PDMVhg/",
+          "uploadedAt": "2026-12-21T22:34:28.413Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "6d9538a099",
