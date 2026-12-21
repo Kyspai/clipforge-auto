@@ -111,6 +111,69 @@ const HIGHLIGHTS_SCHEMA = {
   required: ['clips'],
 };
 
+const HIGHLIGHTS_SCHEMA_EN = {
+  type: 'object',
+  properties: {
+    clips: {
+      type: 'array',
+      description: 'Top viral, funniest, or most chaotic English YouTube Shorts clip candidates',
+      items: {
+        type: 'object',
+        properties: {
+          startSec: { type: 'number', description: 'Clip start time in seconds' },
+          endSec: { type: 'number', description: 'Clip end time in seconds' },
+          title: {
+            type: 'string',
+            description: 'Punchy YouTube Shorts title strictly in ENGLISH (max 52 chars). NEVER output Turkish.',
+          },
+          hookText: {
+            type: 'string',
+            description: '2-4 word high-tension ENGLISH hook shown in the first 2.4s (must not repeat title)',
+          },
+          outroCta: {
+            type: 'string',
+            description: '2-5 word ENGLISH comment-trigger question shown in final 2.2s (e.g. WHAT WOULD YOU DO? 👇)',
+          },
+          description: {
+            type: 'string',
+            description: 'Short engaging ENGLISH description ending with a comment question. NEVER output Turkish.',
+          },
+          hashtags: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'English hashtags without # (e.g. shorts, gaming, caseoh)',
+          },
+          reason: {
+            type: 'string',
+            description: '1-sentence English explanation of why this moment is viral',
+          },
+          hookStrength: { type: 'number', description: '0-25: First 2-second scroll-stopping hook power' },
+          humorOrShock: { type: 'number', description: '0-25: Laugh, rage, scream, panic, or shock payoff score' },
+          standaloneClarity: { type: 'number', description: '0-25: Full setup+payoff clarity for a stranger' },
+          retentionPacing: { type: 'number', description: '0-25: Fast pacing and rewatch/loop potential' },
+          viralityScore: { type: 'number', description: 'Sum of the 4 scores above (0-100)' },
+        },
+        required: [
+          'startSec',
+          'endSec',
+          'title',
+          'hookText',
+          'outroCta',
+          'description',
+          'hashtags',
+          'reason',
+          'hookStrength',
+          'humorOrShock',
+          'standaloneClarity',
+          'retentionPacing',
+          'viralityScore',
+        ],
+      },
+    },
+  },
+  required: ['clips'],
+};
+
 export interface SelectHighlightsParams {
   transcript: TranscriptResult;
   audioPeaks: AudioPeak[];
@@ -167,10 +230,14 @@ export async function selectHighlightsHybrid(
       ? heatmapPeaks
           .map(
             (h) =>
-              `- ${h.startSec}s–${h.endSec}s (${formatTime(h.startSec)}): İzleyici Tekrar İzleme Yoğunluğu %${Math.round(h.score * 100)}`
+              isEn
+                ? `- ${h.startSec}s–${h.endSec}s (${formatTime(h.startSec)}): Most-Replayed Intensity ${Math.round(h.score * 100)}%`
+                : `- ${h.startSec}s–${h.endSec}s (${formatTime(h.startSec)}): İzleyici Tekrar İzleme Yoğunluğu %${Math.round(h.score * 100)}`
           )
           .join('\n')
-      : '(Heatmap verisi yok)';
+      : isEn
+        ? '(No heatmap data)'
+        : '(Heatmap verisi yok)';
 
   const peaksSummary =
     audioPeaks.length > 0
@@ -180,7 +247,9 @@ export async function selectHighlightsHybrid(
               `- ${p.startSec}s–${p.endSec}s (${formatTime(p.startSec)}): RMS ${p.rmsDb} dB, Peak ${p.peakDb} dB`
           )
           .join('\n')
-      : '(Belirgin ses piki yok)';
+      : isEn
+        ? '(No major audio peaks)'
+        : '(Belirgin ses piki yok)';
 
   // Full-video chunking: if a 2-3h VOD transcript exceeds 34,000 chars, split into up to 3 balanced chunks
   // (beginning / middle / end) so ZERO minutes of a 3-hour stream are ever truncated!
@@ -224,7 +293,7 @@ ONLY pick explosive, loud, high-stakes moments with a real vocal/emotional/actio
 (4) Uncontrollable contagious laughter or brutal roast with an immediate payoff.
 HARD REJECT (give humorOrShock <= 8, viralityScore <= 45, NEVER select): calm chatting, dry trivia/wordplay, random Q&A, slow stories, normal walking/looting, mild chuckles, or any flat-audio segment without an obvious climax! Prefer clips overlapping HEATMAP or AUDIO PEAKS.
 
-STRICT RULES:
+STRICT RULES (100% ENGLISH OUTPUT ONLY — NEVER OUTPUT TURKISH IN TITLE, HOOK, DESCRIPTION, OR TAGS):
 1. Clip duration MUST be strictly between ${minClipSeconds} and ${maxClipSeconds} seconds.
 2. COMPLETE MINI-STORY (CLEAR SETUP + PAYOFF, ZERO DEAD AIR): NEVER drop viewers into a random mid-sentence scream without context! Always start cleanly on the exact 1-3 second trigger/setup line (e.g., the dare, question, or moment right before disaster) so a stranger who didn't watch the stream understands 100% of the clip from start to finish — only trim slow rambling/dead air before that trigger, and end cleanly right after the punchline/reaction.
 3. CLEAN TITLE & ZERO PROFANITY (MANDATORY): NEVER put profanity, slurs, or gambling terms in title, hookText, outroCta, or description.
@@ -299,7 +368,7 @@ ${chunkText}
           response_format: {
             type: 'text',
             mime_type: 'application/json',
-            schema: HIGHLIGHTS_SCHEMA,
+            schema: isEn ? HIGHLIGHTS_SCHEMA_EN : HIGHLIGHTS_SCHEMA,
           },
         } as never);
         rawJson = interaction.output_text || '';
