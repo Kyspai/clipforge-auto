@@ -171,9 +171,65 @@
       "clipIds": [
         "c982e24bac"
       ]
+    },
+    "https://www.youtube.com/watch?v=lZ9GAEV_EeI": {
+      "processedAt": "2026-12-21T20:18:20.423Z",
+      "clipIds": [
+        "e9684f5450"
+      ]
+    },
+    "lZ9GAEV_EeI": {
+      "processedAt": "2026-12-21T20:18:20.424Z",
+      "clipIds": [
+        "e9684f5450"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "e9684f5450",
+        "startSec": 4697,
+        "endSec": 4719,
+        "title": "Rraenee: Kendi Camımızı Tıklattığımız O An! 😱",
+        "hookText": "Kendi Kendini Gördü!",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Rraenee ormanda yaşadığı akıl almaz olayda kendi camını tıklattığı o şok edici anı yaşıyor! Bu korkunç anı canlı izlediniz mi? Yorumlara yazın 👇",
+        "hashtags": [
+          "rraenee",
+          "shorts",
+          "korku",
+          "oyun"
+        ],
+        "reason": "Yayıncının kendi gelecekteki haliyle karşılaştığı en şok edici ve viral gerilim anı.",
+        "viralityScore": 82,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797884190447_1_rraenee-kendi-camimizi-tiklattigimiz-o-an.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797884190447_1_rraenee-kendi-camimizi-tiklattigimiz-o-an.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797884190447_1_rraenee-kendi-camimizi-tiklattigimiz-o-an.json",
+      "durationSec": 22.01,
+      "cropMode": "center",
+      "createdAt": "2026-12-21T20:17:39.122Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "yuL7uMamP5M",
+          "url": "https://youtube.com/shorts/yuL7uMamP5M",
+          "privacy": "public",
+          "uploadedAt": "2026-12-21T20:17:40.666Z"
+        },
+        "instagram": {
+          "mediaId": "18135018455485936",
+          "url": "https://www.instagram.com/reel/DhOUVGfvEKI/",
+          "uploadedAt": "2026-12-21T20:18:20.422Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "c982e24bac",
