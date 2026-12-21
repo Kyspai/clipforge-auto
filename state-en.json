@@ -95,9 +95,65 @@
       "clipIds": [
         "0465386c58"
       ]
+    },
+    "https://www.youtube.com/watch?v=ClZ4jzOEoyU": {
+      "processedAt": "2026-12-21T00:26:46.948Z",
+      "clipIds": [
+        "4b30d51c92"
+      ]
+    },
+    "ClZ4jzOEoyU": {
+      "processedAt": "2026-12-21T00:26:46.949Z",
+      "clipIds": [
+        "4b30d51c92"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4b30d51c92",
+        "startSec": 4212,
+        "endSec": 4237,
+        "title": "CaseOh: \"Karanlıkta Ne Vardı?!\" 😱",
+        "hookText": "ARKASINA BAKTI VE...",
+        "outroCta": "WOULD YOU RUN AWAY? 👇",
+        "description": "CaseOh karanlık bodrum katında yalnız olmadığını fark edince büyük bir panik yaşıyor! Would you keep going?",
+        "hashtags": [
+          "shorts",
+          "caseoh",
+          "gaming",
+          "horror"
+        ],
+        "reason": "CaseOh'un karanlıkta arkasından gelen sesler üzerine yaşadığı sudden panic ve anlık çığlık reaksiyonu yüksek viral potansiyele sahip.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797812587362_1_caseoh-karanlikta-ne-vardi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797812587362_1_caseoh-karanlikta-ne-vardi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797812587362_1_caseoh-karanlikta-ne-vardi.json",
+      "durationSec": 23.07,
+      "cropMode": "center",
+      "createdAt": "2026-12-21T00:26:05.469Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Rqry_2XfpUc",
+          "url": "https://youtube.com/shorts/Rqry_2XfpUc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-21T00:26:07.215Z"
+        },
+        "instagram": {
+          "mediaId": "18116642126132919",
+          "url": "https://www.instagram.com/reel/DhML-AEhyau/",
+          "uploadedAt": "2026-12-21T00:26:46.947Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "0465386c58",
