@@ -162,6 +162,7 @@ RULE:
       hasCornerWebcamOverlay: boolean;
       webcamBox: { x: number; y: number; width: number; height: number };
       subjectCenterX?: number;
+      isUnusableFrame?: boolean;
       reason: string;
     };
 
