@@ -107,9 +107,65 @@
       "clipIds": [
         "4b30d51c92"
       ]
+    },
+    "https://www.youtube.com/watch?v=_DSd-dvq81c": {
+      "processedAt": "2026-12-21T19:34:30.134Z",
+      "clipIds": [
+        "6d9538a099"
+      ]
+    },
+    "_DSd-dvq81c": {
+      "processedAt": "2026-12-21T19:34:30.134Z",
+      "clipIds": [
+        "6d9538a099"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "6d9538a099",
+        "startSec": 3210,
+        "endSec": 3234,
+        "title": "Kai Cenat: \"This [ __ ] Just Pissed Me Off!\" 💀",
+        "hookText": "HOUSE COLLAPSES",
+        "outroCta": "WAS HE COOKED? 👇",
+        "description": "Kai Cenat tries desperately to build a gingerbread house during the AMP cook off, only for the entire structure to completely collapse and melt apart in seconds. What would you do in this situation?",
+        "hashtags": [
+          "kaicenat",
+          "amp",
+          "shorts",
+          "funny"
+        ],
+        "reason": "Explosive rage and comedic panic when the gingerbread house completely collapses after minutes of struggle.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 25,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797881481953_1_kai-cenat-this-just-pissed-me-off.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797881481953_1_kai-cenat-this-just-pissed-me-off.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797881481953_1_kai-cenat-this-just-pissed-me-off.json",
+      "durationSec": 24.01,
+      "cropMode": "center",
+      "createdAt": "2026-12-21T19:33:18.678Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "Qplk1L0ECBE",
+          "url": "https://youtube.com/shorts/Qplk1L0ECBE",
+          "privacy": "public",
+          "uploadedAt": "2026-12-21T19:33:20.168Z"
+        },
+        "instagram": {
+          "mediaId": "18104511152655021",
+          "url": "https://www.instagram.com/reel/DhOPSQzhVAz/",
+          "uploadedAt": "2026-12-21T19:34:30.132Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4b30d51c92",
