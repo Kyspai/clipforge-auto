@@ -183,9 +183,69 @@
       "clipIds": [
         "e9684f5450"
       ]
+    },
+    "CMRToiAkx3w": {
+      "processedAt": "2026-12-21T20:52:35.334Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=WErfbCebzgQ": {
+      "processedAt": "2026-12-21T21:00:59.749Z",
+      "clipIds": [
+        "4a09c71c1b"
+      ]
+    },
+    "WErfbCebzgQ": {
+      "processedAt": "2026-12-21T21:00:59.749Z",
+      "clipIds": [
+        "4a09c71c1b"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4a09c71c1b",
+        "startSec": 3034,
+        "endSec": 3060,
+        "title": "Cordiseps: \"Geçmiş olsun dedim adamlar kaza yaptı!\" 😱",
+        "hookText": "GEÇMİŞ OLSUN DEMEYE GELMİYOR",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Cordiseps ve ekibi trafikte tam \"geçmiş olsun\" derken herkesin kaza yapması ve hastane yolundaki absürt kaos anları! İzlerken kahkahaya boğulacaksınız. Bu şansı kim ister? Yorumlara yazın 👇",
+        "hashtags": [
+          "shorts",
+          "gta5",
+          "cordiseps",
+          "eightborn"
+        ],
+        "reason": "Yayıncının geçmiş olsun dediği anda arkadaki araçların kaza yapması ve yaşanan ani kaos, humor ve şok etkisiyle tam bir viral Shorts anı oluşturuyor.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 25,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797886707684_1_cordiseps-gecmis-olsun-dedim-adamlar-kaza-yapti.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797886707684_1_cordiseps-gecmis-olsun-dedim-adamlar-kaza-yapti.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797886707684_1_cordiseps-gecmis-olsun-dedim-adamlar-kaza-yapti.json",
+      "durationSec": 24.05,
+      "cropMode": "center",
+      "createdAt": "2026-12-21T21:00:01.065Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "rKD0ippHXCA",
+          "url": "https://youtube.com/shorts/rKD0ippHXCA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-21T21:00:03.310Z"
+        },
+        "instagram": {
+          "mediaId": "18477209197191612",
+          "url": "https://www.instagram.com/reel/DhOZLkqt9Or/",
+          "uploadedAt": "2026-12-21T21:00:59.746Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "e9684f5450",
