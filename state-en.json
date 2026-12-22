@@ -163,9 +163,65 @@
       "clipIds": [
         "2c94848290"
       ]
+    },
+    "https://www.youtube.com/watch?v=XNEIGhaTdsU": {
+      "processedAt": "2026-12-22T20:48:33.499Z",
+      "clipIds": [
+        "1e37b6229b"
+      ]
+    },
+    "XNEIGhaTdsU": {
+      "processedAt": "2026-12-22T20:48:33.500Z",
+      "clipIds": [
+        "1e37b6229b"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1e37b6229b",
+        "startSec": 1532,
+        "endSec": 1558,
+        "title": "Fanum: \"He Spilled Everything In The Car!\" 💀",
+        "hookText": "TOTAL CAR DISASTER",
+        "outroCta": "WOULD YOU FORGIVE HIM? 👇",
+        "description": "Fanum completely ruined the car during the fast food challenge and everyone panicked. WOULD YOU BE MAD IF THIS WAS YOUR CAR? 👇",
+        "hashtags": [
+          "fanum",
+          "fastfood",
+          "funny",
+          "shorts"
+        ],
+        "reason": "High-energy chaos as Fanum spills food everywhere in the vehicle, causing his friends to scream and panic in pure shock.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797972349737_1_fanum-he-spilled-everything-in-the-car.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797972349737_1_fanum-he-spilled-everything-in-the-car.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797972349737_1_fanum-he-spilled-everything-in-the-car.json",
+      "durationSec": 24.41,
+      "cropMode": "center",
+      "createdAt": "2026-12-22T20:47:51.705Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "4m4UWMsEyUk",
+          "url": "https://youtube.com/shorts/4m4UWMsEyUk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-22T20:47:53.955Z"
+        },
+        "instagram": {
+          "mediaId": "18003229443029096",
+          "url": "https://www.instagram.com/reel/DhQ8lrRuFXN/",
+          "uploadedAt": "2026-12-22T20:48:33.494Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "2c94848290",
