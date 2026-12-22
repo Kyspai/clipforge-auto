@@ -131,9 +131,85 @@
       "clipIds": [
         "004309db3f"
       ]
+    },
+    "-0uaCf2neZ0": {
+      "processedAt": "2026-12-22T05:53:42.720Z",
+      "clipIds": []
+    },
+    "6sbmpUWHyao": {
+      "processedAt": "2026-12-22T05:57:51.179Z",
+      "clipIds": []
+    },
+    "c1mZgqUpcbY": {
+      "processedAt": "2026-12-22T06:00:39.895Z",
+      "clipIds": []
+    },
+    "UF-0sTfMq3s": {
+      "processedAt": "2026-12-22T06:03:17.313Z",
+      "clipIds": []
+    },
+    "QEDHEsD8Pg4": {
+      "processedAt": "2026-12-22T06:05:57.001Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=zh5qmdgFMbE": {
+      "processedAt": "2026-12-22T06:13:12.419Z",
+      "clipIds": [
+        "2c94848290"
+      ]
+    },
+    "zh5qmdgFMbE": {
+      "processedAt": "2026-12-22T06:13:12.420Z",
+      "clipIds": [
+        "2c94848290"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "2c94848290",
+        "startSec": 1058,
+        "endSec": 1086,
+        "title": "PlaqueBoyMax: \"Bro You Sent It To The Wrong Number!\" 💀",
+        "hookText": "WRONG NUMBER?!",
+        "outroCta": "WHOSE FAULT IS IT? 👇",
+        "description": "PlaqueBoyMax completely loses his mind after sending a massive Zelle payment to the completely wrong number on stream. Watch until the end for the hilarious meltdown! #plaqueboymax #shorts #streamer #fail",
+        "hashtags": [
+          "plaqueboymax",
+          "shorts",
+          "streamer",
+          "fail"
+        ],
+        "reason": "High emotional and vocal spike as Max realizes he messed up a thousand dollar Zelle transfer, resulting in instant panic and argument.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797919808004_1_plaqueboymax-bro-you-sent-it-to-the-wrong-number.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797919808004_1_plaqueboymax-bro-you-sent-it-to-the-wrong-number.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797919808004_1_plaqueboymax-bro-you-sent-it-to-the-wrong-number.json",
+      "durationSec": 26.51,
+      "cropMode": "center",
+      "createdAt": "2026-12-22T06:12:28.490Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "XycwGIkzATc",
+          "url": "https://youtube.com/shorts/XycwGIkzATc",
+          "privacy": "public",
+          "uploadedAt": "2026-12-22T06:12:30.232Z"
+        },
+        "instagram": {
+          "mediaId": "17960408682032406",
+          "url": "https://www.instagram.com/reel/DhPYaCqzrQp/",
+          "uploadedAt": "2026-12-22T06:13:12.417Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "004309db3f",
