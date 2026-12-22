@@ -211,9 +211,65 @@
       "clipIds": [
         "3c67393c71"
       ]
+    },
+    "https://www.youtube.com/watch?v=EvYoQQCAItQ": {
+      "processedAt": "2026-12-22T23:01:36.940Z",
+      "clipIds": [
+        "453ab2a03e"
+      ]
+    },
+    "EvYoQQCAItQ": {
+      "processedAt": "2026-12-22T23:01:36.941Z",
+      "clipIds": [
+        "453ab2a03e"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "453ab2a03e",
+        "startSec": 748,
+        "endSec": 778,
+        "title": "wtcN: \"Boş Konuşma Oyununu Oyna!\" 😂",
+        "hookText": "RAKİP MİKROFONDAN LAF ATINCA",
+        "outroCta": "SEN OLSAN NE DERDİN? 👇",
+        "description": "wtcN oyunda mikrofondan laf atan rakibe acımadı! Sizce kim haklı? Yorumlarda buluşalım 👇",
+        "hashtags": [
+          "wtcn",
+          "gaming",
+          "shorts",
+          "komikanlar"
+        ],
+        "reason": "wtcN'in oyunda mikrofondan kendisine laf atan rakip oyuncuya anında tepki verip lafı gediğine koyduğu eğlenceli ve yüksek enerjili an.",
+        "viralityScore": 88,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797980349352_1_wtcn-bos-konusma-oyununu-oyna.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797980349352_1_wtcn-bos-konusma-oyununu-oyna.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797980349352_1_wtcn-bos-konusma-oyununu-oyna.json",
+      "durationSec": 26.67,
+      "cropMode": "split",
+      "createdAt": "2026-12-22T23:00:54.193Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "6TGgir4y7rw",
+          "url": "https://youtube.com/shorts/6TGgir4y7rw",
+          "privacy": "public",
+          "uploadedAt": "2026-12-22T23:00:56.032Z"
+        },
+        "instagram": {
+          "mediaId": "18292852906294255",
+          "url": "https://www.instagram.com/reel/DhRLz-DAX1T/",
+          "uploadedAt": "2026-12-22T23:01:36.933Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "3c67393c71",
