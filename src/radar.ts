@@ -112,7 +112,7 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
     for (const ch of sources.channels || []) {
       const cleanName = ch.label.replace(/\s*\(.*?\)\s*/g, '').trim();
       if (ch.kickSlug) {
-        const kickClips = await fetchKickTopClips(ch.kickSlug, cleanName, 200);
+        const kickClips = await fetchKickTopClips(ch.kickSlug, cleanName, 100);
         for (const c of kickClips) {
           if (!state.processedSources[c.id]) {
             liveCandidates.push({ clip: c, ch });

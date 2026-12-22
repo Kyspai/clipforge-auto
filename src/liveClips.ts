@@ -24,49 +24,52 @@ export async function fetchKickTopClips(
   minViews = 150
 ): Promise<LiveClipCandidate[]> {
   try {
-    const url = `https://kick.com/api/v2/channels/${encodeURIComponent(slug)}/clips?sort=view&time=day`;
-    const res = await fetch(url, {
-      headers: {
-        Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!res.ok) return [];
-    const data = (await res.json()) as {
-      clips?: Array<{
-        id?: string;
-        title?: string;
-        views?: number;
-        duration?: number;
-        clip_url?: string;
-        video_url?: string;
-        created_at?: string;
-      }>;
-    };
-
     const out: LiveClipCandidate[] = [];
-    for (const c of data.clips || []) {
-      const id = String(c.id || '').trim();
-      const mediaUrl = String(c.video_url || c.clip_url || '').trim();
-      const views = Number(c.views || 0);
-      const durationSec = Number(c.duration || 0);
-      if (!id || !mediaUrl) continue;
-      if (views < minViews) continue;
-      if (durationSec < 15 || durationSec > 55) continue;
-
-      out.push({
-        platform: 'kick',
-        id: `kick_${id}`,
-        streamerName,
-        title: String(c.title || `${streamerName} Kick Klibi`).trim(),
-        views,
-        durationSec,
-        mediaUrl,
-        createdAtIso: String(c.created_at || new Date().toISOString()),
+    const seenIds = new Set<string>();
+    for (const windowKey of ['day', 'week']) {
+      const url = `https://kick.com/api/v2/channels/${encodeURIComponent(slug)}/clips?sort=view&time=${windowKey}`;
+      const res = await fetch(url, {
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        },
+        signal: AbortSignal.timeout(12000),
       });
+      if (!res.ok) continue;
+      const data = (await res.json()) as {
+        clips?: Array<{
+          id?: string;
+          title?: string;
+          views?: number;
+          duration?: number;
+          clip_url?: string;
+          video_url?: string;
+          created_at?: string;
+        }>;
+      };
+      for (const c of data.clips || []) {
+        const id = String(c.id || '').trim();
+        const mediaUrl = String(c.video_url || c.clip_url || '').trim();
+        const views = Number(c.views || 0);
+        const durationSec = Number(c.duration || 0);
+        if (!id || !mediaUrl || seenIds.has(id)) continue;
+        if (views < minViews) continue;
+        if (durationSec < 15 || durationSec > 55) continue;
+        seenIds.add(id);
+        out.push({
+          platform: 'kick',
+          id: `kick_${id}`,
+          streamerName,
+          title: String(c.title || `${streamerName} Kick Clip`).trim(),
+          views,
+          durationSec,
+          mediaUrl,
+          createdAtIso: String(c.created_at || new Date().toISOString()),
+        });
+      }
+      if (out.length >= 3) break;
     }
-    return out;
+    return out.sort((a, b) => b.views - a.views);
   } catch {
     return [];
   }

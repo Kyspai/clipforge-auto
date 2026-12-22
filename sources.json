@@ -11,7 +11,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Rraenee",
@@ -24,7 +24,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Ebonivon",
@@ -37,7 +37,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Hype (Çağrı Ergün)",
@@ -50,7 +50,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Holmes",
@@ -63,7 +63,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Cordiseps",
@@ -76,7 +76,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "Eray",
@@ -88,7 +88,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     },
     {
       "label": "wtcN",
@@ -100,7 +100,7 @@
       "autoUpload": true,
       "scheduleUploads": false,
       "privacy": "public",
-      "checkLatestCount": 2
+      "checkLatestCount": 4
     }
   ],
   "urls": []
