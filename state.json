@@ -235,9 +235,65 @@
       "clipIds": [
         "b3138c865f"
       ]
+    },
+    "https://www.youtube.com/watch?v=toJahUoBvlM": {
+      "processedAt": "2026-12-23T22:58:29.506Z",
+      "clipIds": [
+        "f6d62b1e87"
+      ]
+    },
+    "toJahUoBvlM": {
+      "processedAt": "2026-12-23T22:58:29.507Z",
+      "clipIds": [
+        "f6d62b1e87"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "f6d62b1e87",
+        "startSec": 7665,
+        "endSec": 7695,
+        "title": "Holmes: \"Arkadaşını Nutella'ya Çevirdim!\" 😱",
+        "hookText": "ARKADAŞINA NE OLDU?",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Holmes Resident Evil Requiem oynarken yaşanan o an! Arkadaşını Nutella'ya çevirdiğini fark edince tepkisi bomba oldu. Sizce bu durumda ne yapmalıydı? Yorumlara yazın 👇",
+        "hashtags": [
+          "holmes",
+          "residentevil",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Yüksek ses pikiyle çakışan, beklenmedik komik benzetme (Nutella) ve aniden yaratığa dönüşme şokuyla izleyiciyi kahkahaya boğan çok yüksek enerjili bir an.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798066522726_1_holmes-arkadasini-nutella-ya-cevirdim.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798066522726_1_holmes-arkadasini-nutella-ya-cevirdim.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798066522726_1_holmes-arkadasini-nutella-ya-cevirdim.json",
+      "durationSec": 28.23,
+      "cropMode": "split",
+      "createdAt": "2026-12-23T22:57:31.182Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "MBWnPlebeNY",
+          "url": "https://youtube.com/shorts/MBWnPlebeNY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-23T22:57:33.595Z"
+        },
+        "instagram": {
+          "mediaId": "18172576171469758",
+          "url": "https://www.instagram.com/reel/DhTwOBDuMn0/",
+          "uploadedAt": "2026-12-23T22:58:29.505Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "b3138c865f",
