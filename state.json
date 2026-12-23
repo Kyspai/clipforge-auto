@@ -223,9 +223,65 @@
       "clipIds": [
         "453ab2a03e"
       ]
+    },
+    "https://www.youtube.com/watch?v=D4EP3mhGmxo": {
+      "processedAt": "2026-12-23T17:59:37.365Z",
+      "clipIds": [
+        "b3138c865f"
+      ]
+    },
+    "D4EP3mhGmxo": {
+      "processedAt": "2026-12-23T17:59:37.365Z",
+      "clipIds": [
+        "b3138c865f"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "b3138c865f",
+        "startSec": 357,
+        "endSec": 387,
+        "title": "Holmes: \"Örümcek Fobisi Olan İzlemesin!\" 😱",
+        "hookText": "ARKASINI DÖNDÜĞÜ AN...",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Holmes Resident Evil Requiem finalinde dev yaratıkla karşılaşınca panik dolu anlar yaşadı! Siz bu yaratığı görseniz ne yapardınız? Yorumlara yazın! 👇",
+        "hashtags": [
+          "holmes",
+          "residentevil",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Ses pikiyle eşleşen yüksek panik ve korku tepkisi izleyici kaydırmasını anında durduracak nitelikte.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798048621523_1_holmes-orumcek-fobisi-olan-i-zlemesin.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798048621523_1_holmes-orumcek-fobisi-olan-i-zlemesin.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798048621523_1_holmes-orumcek-fobisi-olan-i-zlemesin.json",
+      "durationSec": 16.58,
+      "cropMode": "split",
+      "createdAt": "2026-12-23T17:58:55.859Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "hzaZFWiktAk",
+          "url": "https://youtube.com/shorts/hzaZFWiktAk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-23T17:58:57.275Z"
+        },
+        "instagram": {
+          "mediaId": "17880944826586638",
+          "url": "https://www.instagram.com/reel/DhTOC27NHF-/",
+          "uploadedAt": "2026-12-23T17:59:37.363Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "453ab2a03e",
