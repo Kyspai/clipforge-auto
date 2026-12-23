@@ -175,9 +175,73 @@
       "clipIds": [
         "1e37b6229b"
       ]
+    },
+    "JObLzKEdg0c": {
+      "processedAt": "2026-12-23T01:19:58.270Z",
+      "clipIds": []
+    },
+    "xiie2GQruNk": {
+      "processedAt": "2026-12-23T01:26:47.516Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=eeB4ruWBre8": {
+      "processedAt": "2026-12-23T01:32:51.077Z",
+      "clipIds": [
+        "9bd3b56408"
+      ]
+    },
+    "eeB4ruWBre8": {
+      "processedAt": "2026-12-23T01:32:51.078Z",
+      "clipIds": [
+        "9bd3b56408"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9bd3b56408",
+        "startSec": 735,
+        "endSec": 762,
+        "title": "Fanum: \"Just Take The Layup!\" 🏀",
+        "hookText": "HE MISSED AGAIN",
+        "outroCta": "WAS THAT AN EASY LAYUP? 👇",
+        "description": "Fanum aggressively coaches his teammate to stick to simple layups during AMP 3v3 basketball, but things immediately go wrong. Would you have made that shot?",
+        "hashtags": [
+          "Fanum",
+          "AMP",
+          "Basketball",
+          "Shorts"
+        ],
+        "reason": "Intense shouting and frantic coaching leading to an immediate comedic play fail on court.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 22,
+          "standaloneClarity": 21,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797989412780_1_fanum-just-take-the-layup.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797989412780_1_fanum-just-take-the-layup.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1797989412780_1_fanum-just-take-the-layup.json",
+      "durationSec": 26.08,
+      "cropMode": "center",
+      "createdAt": "2026-12-23T01:32:05.996Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "O4rOlUkxcKo",
+          "url": "https://youtube.com/shorts/O4rOlUkxcKo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-23T01:32:07.771Z"
+        },
+        "instagram": {
+          "mediaId": "18083008442442427",
+          "url": "https://www.instagram.com/reel/DhRdHl9qs3x/",
+          "uploadedAt": "2026-12-23T01:32:51.074Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1e37b6229b",
