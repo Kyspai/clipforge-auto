@@ -219,9 +219,65 @@
       "clipIds": [
         "51b4408569"
       ]
+    },
+    "https://www.youtube.com/watch?v=QhNNWsGW_Qs": {
+      "processedAt": "2026-12-24T20:36:48.513Z",
+      "clipIds": [
+        "6e5bc42029"
+      ]
+    },
+    "QhNNWsGW_Qs": {
+      "processedAt": "2026-12-24T20:36:48.513Z",
+      "clipIds": [
+        "6e5bc42029"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "6e5bc42029",
+        "startSec": 328,
+        "endSec": 353,
+        "title": "Kai Cenat: \"Let Me See You Invite Someone!\" 💀",
+        "hookText": "INSTANT REJECTION 😭",
+        "outroCta": "WOULD YOU EMBARRASS HIM? 👇",
+        "description": "Kai Cenat challenged his cameraman to invite strangers to their party and it backfired instantly! Would you do this?",
+        "hashtags": [
+          "kaicenat",
+          "shorts",
+          "funny",
+          "streamer"
+        ],
+        "reason": "High-energy comedic failure featuring an instant shutdown by strangers followed by Kai Cenat's explosive screaming laughter.",
+        "viralityScore": 80,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798144421879_1_kai-cenat-let-me-see-you-invite-someone.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798144421879_1_kai-cenat-let-me-see-you-invite-someone.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798144421879_1_kai-cenat-let-me-see-you-invite-someone.json",
+      "durationSec": 25.01,
+      "cropMode": "center",
+      "createdAt": "2026-12-24T20:36:08.396Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "3wE__RUiHnY",
+          "url": "https://youtube.com/shorts/3wE__RUiHnY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-24T20:36:09.926Z"
+        },
+        "instagram": {
+          "mediaId": "17973394260248141",
+          "url": "https://www.instagram.com/reel/DhWE1Q8uvKR/",
+          "uploadedAt": "2026-12-24T20:36:48.510Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "51b4408569",
