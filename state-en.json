@@ -199,9 +199,73 @@
     "PSobP11kimU": {
       "processedAt": "2026-12-23T20:30:55.535Z",
       "clipIds": []
+    },
+    "cVZnWL_FXrE": {
+      "processedAt": "2026-12-24T01:16:29.087Z",
+      "clipIds": []
+    },
+    "OZahxEpKnqE": {
+      "processedAt": "2026-12-24T01:18:29.114Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=HvfY1vjP0EQ": {
+      "processedAt": "2026-12-24T01:22:47.523Z",
+      "clipIds": [
+        "51b4408569"
+      ]
+    },
+    "HvfY1vjP0EQ": {
+      "processedAt": "2026-12-24T01:22:47.523Z",
+      "clipIds": [
+        "51b4408569"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "51b4408569",
+        "startSec": 406,
+        "endSec": 433,
+        "title": "IShowSpeed Races The World's Fastest Robot! 🏃‍♂️⚡",
+        "hookText": "CAN HE BEAT IT?",
+        "outroCta": "COULD YOU OUTRUN IT? 👇",
+        "description": "IShowSpeed challenges the world's most athletic robot to an all-out sprint race! Can he actually outrun advanced robotics? Let us know in the comments!",
+        "hashtags": [
+          "shorts",
+          "ishowspeed",
+          "speed",
+          "robot"
+        ],
+        "reason": "Speed races a high-tech robot in an explosive sprint battle featuring loud reactions and major audio peaks.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 22,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798075231035_1_ishowspeed-races-the-world-s-fastest-robot.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798075231035_1_ishowspeed-races-the-world-s-fastest-robot.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798075231035_1_ishowspeed-races-the-world-s-fastest-robot.json",
+      "durationSec": 27,
+      "cropMode": "center",
+      "createdAt": "2026-12-24T01:22:05.953Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "HUz57gdy0vA",
+          "url": "https://youtube.com/shorts/HUz57gdy0vA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-24T01:22:07.776Z"
+        },
+        "instagram": {
+          "mediaId": "18121022189115838",
+          "url": "https://www.instagram.com/reel/DhUAw_Qh0m4/",
+          "uploadedAt": "2026-12-24T01:22:47.518Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9bd3b56408",
