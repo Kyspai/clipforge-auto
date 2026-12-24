@@ -259,9 +259,65 @@
       "clipIds": [
         "1e6632bec1"
       ]
+    },
+    "https://www.youtube.com/watch?v=lNtzTapa1Tw": {
+      "processedAt": "2026-12-24T22:51:37.095Z",
+      "clipIds": [
+        "466e09c0c8"
+      ]
+    },
+    "lNtzTapa1Tw": {
+      "processedAt": "2026-12-24T22:51:37.096Z",
+      "clipIds": [
+        "466e09c0c8"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "466e09c0c8",
+        "startSec": 1855,
+        "endSec": 1885,
+        "title": "wtcN: \"Espor Forması Üretir Misiniz?\" ❌",
+        "hookText": "TEK CÜMLEDE REDDETTİ!",
+        "outroCta": "SEN OLSAN NE TEPKİ VERİRDİN? 👇",
+        "description": "wtcN rastgele takıma gelen tekstilci oyuncudan espor takımı için forma üretmesini istedi ama aldığı tepki herkesi kahkahaya boğdu! 😂 Sizce takımdakinin tepkisi haklı mı? Yorumlarda buluşalım! 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "twitchtr",
+          "shorts"
+        ],
+        "reason": "wtcN'ın espor takımı için forma ricasında bulunup rastgele takımdaki oyuncudan direkt ret yemesi ve sonrasındaki mental çöküş diyaloğu inanılmaz komik ve yüksek tempolu bir etkileşim sunuyor.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798152489658_1_wtcn-espor-formasi-uretir-misiniz.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798152489658_1_wtcn-espor-formasi-uretir-misiniz.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798152489658_1_wtcn-espor-formasi-uretir-misiniz.json",
+      "durationSec": 25.55,
+      "cropMode": "split",
+      "createdAt": "2026-12-24T22:50:57.484Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "O_od-78Kq0w",
+          "url": "https://youtube.com/shorts/O_od-78Kq0w",
+          "privacy": "public",
+          "uploadedAt": "2026-12-24T22:50:59.201Z"
+        },
+        "instagram": {
+          "mediaId": "18441478471146969",
+          "url": "https://www.instagram.com/reel/DhWUQw5OqfY/",
+          "uploadedAt": "2026-12-24T22:51:37.085Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1e6632bec1",
