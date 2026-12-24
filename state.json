@@ -247,9 +247,65 @@
       "clipIds": [
         "f6d62b1e87"
       ]
+    },
+    "https://www.youtube.com/watch?v=NROwDQpubVo": {
+      "processedAt": "2026-12-24T17:48:38.414Z",
+      "clipIds": [
+        "1e6632bec1"
+      ]
+    },
+    "NROwDQpubVo": {
+      "processedAt": "2026-12-24T17:48:38.415Z",
+      "clipIds": [
+        "1e6632bec1"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1e6632bec1",
+        "startSec": 2463,
+        "endSec": 2489,
+        "title": "Elraenn: \"Katil Olduğumu Yeni Fark Ettim!\" 😂",
+        "hookText": "10 DAKİKA SONRA FARK ETTİ",
+        "outroCta": "HİÇ BAŞINIZA GELDİ Mİ? 👇",
+        "description": "Elraenn Goose Goose Duck oyununda 10 dakika boyunca katillere düşman gibi mücadele ettikten sonra aslında kendisinin katil olduğunu oyun sonunda kahkahalarla fark ediyor! 😂 Siz hiç rolünüzü unuttunuz mu? Yorumlarda buluşalım! 👇",
+        "hashtags": [
+          "shorts",
+          "elraenn",
+          "goosegooseduck",
+          "gaming"
+        ],
+        "reason": "Elraenn'in 10 dakika boyunca katillere karşı savaştıktan sonra kendisinin katil olduğunu anladığı an ve sonrasındaki kahkaha patlaması yüksek ses pikleriyle mükemmel bir viral malzeme sunuyor.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 24,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 24
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798134349758_1_elraenn-katil-oldugumu-yeni-fark-ettim.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798134349758_1_elraenn-katil-oldugumu-yeni-fark-ettim.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798134349758_1_elraenn-katil-oldugumu-yeni-fark-ettim.json",
+      "durationSec": 26.02,
+      "cropMode": "split",
+      "createdAt": "2026-12-24T17:47:39.299Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "F47dPkgewdw",
+          "url": "https://youtube.com/shorts/F47dPkgewdw",
+          "privacy": "public",
+          "uploadedAt": "2026-12-24T17:47:41.020Z"
+        },
+        "instagram": {
+          "mediaId": "18025127948950050",
+          "url": "https://www.instagram.com/reel/DhVxjVVgx3f/",
+          "uploadedAt": "2026-12-24T17:48:38.412Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "f6d62b1e87",
