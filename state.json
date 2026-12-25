@@ -283,9 +283,65 @@
       "clipIds": [
         "ad4c36aa69"
       ]
+    },
+    "https://www.youtube.com/watch?v=iVnVR451e20": {
+      "processedAt": "2026-12-25T22:53:25.106Z",
+      "clipIds": [
+        "d986fd2800"
+      ]
+    },
+    "iVnVR451e20": {
+      "processedAt": "2026-12-25T22:53:25.107Z",
+      "clipIds": [
+        "d986fd2800"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "d986fd2800",
+        "startSec": 374,
+        "endSec": 404,
+        "title": "wtcN: \"Sen Lootla Bro\" Deyip Arkadan Vurdu 😂",
+        "hookText": "O GÜVENİN BEDELİ",
+        "outroCta": "SEN OLSAN GÜVENİR MİYDİN? 👇",
+        "description": "Beraber savaştığı oyuncunun 'Sen lootla' demesine rağmen acımadan arkadan vurup kahkahalara boğuluyor! Siz olsanız bu durumdan sonra ne tepki verirdiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "hunger",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Birlikte savaştığı yabancı oyuncunun iyi niyetle ganimeti bırakmasının hemen ardından gelen acımasız ihanet ve arkasından patlayan kahkaha krizi çok yüksek viral potansiyel taşıyor.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798238976372_1_wtcn-sen-lootla-bro-deyip-arkadan-vurdu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798238976372_1_wtcn-sen-lootla-bro-deyip-arkadan-vurdu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798238976372_1_wtcn-sen-lootla-bro-deyip-arkadan-vurdu.json",
+      "durationSec": 25.03,
+      "cropMode": "split",
+      "createdAt": "2026-12-25T22:52:41.624Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "lPiMGGgRQOE",
+          "url": "https://youtube.com/shorts/lPiMGGgRQOE",
+          "privacy": "public",
+          "uploadedAt": "2026-12-25T22:52:43.254Z"
+        },
+        "instagram": {
+          "mediaId": "18067027079799295",
+          "url": "https://www.instagram.com/reel/DhY5QttP-4q/",
+          "uploadedAt": "2026-12-25T22:53:25.095Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "ad4c36aa69",
