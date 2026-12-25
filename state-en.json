@@ -231,9 +231,65 @@
       "clipIds": [
         "6e5bc42029"
       ]
+    },
+    "https://www.youtube.com/watch?v=r-ZDt-jTTP4": {
+      "processedAt": "2026-12-25T01:12:11.186Z",
+      "clipIds": [
+        "9f9e626631"
+      ]
+    },
+    "r-ZDt-jTTP4": {
+      "processedAt": "2026-12-25T01:12:11.187Z",
+      "clipIds": [
+        "9f9e626631"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9f9e626631",
+        "startSec": 1790,
+        "endSec": 1818,
+        "title": "CaseOh: \"Worst Christmas Guest Ever!\" 💀",
+        "hookText": "WHO AT THE DOOR?",
+        "outroCta": "WOULD YOU OPEN IT? 👇",
+        "description": "CaseOh gets a terrifying visitor on Christmas night! Would you have answered the door?",
+        "hashtags": [
+          "caseoh",
+          "horror",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Sudden horror audio peak and intense suspenseful moment right as the intruder answers the door.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798160991760_1_caseoh-worst-christmas-guest-ever.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798160991760_1_caseoh-worst-christmas-guest-ever.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798160991760_1_caseoh-worst-christmas-guest-ever.json",
+      "durationSec": 20.16,
+      "cropMode": "center",
+      "createdAt": "2026-12-25T01:11:31.996Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "7qRnEfoh85c",
+          "url": "https://youtube.com/shorts/7qRnEfoh85c",
+          "privacy": "public",
+          "uploadedAt": "2026-12-25T01:11:33.090Z"
+        },
+        "instagram": {
+          "mediaId": "18067392461802158",
+          "url": "https://www.instagram.com/reel/DhWkWPJR0iI/",
+          "uploadedAt": "2026-12-25T01:12:11.184Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "6e5bc42029",
