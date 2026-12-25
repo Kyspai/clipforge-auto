@@ -243,9 +243,69 @@
       "clipIds": [
         "9f9e626631"
       ]
+    },
+    "qJb0UuHrHzk": {
+      "processedAt": "2026-12-25T20:28:59.656Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=L9NqWS9zxW8": {
+      "processedAt": "2026-12-25T20:44:11.818Z",
+      "clipIds": [
+        "e17c8ecded"
+      ]
+    },
+    "L9NqWS9zxW8": {
+      "processedAt": "2026-12-25T20:44:11.819Z",
+      "clipIds": [
+        "e17c8ecded"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "e17c8ecded",
+        "startSec": 2458,
+        "endSec": 2489,
+        "title": "Kai Cenat & AMP: \"You Going Courtside, Man!\" 🏀",
+        "hookText": "WAIT FOR THE REVEAL",
+        "outroCta": "BEST GIFT SO FAR? 👇",
+        "description": "AMP goes all out for their $100,000 Secret Santa as Agent surprises Davis with Mavericks courtside tickets! What was the best gift in this Secret Santa?",
+        "hashtags": [
+          "kaicenat",
+          "amp",
+          "secretsanta",
+          "shorts"
+        ],
+        "reason": "A hilarious heartfelt note leads right into an explosive hype reaction when Agent surprises Davis with NBA courtside tickets.",
+        "viralityScore": 89,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 19,
+          "standaloneClarity": 23,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798231282504_1_kai-cenat-amp-you-going-courtside-man.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798231282504_1_kai-cenat-amp-you-going-courtside-man.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798231282504_1_kai-cenat-amp-you-going-courtside-man.json",
+      "durationSec": 31.02,
+      "cropMode": "center",
+      "createdAt": "2026-12-25T20:42:59.699Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "WJSqJTABsM4",
+          "url": "https://youtube.com/shorts/WJSqJTABsM4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-25T20:43:01.898Z"
+        },
+        "instagram": {
+          "mediaId": "18106476356059825",
+          "url": "https://www.instagram.com/reel/DhYqa7GoEff/",
+          "uploadedAt": "2026-12-25T20:44:11.816Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9f9e626631",
