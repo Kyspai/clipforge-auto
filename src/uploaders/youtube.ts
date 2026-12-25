@@ -186,6 +186,31 @@ export class YoutubeUploader implements SocialUploader {
       throw new Error('YouTube API video ID döndürmedi.');
     }
 
+    // Optional unique creator first comment to spark early Shorts engagement (100% fail-safe)
+    const commentText = (params.clip.outroCta || '').trim();
+    if (privacy === 'public' && commentText.length >= 6) {
+      try {
+        await youtube.commentThreads.insert({
+          part: ['snippet'],
+          requestBody: {
+            snippet: {
+              videoId,
+              topLevelComment: {
+                snippet: {
+                  textOriginal: commentText,
+                },
+              },
+            },
+          },
+        });
+        console.log(`[YouTube] İlk yorum eklendi: ${commentText}`);
+      } catch (cmtErr) {
+        console.warn(
+          `[YouTube] İlk yorum atlandı (izin/kota): ${cmtErr instanceof Error ? cmtErr.message.slice(0, 120) : cmtErr}`
+        );
+      }
+    }
+
     return {
       platform: 'youtube',
       videoId,

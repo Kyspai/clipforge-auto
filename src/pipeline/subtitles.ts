@@ -42,9 +42,16 @@ export function generateKaraokeAss(params: {
 
   // Filter, shift relative to clip start, sort chronologically, and clamp overlapping word bounds
   const relWords = words
-    .filter((w) => w.endSec > clipStartSec && w.startSec < clipEndSec && w.text.trim().length > 0)
     .map((w) => ({
-      text: w.text.trim(),
+      ...w,
+      text: w.text
+        .replace(/\[\s*(?:__|music|applause|laughter|gasp|cheering|müzik|alkış|kahkaha)\s*\]/gi, '')
+        .replace(/^[\[\]_]+$/, '')
+        .trim(),
+    }))
+    .filter((w) => w.endSec > clipStartSec && w.startSec < clipEndSec && w.text.length > 0)
+    .map((w) => ({
+      text: w.text,
       startSec: Math.max(0, w.startSec - clipStartSec),
       endSec: Math.min(clipDur, Math.max(w.startSec - clipStartSec + 0.08, w.endSec - clipStartSec)),
     }))
