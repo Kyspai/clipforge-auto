@@ -280,7 +280,7 @@ export async function runChannelRadar(maxNewVideosPerRun = 2): Promise<void> {
     } catch (vidErr) {
       const errMsg = vidErr instanceof Error ? vidErr.message : String(vidErr);
       console.warn(`[Radar] Video atlandi (${vid.title}): ${errMsg.slice(0, 160)}`);
-      if (/This content isn|Private video|Members-only|Video unavailable/i.test(errMsg)) {
+      if (/This content isn|Private video|Members-only|Video unavailable|Premieres in|live event will begin/i.test(errMsg)) {
         markSourceProcessed(vid.id, []);
         continue;
       }
