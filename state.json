@@ -271,9 +271,65 @@
       "clipIds": [
         "466e09c0c8"
       ]
+    },
+    "https://www.youtube.com/watch?v=ZDpnrywCmEI": {
+      "processedAt": "2026-12-25T17:45:35.615Z",
+      "clipIds": [
+        "ad4c36aa69"
+      ]
+    },
+    "ZDpnrywCmEI": {
+      "processedAt": "2026-12-25T17:45:35.616Z",
+      "clipIds": [
+        "ad4c36aa69"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "ad4c36aa69",
+        "startSec": 1628,
+        "endSec": 1658,
+        "title": "wtcN: \"Bu Silah Boncuk mu Atıyor?!\" 😂",
+        "hookText": "92 VURUNCA ÇILDIRDI",
+        "outroCta": "GALİL GERÇEKTEN BOZUK MU? 👇",
+        "description": "wtcN Galil ile 92 vurunca CS2 fiziğine isyan etti! Sizce Galil gerçekten boncuk mu atıyor, yoksa kask haklı mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "wtcN'in 92 hasar sonrası Galil'e ses pikli isyanı ve Eren ile gerçek mermi-kask tartışması her CS2 oyuncusunun yaşadığı komik ve yüksek enerjili bir an.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 22,
+          "standaloneClarity": 24,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798220509982_1_wtcn-bu-silah-boncuk-mu-atiyor.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798220509982_1_wtcn-bu-silah-boncuk-mu-atiyor.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798220509982_1_wtcn-bu-silah-boncuk-mu-atiyor.json",
+      "durationSec": 29.12,
+      "cropMode": "split",
+      "createdAt": "2026-12-25T17:44:51.564Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "JSrBWjuKSrU",
+          "url": "https://youtube.com/shorts/JSrBWjuKSrU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-25T17:44:53.407Z"
+        },
+        "instagram": {
+          "mediaId": "18145801399623525",
+          "url": "https://www.instagram.com/reel/DhYWB4StcIe/",
+          "uploadedAt": "2026-12-25T17:45:35.605Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "466e09c0c8",
