@@ -259,9 +259,64 @@
       "clipIds": [
         "e17c8ecded"
       ]
+    },
+    "https://www.youtube.com/watch?v=rb3N-HIODGM": {
+      "processedAt": "2026-12-26T01:01:07.884Z",
+      "clipIds": [
+        "7365a8c408"
+      ]
+    },
+    "rb3N-HIODGM": {
+      "processedAt": "2026-12-26T01:01:07.884Z",
+      "clipIds": [
+        "7365a8c408"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "7365a8c408",
+        "startSec": 37,
+        "endSec": 58,
+        "title": "IShowSpeed: \"I'm Here!\" Asia Return Climax 🔥",
+        "hookText": "WAIT FOR THE DROP",
+        "outroCta": "ARE YOU HYPED? 👇",
+        "description": "IShowSpeed drops the final reveal for his Return to Asia trailer and the energy explodes at the end. Which country do you want him to visit first?",
+        "hashtags": [
+          "ishowspeed",
+          "asiatour",
+          "shorts"
+        ],
+        "reason": "Combines the Mandarin intro setup at 37s with the massive audio peak (-12.9 dB RMS, -1.1 dB peak) and 100% most-replayed heatmap climax at 49s-58s.",
+        "viralityScore": 91,
+        "scoreBreakdown": {
+          "hookStrength": 19,
+          "humorOrShock": 18,
+          "standaloneClarity": 18,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798246768915_1_ishowspeed-i-m-here-asia-return-climax.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798246768915_1_ishowspeed-i-m-here-asia-return-climax.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798246768915_1_ishowspeed-i-m-here-asia-return-climax.json",
+      "durationSec": 19.69,
+      "cropMode": "center",
+      "createdAt": "2026-12-26T01:00:28.909Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "4pl026FXLFk",
+          "url": "https://youtube.com/shorts/4pl026FXLFk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-26T01:00:30.665Z"
+        },
+        "instagram": {
+          "mediaId": "17982498605932676",
+          "url": "https://www.instagram.com/reel/DhZH4Mut1y_/",
+          "uploadedAt": "2026-12-26T01:01:07.882Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "e17c8ecded",
