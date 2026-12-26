@@ -307,9 +307,65 @@
       "clipIds": [
         "7c224472c3"
       ]
+    },
+    "https://www.youtube.com/watch?v=gZkroodOEx8": {
+      "processedAt": "2026-12-26T21:50:32.640Z",
+      "clipIds": [
+        "d7925dba73"
+      ]
+    },
+    "gZkroodOEx8": {
+      "processedAt": "2026-12-26T21:50:32.641Z",
+      "clipIds": [
+        "d7925dba73"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "d7925dba73",
+        "startSec": 5798,
+        "endSec": 5824,
+        "title": "Elraenn Ekibi: \"Oyuna Bakmıyordum Bile!\" 😂",
+        "hookText": "HERKESİ YAKAN O BAHANE",
+        "outroCta": "SEN OLSAN NE DERDİN? 👇",
+        "description": "Tam bölümü geçecekken oyuna bile bakmadığını itiraf edince ekip kahkahaya boğuldu! Siz böyle bir takım arkadaşınız olsa ne tepki verirdiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "elraenn",
+          "picopark",
+          "sonicpicopark",
+          "shorts"
+        ],
+        "reason": "Zorlu parkurda yaşanan ani fail sonrası oyuncunun kameradan kendi esprisine güldüğü için oyuna bakmadığını itiraf etmesi yayındaki en yüksek ses piki ve kahkaha patlamalarından birini yaratıyor.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798321672135_1_elraenn-ekibi-oyuna-bakmiyordum-bile.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798321672135_1_elraenn-ekibi-oyuna-bakmiyordum-bile.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798321672135_1_elraenn-ekibi-oyuna-bakmiyordum-bile.json",
+      "durationSec": 26.01,
+      "cropMode": "split",
+      "createdAt": "2026-12-26T21:49:50.798Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "26uifYOfQ8I",
+          "url": "https://youtube.com/shorts/26uifYOfQ8I",
+          "privacy": "public",
+          "uploadedAt": "2026-12-26T21:49:52.805Z"
+        },
+        "instagram": {
+          "mediaId": "18133177189868452",
+          "url": "https://www.instagram.com/reel/DhbW2-2gzve/",
+          "uploadedAt": "2026-12-26T21:50:32.638Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "7c224472c3",
