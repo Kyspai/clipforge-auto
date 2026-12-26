@@ -295,9 +295,65 @@
       "clipIds": [
         "d986fd2800"
       ]
+    },
+    "https://www.youtube.com/watch?v=GK8UZwlKBN0": {
+      "processedAt": "2026-12-26T16:53:32.858Z",
+      "clipIds": [
+        "7c224472c3"
+      ]
+    },
+    "GK8UZwlKBN0": {
+      "processedAt": "2026-12-26T16:53:32.859Z",
+      "clipIds": [
+        "7c224472c3"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "7c224472c3",
+        "startSec": 1158,
+        "endSec": 1191,
+        "title": "wtcN: \"Adam İmposter, Bizi İzliyor!\" 😂",
+        "hookText": "KURTARACAK SANIRKEN İHANET!",
+        "outroCta": "TAKIMINDA BÖYLE BİRİ VAR MI? 👇",
+        "description": "Ölüm kalım savaşında yardım beklerken takım arkadaşının kenardan sadece izlemesi ekibi kahkahaya boğdu! Sizin takımda da böyle izleyen arkadaşlarınız var mı? Yorumlara etiketleyin 👇",
+        "hashtags": [
+          "wtcn",
+          "lol",
+          "lynxcerez",
+          "shorts"
+        ],
+        "reason": "Kritik bir savaş anında takım arkadaşının yardım etmek yerine kenardan izlemesi üzerine başlayan yüksek enerjili ekip içi sitem, troll ve kahkaha patlaması.",
+        "viralityScore": 97,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798303866992_1_wtcn-adam-i-mposter-bizi-i-zliyor.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798303866992_1_wtcn-adam-i-mposter-bizi-i-zliyor.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798303866992_1_wtcn-adam-i-mposter-bizi-i-zliyor.json",
+      "durationSec": 29.31,
+      "cropMode": "split",
+      "createdAt": "2026-12-26T16:52:51.733Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "m1pcf8o6tKA",
+          "url": "https://youtube.com/shorts/m1pcf8o6tKA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-26T16:52:53.050Z"
+        },
+        "instagram": {
+          "mediaId": "18340412905263700",
+          "url": "https://www.instagram.com/reel/Dha03pwp3vh/",
+          "uploadedAt": "2026-12-26T16:53:32.853Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "d986fd2800",
