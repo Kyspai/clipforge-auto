@@ -319,9 +319,65 @@
       "clipIds": [
         "d7925dba73"
       ]
+    },
+    "https://www.youtube.com/watch?v=uRKTdbK_ES0": {
+      "processedAt": "2026-12-27T17:32:46.869Z",
+      "clipIds": [
+        "f9c8202b40"
+      ]
+    },
+    "uRKTdbK_ES0": {
+      "processedAt": "2026-12-27T17:32:46.870Z",
+      "clipIds": [
+        "f9c8202b40"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "f9c8202b40",
+        "startSec": 4167,
+        "endSec": 4199,
+        "title": "wtcN Ekibi \"Ayçiçeği Yeşil mi?\" Kavgası 😂",
+        "hookText": "RENGİNİ SORDU PİŞMAN OLDU",
+        "outroCta": "SENCE AYÇİÇEĞİ YEŞİL Mİ? 👇",
+        "description": "Stuck On Me oynarken \"Yeşil miyim?\" sorusuna evet cevabı gelince ortalık fena karıştı! Sizce ayçiçeği yeşil sayılır mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "stuckonme",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Ayçiçeği için 'yeşil' cevabı verilmesi üzerine ekip içinde kopan sert tartışma ve kahkaha tufanı çift ses pikiyle zirve yapıyor.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798392577131_1_wtcn-ekibi-aycicegi-yesil-mi-kavgasi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798392577131_1_wtcn-ekibi-aycicegi-yesil-mi-kavgasi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798392577131_1_wtcn-ekibi-aycicegi-yesil-mi-kavgasi.json",
+      "durationSec": 31.53,
+      "cropMode": "split",
+      "createdAt": "2026-12-27T17:31:51.337Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "pO6vSyZXBrI",
+          "url": "https://youtube.com/shorts/pO6vSyZXBrI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-27T17:31:52.737Z"
+        },
+        "instagram": {
+          "mediaId": "18119742188126427",
+          "url": "https://www.instagram.com/reel/DhdeIETKaEu/",
+          "uploadedAt": "2026-12-27T17:32:46.864Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "d7925dba73",
