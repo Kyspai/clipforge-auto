@@ -331,9 +331,65 @@
       "clipIds": [
         "f9c8202b40"
       ]
+    },
+    "https://www.youtube.com/watch?v=kFpKRZ78uqM": {
+      "processedAt": "2026-12-27T22:17:18.510Z",
+      "clipIds": [
+        "9fe08d0a41"
+      ]
+    },
+    "kFpKRZ78uqM": {
+      "processedAt": "2026-12-27T22:17:18.513Z",
+      "clipIds": [
+        "9fe08d0a41"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9fe08d0a41",
+        "startSec": 3054,
+        "endSec": 3085,
+        "title": "Rraenee Markette Şok Oldu: \"Gördün Mü?!\" 😱",
+        "hookText": "SON SANİYELERE DİKKAT",
+        "outroCta": "SEN OLSAN NE YAPARDIN? 👇",
+        "description": "Rraenee marketten çıkarken peşindeki gizemli kişiyi fark edince ortalık bir anda karışıyor! Siz bu anı canlı izlediniz mi, tepkiniz ne olurdu? 👇",
+        "hashtags": [
+          "rraenee",
+          "haishin",
+          "shorts",
+          "korku"
+        ],
+        "reason": "Marketteki gerilimin ardından 50:54-51:21 arasındaki ardışık ses pikleri (-11 dB RMS) ve Rraenee'nin ani panik tepkisiyle klibin en yüksek şok anını oluşturuyor.",
+        "viralityScore": 91,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 20,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798409356695_1_rraenee-markette-sok-oldu-gordun-mu.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798409356695_1_rraenee-markette-sok-oldu-gordun-mu.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798409356695_1_rraenee-markette-sok-oldu-gordun-mu.json",
+      "durationSec": 30.44,
+      "cropMode": "split",
+      "createdAt": "2026-12-27T22:16:38.657Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "12M4UEwI4wo",
+          "url": "https://youtube.com/shorts/12M4UEwI4wo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-27T22:16:40.508Z"
+        },
+        "instagram": {
+          "mediaId": "18462987349126620",
+          "url": "https://www.instagram.com/reel/Dhd-uDLRvpV/",
+          "uploadedAt": "2026-12-27T22:17:18.508Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "f9c8202b40",
