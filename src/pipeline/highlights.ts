@@ -397,7 +397,8 @@ ${chunkText}
   }
 
   if (allRawClips.length === 0) {
-    return fallbackHighlightsFromPeaks(audioPeaks, durationSec, maxClips, minClipSeconds, maxClipSeconds);
+    console.warn('[Highlights] Gemini boş/geçersiz sonuç döndürdü — kör yedek başlık ("Efsane Yayın Anı #1") yerine video atlanıyor.');
+    return [];
   }
 
   const rawClips = allRawClips;
@@ -507,7 +508,7 @@ export function fallbackHighlightsFromPeaks(
       id: crypto.randomBytes(5).toString('hex'),
       startSec: Math.round(startSec * 100) / 100,
       endSec: Math.round(endSec * 100) / 100,
-      title: `Efsane Yayın Anı #${chosen.length + 1}`,
+      title: `Wild Stream Moment #${chosen.length + 1}`,
       hookText: 'BU AN KAÇMAZ!',
       description: 'Yayındaki en yüksek tepkili anlardan biri otomatik olarak kırpıldı.',
       hashtags: ['shorts', 'gaming', 'oyun', 'yayın'],
