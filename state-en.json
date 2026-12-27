@@ -291,9 +291,58 @@
       "clipIds": [
         "d35f4a02c6"
       ]
+    },
+    "https://www.youtube.com/watch?v=LrVT58jjeKo": {
+      "processedAt": "2026-12-27T00:44:22.491Z",
+      "clipIds": [
+        "96dee298a8"
+      ]
+    },
+    "LrVT58jjeKo": {
+      "processedAt": "2026-12-27T00:44:22.492Z",
+      "clipIds": [
+        "96dee298a8"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "96dee298a8",
+        "startSec": 295,
+        "endSec": 325,
+        "title": "CaseOh: Efsane Yayın Anı #1",
+        "hookText": "BU AN KAÇMAZ!",
+        "description": "Yayındaki en yüksek tepkili anlardan biri otomatik olarak kırpıldı.",
+        "hashtags": [
+          "shorts",
+          "gaming",
+          "oyun",
+          "yayın"
+        ],
+        "reason": "Ses enerjisi piki tespit edildi (-26.6 dB RMS).",
+        "viralityScore": 75
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798331404001_1_efsane-yayin-ani-1.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798331404001_1_efsane-yayin-ani-1.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798331404001_1_efsane-yayin-ani-1.json",
+      "durationSec": 26.9,
+      "cropMode": "split",
+      "createdAt": "2026-12-27T00:43:44.369Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "R-DEndK_SMI",
+          "url": "https://youtube.com/shorts/R-DEndK_SMI",
+          "privacy": "public",
+          "uploadedAt": "2026-12-27T00:43:45.582Z"
+        },
+        "instagram": {
+          "mediaId": "18188346793430878",
+          "url": "https://www.instagram.com/reel/DhbqwUcJZ0R/",
+          "uploadedAt": "2026-12-27T00:44:22.489Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "d35f4a02c6",
