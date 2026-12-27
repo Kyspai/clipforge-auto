@@ -303,9 +303,73 @@
       "clipIds": [
         "96dee298a8"
       ]
+    },
+    "PHSsdHu2Er0": {
+      "processedAt": "2026-12-27T19:33:16.068Z",
+      "clipIds": []
+    },
+    "jwOM3lb6G5Q": {
+      "processedAt": "2026-12-27T19:35:16.750Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=kSZSEBZGu30": {
+      "processedAt": "2026-12-27T19:38:28.298Z",
+      "clipIds": [
+        "5735bde9f0"
+      ]
+    },
+    "kSZSEBZGu30": {
+      "processedAt": "2026-12-27T19:38:28.299Z",
+      "clipIds": [
+        "5735bde9f0"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "5735bde9f0",
+        "startSec": 905,
+        "endSec": 934,
+        "title": "Jynxzi: \"I'll Allow It\" Caused Instant Rage! 💀",
+        "hookText": "HE REGRETTED THIS FAST",
+        "outroCta": "WOULD YOU RAGE TOO? 👇",
+        "description": "Jynxzi reminds everyone there are no rules in this 1v1, and the Blitz shield immediately triggers pure rage. Would you lose it over a shield in a 1v1?",
+        "hashtags": [
+          "jynxzi",
+          "rainbowsixsiege",
+          "r6",
+          "shorts"
+        ],
+        "reason": "Clear setup as Jynxzi allows the no-rules play right before a loud audio-peak scream when the Blitz shield appears.",
+        "viralityScore": 89,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 22,
+          "retentionPacing": 20
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798400171939_1_jynxzi-i-ll-allow-it-caused-instant-rage.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798400171939_1_jynxzi-i-ll-allow-it-caused-instant-rage.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798400171939_1_jynxzi-i-ll-allow-it-caused-instant-rage.json",
+      "durationSec": 23.28,
+      "cropMode": "split",
+      "createdAt": "2026-12-27T19:37:39.625Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "XaNAW1pq9qk",
+          "url": "https://youtube.com/shorts/XaNAW1pq9qk",
+          "privacy": "public",
+          "uploadedAt": "2026-12-27T19:37:41.360Z"
+        },
+        "instagram": {
+          "mediaId": "17937438216163011",
+          "url": "https://www.instagram.com/reel/DhdsiAhgrw_/",
+          "uploadedAt": "2026-12-27T19:38:28.295Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "96dee298a8",
