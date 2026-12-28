@@ -1,6 +1,18 @@
 {
   "channels": [
     {
+      "label": "wtcN",
+      "channelUrl": "https://www.youtube.com/@wtcNFerit/videos",
+      "kickSlug": "wtcn",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 4
+    },
+    {
       "label": "Elraenn",
       "channelUrl": "https://www.youtube.com/@Elraenn/videos",
       "kickSlug": "elraenn",
@@ -27,49 +39,21 @@
       "checkLatestCount": 4
     },
     {
+      "label": "Unlost",
+      "channelUrl": "https://www.youtube.com/@unlosttv/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 4
+    },
+    {
       "label": "Ebonivon",
       "channelUrl": "https://www.youtube.com/@Ebonivon/videos",
       "kickSlug": "ebonivon",
       "twitchLogin": "ebonivon",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "Hype (Çağrı Ergün)",
-      "channelUrl": "https://www.youtube.com/@AyniSinemalar/videos",
-      "kickSlug": "hype",
-      "twitchLogin": "hype",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "Holmes",
-      "channelUrl": "https://www.youtube.com/@Holmeshub/videos",
-      "kickSlug": "holmes",
-      "twitchLogin": "holmes",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "Cordiseps",
-      "channelUrl": "https://www.youtube.com/@cordisepsV2/videos",
-      "kickSlug": "cordiseps",
-      "twitchLogin": "cordiseps",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -91,9 +75,10 @@
       "checkLatestCount": 4
     },
     {
-      "label": "wtcN",
-      "channelUrl": "https://www.youtube.com/@wtcNFerit/videos",
-      "kickSlug": "wtcn",
+      "label": "Cordiseps",
+      "channelUrl": "https://www.youtube.com/@cordisepsV2/videos",
+      "kickSlug": "cordiseps",
+      "twitchLogin": "cordiseps",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
