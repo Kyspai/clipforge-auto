@@ -343,9 +343,65 @@
       "clipIds": [
         "9fe08d0a41"
       ]
+    },
+    "https://www.youtube.com/watch?v=kTKyrgwXeHk": {
+      "processedAt": "2026-12-28T21:34:21.902Z",
+      "clipIds": [
+        "c8ce52b2ad"
+      ]
+    },
+    "kTKyrgwXeHk": {
+      "processedAt": "2026-12-28T21:34:21.903Z",
+      "clipIds": [
+        "c8ce52b2ad"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "c8ce52b2ad",
+        "startSec": 1106,
+        "endSec": 1138,
+        "title": "wtcN: \"İnsanlıktan Çıkın!\" Kaotik 3v2 🔥",
+        "hookText": "TAKIM BİR ANDA ÇILDIRDI",
+        "outroCta": "3 CANLA ALIR MIYDIN? 👇",
+        "description": "wtcN ve ekibi bir anda Full W basıp ortalığı birbirine katıyor, 3 canla şov denemesi nefes kesiyor! Siz 3 canla bu pozisyonda peek atar mıydınız? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "faceit",
+          "shorts"
+        ],
+        "reason": "Yayının en yüksek ses piklerinden biriyle çakışan bu 32 saniyelik kesitte ekip bir anda Full W basarak çığlıklar eşliğinde kaotik bir rush atıyor ve 3 canla clutch denemesiyle zirve yapıyor.",
+        "viralityScore": 96,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798493392432_1_wtcn-i-nsanliktan-cikin-kaotik-3v2.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798493392432_1_wtcn-i-nsanliktan-cikin-kaotik-3v2.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798493392432_1_wtcn-i-nsanliktan-cikin-kaotik-3v2.json",
+      "durationSec": 32,
+      "cropMode": "split",
+      "createdAt": "2026-12-28T21:33:28.226Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "FyeF9amhTEM",
+          "url": "https://youtube.com/shorts/FyeF9amhTEM",
+          "privacy": "public",
+          "uploadedAt": "2026-12-28T21:33:30.870Z"
+        },
+        "instagram": {
+          "mediaId": "18123863330082712",
+          "url": "https://www.instagram.com/reel/DhgelXNIRMy/",
+          "uploadedAt": "2026-12-28T21:34:21.894Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9fe08d0a41",
