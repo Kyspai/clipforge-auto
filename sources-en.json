@@ -1,19 +1,8 @@
 {
   "channels": [
     {
-      "label": "CaseOh",
-      "channelUrl": "https://www.youtube.com/@caseoh_/videos",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "Jynxzi",
-      "channelUrl": "https://www.youtube.com/@Jynxzi/videos",
+      "label": "Kai Cenat",
+      "channelUrl": "https://www.youtube.com/@KaiCenatLive/videos",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -34,8 +23,41 @@
       "checkLatestCount": 4
     },
     {
-      "label": "Kai Cenat",
-      "channelUrl": "https://www.youtube.com/@KaiCenatLive/videos",
+      "label": "CaseOh",
+      "channelUrl": "https://www.youtube.com/@caseoh_/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 4
+    },
+    {
+      "label": "AMP",
+      "channelUrl": "https://www.youtube.com/@AMP/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 4
+    },
+    {
+      "label": "JasonTheWeen",
+      "channelUrl": "https://www.youtube.com/@jasontheweenlive/videos",
+      "mode": "split",
+      "webcam": "bottom-left",
+      "maxClips": 1,
+      "autoUpload": true,
+      "scheduleUploads": false,
+      "privacy": "public",
+      "checkLatestCount": 4
+    },
+    {
+      "label": "PlaqueBoyMax",
+      "channelUrl": "https://www.youtube.com/@PlaqueboymaxLive/videos",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -57,8 +79,8 @@
       "checkLatestCount": 4
     },
     {
-      "label": "Sketch",
-      "channelUrl": "https://www.youtube.com/@TheSketchReal/videos",
+      "label": "YourRAGE",
+      "channelUrl": "https://www.youtube.com/@YourRAGEGaming/videos",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
@@ -68,30 +90,8 @@
       "checkLatestCount": 4
     },
     {
-      "label": "Agent00",
-      "channelUrl": "https://www.youtube.com/@Agent00/videos",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "PlaqueBoyMax",
-      "channelUrl": "https://www.youtube.com/@PlaqueboymaxLive/videos",
-      "mode": "split",
-      "webcam": "bottom-left",
-      "maxClips": 1,
-      "autoUpload": true,
-      "scheduleUploads": false,
-      "privacy": "public",
-      "checkLatestCount": 4
-    },
-    {
-      "label": "Fanum",
-      "channelUrl": "https://www.youtube.com/@FanumLive/videos",
+      "label": "CoryxKenshin",
+      "channelUrl": "https://www.youtube.com/@CoryxKenshin/videos",
       "mode": "split",
       "webcam": "bottom-left",
       "maxClips": 1,
