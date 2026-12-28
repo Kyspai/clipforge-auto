@@ -323,9 +323,65 @@
       "clipIds": [
         "5735bde9f0"
       ]
+    },
+    "https://www.youtube.com/watch?v=n8766s6S734": {
+      "processedAt": "2026-12-28T00:49:25.684Z",
+      "clipIds": [
+        "a89c64a9c7"
+      ]
+    },
+    "n8766s6S734": {
+      "processedAt": "2026-12-28T00:49:25.685Z",
+      "clipIds": [
+        "a89c64a9c7"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "a89c64a9c7",
+        "startSec": 2060,
+        "endSec": 2091,
+        "title": "CaseOh: \"I'm Hiding In The Bathroom, Boss!\" 💀",
+        "hookText": "ZERO LOYALTY AT WORK",
+        "outroCta": "WOULD YOU SAVE HIM? 👇",
+        "description": "CaseOh hides in the gas station bathroom and lets his boss walk straight into danger during the night shift. Would you have warned him?",
+        "hashtags": [
+          "caseoh",
+          "horrorgaming",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "CaseOh's hilarious betrayal while hiding in the bathroom builds instant suspense and pays off with a huge audio spike when the boss gets caught.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 23,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798418779739_1_caseoh-i-m-hiding-in-the-bathroom-boss.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798418779739_1_caseoh-i-m-hiding-in-the-bathroom-boss.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798418779739_1_caseoh-i-m-hiding-in-the-bathroom-boss.json",
+      "durationSec": 30.38,
+      "cropMode": "split",
+      "createdAt": "2026-12-28T00:48:48.018Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "1mvqKB8EDyo",
+          "url": "https://youtube.com/shorts/1mvqKB8EDyo",
+          "privacy": "public",
+          "uploadedAt": "2026-12-28T00:48:49.229Z"
+        },
+        "instagram": {
+          "mediaId": "18113720573243343",
+          "url": "https://www.instagram.com/reel/DheQIWJAnYZ/",
+          "uploadedAt": "2026-12-28T00:49:25.682Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "5735bde9f0",
