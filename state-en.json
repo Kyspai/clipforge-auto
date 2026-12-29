@@ -335,9 +335,65 @@
       "clipIds": [
         "a89c64a9c7"
       ]
+    },
+    "https://www.youtube.com/watch?v=vBON_WusvUw": {
+      "processedAt": "2026-12-29T00:12:23.390Z",
+      "clipIds": [
+        "b8001c54b2"
+      ]
+    },
+    "vBON_WusvUw": {
+      "processedAt": "2026-12-29T00:12:23.392Z",
+      "clipIds": [
+        "b8001c54b2"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "b8001c54b2",
+        "startSec": 7468,
+        "endSec": 7499,
+        "title": "CaseOh: \"WHY'D HE DRIVE INTO THE WOODS?!\" 💀",
+        "hookText": "WATCH HIS CAR...",
+        "outroCta": "SHOULD HE BE DRIVING? 👇",
+        "description": "The officer told CaseOh he had narcolepsy right before driving away and instantly crashing into the woods. How did he even pass the driving test?",
+        "hashtags": [
+          "caseoh",
+          "gaming",
+          "scawygame",
+          "shorts"
+        ],
+        "reason": "CaseOh's hype celebration immediately turns into loud, contagious laughter when the narcoleptic cop falls asleep at the wheel and drives straight into the woods.",
+        "viralityScore": 99,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 24,
+          "standaloneClarity": 24,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798503024731_1_caseoh-why-d-he-drive-into-the-woods.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798503024731_1_caseoh-why-d-he-drive-into-the-woods.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798503024731_1_caseoh-why-d-he-drive-into-the-woods.json",
+      "durationSec": 26.27,
+      "cropMode": "split",
+      "createdAt": "2026-12-29T00:11:44.773Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "G86auyKcs98",
+          "url": "https://youtube.com/shorts/G86auyKcs98",
+          "privacy": "public",
+          "uploadedAt": "2026-12-29T00:11:46.188Z"
+        },
+        "instagram": {
+          "mediaId": "18234721756327133",
+          "url": "https://www.instagram.com/reel/Dhgwr3dOmzm/",
+          "uploadedAt": "2026-12-29T00:12:23.389Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "a89c64a9c7",
