@@ -355,9 +355,73 @@
       "clipIds": [
         "c8ce52b2ad"
       ]
+    },
+    "i9B5hDc7rYU": {
+      "processedAt": "2026-12-29T18:45:52.397Z",
+      "clipIds": []
+    },
+    "TDZBdWprZhM": {
+      "processedAt": "2026-12-29T18:47:30.141Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=iDY-LS2zka0": {
+      "processedAt": "2026-12-29T18:53:20.674Z",
+      "clipIds": [
+        "9f99e4ebe1"
+      ]
+    },
+    "iDY-LS2zka0": {
+      "processedAt": "2026-12-29T18:53:20.676Z",
+      "clipIds": [
+        "9f99e4ebe1"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "9f99e4ebe1",
+        "startSec": 1844,
+        "endSec": 1871,
+        "title": "wtcN: \"Vuruyorum Konsol Açıyorum!\" 😂",
+        "hookText": "1 CANLA ALDI AMA...",
+        "outroCta": "SİZDE DE OLUYOR MU? 👇",
+        "description": "wtcN kritik roundu aldıktan sonra her vuruşta yanlışlıkla konsolu açtığını itiraf edince ekip kahkahaya boğuluyor! Sizin de oyunlarda elinizin sürekli kaydığı bir tuş var mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "shorts",
+          "gaming"
+        ],
+        "reason": "Videonun en yüksek RMS ses pikine denk gelen bu anda 1 canla kazanılan round sonrası wtcN'nin sürekli konsol açması ve ekibin CS 1.6 esprisiyle patlayan kahkahası yüksek viral potansiyel taşıyor.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 23,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798570104791_1_wtcn-vuruyorum-konsol-aciyorum.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798570104791_1_wtcn-vuruyorum-konsol-aciyorum.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798570104791_1_wtcn-vuruyorum-konsol-aciyorum.json",
+      "durationSec": 26.34,
+      "cropMode": "split",
+      "createdAt": "2026-12-29T18:52:39.298Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "mVJ7aMjsegE",
+          "url": "https://youtube.com/shorts/mVJ7aMjsegE",
+          "privacy": "public",
+          "uploadedAt": "2026-12-29T18:52:41.321Z"
+        },
+        "instagram": {
+          "mediaId": "18115381135914087",
+          "url": "https://www.instagram.com/reel/Dhiw946JsGR/",
+          "uploadedAt": "2026-12-29T18:53:20.668Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "c8ce52b2ad",
