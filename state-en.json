@@ -347,9 +347,81 @@
       "clipIds": [
         "b8001c54b2"
       ]
+    },
+    "kDCxDkUkUqY": {
+      "processedAt": "2026-12-29T21:48:09.665Z",
+      "clipIds": []
+    },
+    "Wm7BDfS0qM8": {
+      "processedAt": "2026-12-29T21:48:29.374Z",
+      "clipIds": []
+    },
+    "DIe2O_Rralg": {
+      "processedAt": "2026-12-29T21:48:49.473Z",
+      "clipIds": []
+    },
+    "26gwGyYYCHQ": {
+      "processedAt": "2026-12-29T21:49:13.097Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=h35GC5BNmi0": {
+      "processedAt": "2026-12-29T21:55:21.282Z",
+      "clipIds": [
+        "b9b51f69ff"
+      ]
+    },
+    "h35GC5BNmi0": {
+      "processedAt": "2026-12-29T21:55:21.283Z",
+      "clipIds": [
+        "b9b51f69ff"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "b9b51f69ff",
+        "startSec": 524,
+        "endSec": 554,
+        "title": "CoryxKenshin: \"Who Is That?!\" Phone Jumpscare 💀",
+        "hookText": "NEVER ANSWER THAT PHONE",
+        "outroCta": "DID THAT SCARE YOU? 👇",
+        "description": "CoryxKenshin questions a creepy hidden space before answering a ringing phone that triggers total chaos in Perceptum. Did this jumpscare get you too?",
+        "hashtags": [
+          "CoryxKenshin",
+          "Perceptum",
+          "HorrorGaming",
+          "Shorts"
+        ],
+        "reason": "Hits 100% peak replay intensity and a massive audio spike as Cory answers a mysterious phone call right into a sudden horror scare.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 22,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798580996738_1_coryxkenshin-who-is-that-phone-jumpscare.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798580996738_1_coryxkenshin-who-is-that-phone-jumpscare.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798580996738_1_coryxkenshin-who-is-that-phone-jumpscare.json",
+      "durationSec": 28.08,
+      "cropMode": "split",
+      "createdAt": "2026-12-29T21:54:38.129Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "S7q1EePTT-Y",
+          "url": "https://youtube.com/shorts/S7q1EePTT-Y",
+          "privacy": "public",
+          "uploadedAt": "2026-12-29T21:54:40.022Z"
+        },
+        "instagram": {
+          "mediaId": "17967526718998461",
+          "url": "https://www.instagram.com/reel/DhjFyoOMgVz/",
+          "uploadedAt": "2026-12-29T21:55:21.280Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "b8001c54b2",
