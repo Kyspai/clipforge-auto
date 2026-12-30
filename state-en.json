@@ -391,9 +391,81 @@
       "clipIds": [
         "4c9738efc6"
       ]
+    },
+    "bWNkZpG3cvk": {
+      "processedAt": "2026-12-30T21:09:08.350Z",
+      "clipIds": []
+    },
+    "CLu9z0sSKa4": {
+      "processedAt": "2026-12-30T21:10:16.978Z",
+      "clipIds": []
+    },
+    "A9RcbGe-QqQ": {
+      "processedAt": "2026-12-30T21:14:23.720Z",
+      "clipIds": []
+    },
+    "WrkwvP9W43g": {
+      "processedAt": "2026-12-30T21:17:59.213Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=GfGHRgsDdzI": {
+      "processedAt": "2026-12-30T21:22:36.306Z",
+      "clipIds": [
+        "86ae1444ce"
+      ]
+    },
+    "GfGHRgsDdzI": {
+      "processedAt": "2026-12-30T21:22:36.307Z",
+      "clipIds": [
+        "86ae1444ce"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "86ae1444ce",
+        "startSec": 251,
+        "endSec": 274,
+        "title": "xQc Reacts: \"Major 1050!\" Car Goes Flying! 💀",
+        "hookText": "WATCH THE POLE...",
+        "outroCta": "WOULD YOU SURVIVE THIS? 👇",
+        "description": "xQc watches an officer hide behind a pole right before a speeding car launches straight into the air. How did anyone walk away from that crash?",
+        "hashtags": [
+          "xqc",
+          "shorts",
+          "react",
+          "viral"
+        ],
+        "reason": "Clean setup watching the officer step behind the pole leads directly into a sudden airborne car crash and loud vocal shock reaction overlapping an audio peak.",
+        "viralityScore": 94,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798665590200_1_xqc-reacts-major-1050-car-goes-flying.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798665590200_1_xqc-reacts-major-1050-car-goes-flying.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798665590200_1_xqc-reacts-major-1050-car-goes-flying.json",
+      "durationSec": 21.68,
+      "cropMode": "split",
+      "createdAt": "2026-12-30T21:21:54.816Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "WRspLk0PXGY",
+          "url": "https://youtube.com/shorts/WRspLk0PXGY",
+          "privacy": "public",
+          "uploadedAt": "2026-12-30T21:21:56.429Z"
+        },
+        "instagram": {
+          "mediaId": "18109130573646812",
+          "url": "https://www.instagram.com/reel/Dhlm1wGBD2h/",
+          "uploadedAt": "2026-12-30T21:22:36.301Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4c9738efc6",
