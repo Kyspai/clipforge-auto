@@ -375,9 +375,60 @@
       "clipIds": [
         "9f99e4ebe1"
       ]
+    },
+    "https://www.youtube.com/watch?v=355hDs5klrE": {
+      "processedAt": "2026-12-30T18:28:19.915Z",
+      "clipIds": [
+        "3431239eb2"
+      ]
+    },
+    "355hDs5klrE": {
+      "processedAt": "2026-12-30T18:28:19.916Z",
+      "clipIds": [
+        "3431239eb2"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "3431239eb2",
+        "startSec": 1561,
+        "endSec": 1596,
+        "title": "wtcN: \"Kafamıza Havan Düşebilir mi?\" 😱",
+        "hookText": "AZ SONRA KAFAYA YEDİLER",
+        "outroCta": "KAFAYA HAVAN YER MİYDİN? 👇",
+        "description": "Tarkov'da havan sesi duyan ekip 'kafamıza düşebilir mi' diye soruyor ve saniyeler sonra ortalık karışıyor! Siz böyle bir anda ne tepki verirdiniz? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "tarkov",
+          "escapefromtarkov",
+          "shorts"
+        ],
+        "reason": "Ekip havan topunun kafalarına düşüp düşmeyeceğini konuşurken 0 dB ses pikiyle sonuçlanan kaotik ve komik bir an yaşanıyor.",
+        "viralityScore": 86,
+        "scoreBreakdown": {
+          "hookStrength": 20,
+          "humorOrShock": 21,
+          "standaloneClarity": 19,
+          "retentionPacing": 20
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798655148190_1_wtcn-kafamiza-havan-dusebilir-mi.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798655148190_1_wtcn-kafamiza-havan-dusebilir-mi.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798655148190_1_wtcn-kafamiza-havan-dusebilir-mi.json",
+      "durationSec": 32.79,
+      "cropMode": "split",
+      "createdAt": "2026-12-30T18:27:30.175Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "t7enyozIYEw",
+          "url": "https://youtube.com/shorts/t7enyozIYEw",
+          "privacy": "public",
+          "uploadedAt": "2026-12-30T18:27:31.724Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "9f99e4ebe1",
