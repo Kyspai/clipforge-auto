@@ -375,9 +375,69 @@
       "clipIds": [
         "b9b51f69ff"
       ]
+    },
+    "Dtv7eBPUbIY": {
+      "processedAt": "2026-12-30T05:28:39.034Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=OWUj3GiXAc8": {
+      "processedAt": "2026-12-30T05:32:13.446Z",
+      "clipIds": [
+        "4c9738efc6"
+      ]
+    },
+    "OWUj3GiXAc8": {
+      "processedAt": "2026-12-30T05:32:13.447Z",
+      "clipIds": [
+        "4c9738efc6"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4c9738efc6",
+        "startSec": 0,
+        "endSec": 27,
+        "title": "JasonTheWeen: \"Get Off My Boy!\" Brawl!",
+        "hookText": "3 SECONDS BEFORE CHAOS",
+        "outroCta": "WHO STARTED THIS FIGHT? 👇",
+        "description": "The tension outside instantly boils over when Plaqueboymax charges Silky and everyone jumps in! Who was in the wrong here?",
+        "hashtags": [
+          "jasontheween",
+          "plaqueboymax",
+          "silky",
+          "shorts"
+        ],
+        "reason": "Captures the tense standoff outside followed by the explosive charge and chaotic group yelling at peak audio intensity.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 23,
+          "standaloneClarity": 20,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798608602261_1_jasontheween-get-off-my-boy-brawl.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798608602261_1_jasontheween-get-off-my-boy-brawl.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798608602261_1_jasontheween-get-off-my-boy-brawl.json",
+      "durationSec": 27,
+      "cropMode": "center",
+      "createdAt": "2026-12-30T05:31:22.642Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "3rRSC3uccbU",
+          "url": "https://youtube.com/shorts/3rRSC3uccbU",
+          "privacy": "public",
+          "uploadedAt": "2026-12-30T05:31:24.101Z"
+        },
+        "instagram": {
+          "mediaId": "17973168543235682",
+          "url": "https://www.instagram.com/reel/Dhj6Em7i1xM/",
+          "uploadedAt": "2026-12-30T05:32:13.441Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "b9b51f69ff",
