@@ -431,9 +431,65 @@
       "clipIds": [
         "cd4943c872"
       ]
+    },
+    "https://www.youtube.com/watch?v=7W90TbK4g6Y": {
+      "processedAt": "2026-12-31T21:22:12.205Z",
+      "clipIds": [
+        "29fd113eca"
+      ]
+    },
+    "7W90TbK4g6Y": {
+      "processedAt": "2026-12-31T21:22:12.207Z",
+      "clipIds": [
+        "29fd113eca"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "29fd113eca",
+        "startSec": 1082,
+        "endSec": 1110,
+        "title": "YourRAGE: \"What's Your Name? Fred.\" 💀",
+        "hookText": "WAIT FOR THE VOICE",
+        "outroCta": "DID YOU EXPECT THAT? 👇",
+        "description": "YourRAGE lost it the second this IG Reel took a crazy turn. Did you see that coming?",
+        "hashtags": [
+          "yourrage",
+          "igreels",
+          "comedy",
+          "shorts"
+        ],
+        "reason": "Overlaps a -2.9 dB audio peak with an instant plot-twist reveal, contagious laughter, and a brutal roast payoff in 28 seconds.",
+        "viralityScore": 98,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 23,
+          "standaloneClarity": 24,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798751921992_1_yourrage-what-s-your-name-fred.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798751921992_1_yourrage-what-s-your-name-fred.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798751921992_1_yourrage-what-s-your-name-fred.json",
+      "durationSec": 23.75,
+      "cropMode": "split",
+      "createdAt": "2026-12-31T21:21:25.293Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "kd7yXggYjy0",
+          "url": "https://youtube.com/shorts/kd7yXggYjy0",
+          "privacy": "public",
+          "uploadedAt": "2026-12-31T21:21:26.819Z"
+        },
+        "instagram": {
+          "mediaId": "18152705143569269",
+          "url": "https://www.instagram.com/reel/DhoLlXCNkPo/",
+          "uploadedAt": "2026-12-31T21:22:12.202Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "cd4943c872",
