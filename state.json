@@ -387,9 +387,60 @@
       "clipIds": [
         "3431239eb2"
       ]
+    },
+    "https://www.youtube.com/watch?v=id6YA_03ayY": {
+      "processedAt": "2026-12-31T18:41:25.883Z",
+      "clipIds": [
+        "1fdd0536d1"
+      ]
+    },
+    "id6YA_03ayY": {
+      "processedAt": "2026-12-31T18:41:25.885Z",
+      "clipIds": [
+        "1fdd0536d1"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "1fdd0536d1",
+        "startSec": 3704,
+        "endSec": 3734,
+        "title": "wtcN: \"Bait Atarak 31 Vurdun!\" 😂 Yanlış Anlaşılma",
+        "hookText": "TAM 31 KİLL VURMUŞTU",
+        "outroCta": "SEN OLSAN ÜSTÜNE ALINIR MIYDIN? 👇",
+        "description": "wtcN tam 31 kill almışken takım arkadaşının random oyuncuya yaptığı sert çıkışmayı üstüne alınıyor! 😂 Sizin başınıza da böyle yanlış anlaşılmalar geldi mi? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "faceit",
+          "shorts"
+        ],
+        "reason": "Takım arkadaşının başka bir oyuncuya sert çıkışmasını tam 31 kill almış olan wtcN'ın kendi üstüne alınmasıyla oluşan ani gerilim ve kahkaha patlaması.",
+        "viralityScore": 97,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 24,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798742384587_1_wtcn-bait-atarak-31-vurdun-yanlis-anlasilma.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798742384587_1_wtcn-bait-atarak-31-vurdun-yanlis-anlasilma.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798742384587_1_wtcn-bait-atarak-31-vurdun-yanlis-anlasilma.json",
+      "durationSec": 26.18,
+      "cropMode": "split",
+      "createdAt": "2026-12-31T18:40:42.504Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "9dcANoVykpA",
+          "url": "https://youtube.com/shorts/9dcANoVykpA",
+          "privacy": "public",
+          "uploadedAt": "2026-12-31T18:40:44.163Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "3431239eb2",
