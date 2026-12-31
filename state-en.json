@@ -419,9 +419,65 @@
       "clipIds": [
         "86ae1444ce"
       ]
+    },
+    "https://www.youtube.com/watch?v=MZrDw-dSHcU": {
+      "processedAt": "2026-12-31T05:31:59.217Z",
+      "clipIds": [
+        "cd4943c872"
+      ]
+    },
+    "MZrDw-dSHcU": {
+      "processedAt": "2026-12-31T05:31:59.219Z",
+      "clipIds": [
+        "cd4943c872"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "cd4943c872",
+        "startSec": 2332,
+        "endSec": 2361,
+        "title": "CaseOh Yells \"We're Closed, Santa!\" Then Panics 💀",
+        "hookText": "WHO IS OUTSIDE?!",
+        "outroCta": "WOULD YOU OPEN IT? 👇",
+        "description": "CaseOh spots a creepy Santa staring at him from the parking lot, yells that the store is closed, and panics when a mysterious present appears on the counter. Would you open that gift?",
+        "hashtags": [
+          "caseoh",
+          "horrorgaming",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Five consecutive audio peaks capture CaseOh's loud confrontation with a creepy Santa in the parking lot followed by immediate panic over a suspicious present left on the counter.",
+        "viralityScore": 95,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 23,
+          "standaloneClarity": 22,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798694905304_1_caseoh-yells-we-re-closed-santa-then-panics.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798694905304_1_caseoh-yells-we-re-closed-santa-then-panics.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798694905304_1_caseoh-yells-we-re-closed-santa-then-panics.json",
+      "durationSec": 28.38,
+      "cropMode": "split",
+      "createdAt": "2026-12-31T05:31:19.928Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "zhSPiZ1PvN4",
+          "url": "https://youtube.com/shorts/zhSPiZ1PvN4",
+          "privacy": "public",
+          "uploadedAt": "2026-12-31T05:31:21.487Z"
+        },
+        "instagram": {
+          "mediaId": "17922234177510457",
+          "url": "https://www.instagram.com/reel/Dhme2TBypKZ/",
+          "uploadedAt": "2026-12-31T05:31:59.215Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "86ae1444ce",
