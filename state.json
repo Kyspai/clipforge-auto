@@ -399,9 +399,65 @@
       "clipIds": [
         "1fdd0536d1"
       ]
+    },
+    "https://www.youtube.com/watch?v=AwmSlg61Ap4": {
+      "processedAt": "2027-01-01T18:55:34.521Z",
+      "clipIds": [
+        "db18475f82"
+      ]
+    },
+    "AwmSlg61Ap4": {
+      "processedAt": "2027-01-01T18:55:34.523Z",
+      "clipIds": [
+        "db18475f82"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "db18475f82",
+        "startSec": 698,
+        "endSec": 729,
+        "title": "wtcN Takımı Trolledi: \"Tek Kasıyorum\" 😂",
+        "hookText": "ARKADAŞLARI YALVARIRKEN O",
+        "outroCta": "BÖYLE TAKIM ARKADAŞI OLUR MU? 👇",
+        "description": "wtcN ve ekibi Ejder savaşında TP beklerken gelen o efsane cevap herkesi kahkahaya boğdu! Sizin takımda da böyle tek kasıyorum diyenler var mı? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "leagueoflegends",
+          "lol",
+          "shorts"
+        ],
+        "reason": "Takım arkadaşları ejder savaşında çaresizce TP beklerken kendi oyununu oynayıp tek kastığını söylemesi ve ardından kahkahalarla olay yerine gelmesi çok komik bir ekip içi troll anı oluşturuyor.",
+        "viralityScore": 93,
+        "scoreBreakdown": {
+          "hookStrength": 22,
+          "humorOrShock": 22,
+          "standaloneClarity": 21,
+          "retentionPacing": 22
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798829543689_1_wtcn-takimi-trolledi-tek-kasiyorum.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798829543689_1_wtcn-takimi-trolledi-tek-kasiyorum.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798829543689_1_wtcn-takimi-trolledi-tek-kasiyorum.json",
+      "durationSec": 30.27,
+      "cropMode": "split",
+      "createdAt": "2027-01-01T18:54:52.176Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "9y9DCaPvd9M",
+          "url": "https://youtube.com/shorts/9y9DCaPvd9M",
+          "privacy": "public",
+          "uploadedAt": "2027-01-01T18:54:53.586Z"
+        },
+        "instagram": {
+          "mediaId": "17976510638961103",
+          "url": "https://www.instagram.com/reel/DhqfmlQOeP9/",
+          "uploadedAt": "2027-01-01T18:55:34.517Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "1fdd0536d1",
