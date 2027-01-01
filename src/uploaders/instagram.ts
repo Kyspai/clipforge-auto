@@ -86,34 +86,36 @@ export class InstagramUploader implements SocialUploader {
     const videoBuf = fs.readFileSync(params.videoPath);
     const caption = buildReelsCaption(params.clip, params.extraTags || []);
 
-    // Step 1: Initialize Resumable Reels Upload Container (official Meta direct upload — zero 3rd-party hosts!)
-    const createParams = new URLSearchParams({
-      media_type: 'REELS',
-      upload_type: 'resumable',
-      caption,
-      share_to_feed: 'true',
-      access_token: accessToken,
-    });
-    const createRes = await fetch(`${apiBase}/${userId}/media`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: createParams.toString(),
-    });
-    const createJson = (await createRes.json()) as {
-      id?: string;
-      uri?: string;
-      error?: { message?: string };
-    };
-    if (!createRes.ok || !createJson.id) {
-      throw new Error(`Instagram resumable container hatası: ${createJson?.error?.message || createRes.status}`);
-    }
-    const creationId = createJson.id;
-    const uploadUri = createJson.uri || `https://rupload.facebook.com/ig-api-upload/v21.0/${creationId}`;
-
-    // Step 2: Upload raw MP4 bytes directly to Meta's rupload CDN (with 1 automatic retry on transient edge hiccups)
+    // Step 1 & 2: Create a fresh resumable container per attempt so retries never hit a locked/stale container!
+    let creationId = '';
     let upOk = false;
     let lastUpErr = '';
     for (let tryIdx = 0; tryIdx < 2; tryIdx++) {
+      const createParams = new URLSearchParams({
+        media_type: 'REELS',
+        upload_type: 'resumable',
+        caption,
+        share_to_feed: 'true',
+        access_token: accessToken,
+      });
+      const createRes = await fetch(`${apiBase}/${userId}/media`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: createParams.toString(),
+      });
+      const createJson = (await createRes.json()) as {
+        id?: string;
+        uri?: string;
+        error?: { message?: string };
+      };
+      if (!createRes.ok || !createJson.id) {
+        lastUpErr = `Container HTTP ${createRes.status}: ${createJson?.error?.message || 'unknown'}`;
+        if (tryIdx === 0) await sleep(5000);
+        continue;
+      }
+      creationId = createJson.id;
+      const uploadUri = createJson.uri || `https://rupload.facebook.com/ig-api-upload/v21.0/${creationId}`;
+      await sleep(1000);
       const upRes = await fetch(uploadUri, {
         method: 'POST',
         headers: {
@@ -132,7 +134,7 @@ export class InstagramUploader implements SocialUploader {
       lastUpErr = `HTTP ${upRes.status}: ${upText.slice(0, 200)}`;
       if (tryIdx === 0) await sleep(5000);
     }
-    if (!upOk) {
+    if (!upOk || !creationId) {
       throw new Error(`Meta rupload hatası (${lastUpErr})`);
     }
 
