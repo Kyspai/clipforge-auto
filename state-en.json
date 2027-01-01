@@ -443,9 +443,69 @@
       "clipIds": [
         "29fd113eca"
       ]
+    },
+    "PjZ2_6U7zE4": {
+      "processedAt": "2027-01-01T05:46:46.247Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=LDdxaVOHa-U": {
+      "processedAt": "2027-01-01T05:51:02.681Z",
+      "clipIds": [
+        "4c4bf8bc6b"
+      ]
+    },
+    "LDdxaVOHa-U": {
+      "processedAt": "2027-01-01T05:51:02.682Z",
+      "clipIds": [
+        "4c4bf8bc6b"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "4c4bf8bc6b",
+        "startSec": 6220,
+        "endSec": 6251,
+        "title": "CoryxKenshin: \"The Window Was Supposed To Be Down!\"",
+        "hookText": "THEY FORGOT ONE DETAIL",
+        "outroCta": "WORST GETAWAY DRIVER EVER? 👇",
+        "description": "CoryxKenshin panics during a chaotic shootout as Jason gets blasted outside the getaway car because nobody rolled the window down. Would you forgive your getaway driver after this?",
+        "hashtags": [
+          "coryxkenshin",
+          "gta6",
+          "gaming",
+          "shorts"
+        ],
+        "reason": "Overlaps the 100% most-replayed heatmap and the loudest -5.6 dB audio peak in the stream as a panicked shootout getaway turns into instant comedy over a closed car window.",
+        "viralityScore": 100,
+        "scoreBreakdown": {
+          "hookStrength": 23,
+          "humorOrShock": 24,
+          "standaloneClarity": 23,
+          "retentionPacing": 23
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798782567762_1_coryxkenshin-the-window-was-supposed-to-be-down.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798782567762_1_coryxkenshin-the-window-was-supposed-to-be-down.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798782567762_1_coryxkenshin-the-window-was-supposed-to-be-down.json",
+      "durationSec": 30.05,
+      "cropMode": "split",
+      "createdAt": "2027-01-01T05:50:09.786Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "1gA4IpOYuAs",
+          "url": "https://youtube.com/shorts/1gA4IpOYuAs",
+          "privacy": "public",
+          "uploadedAt": "2027-01-01T05:50:11.311Z"
+        },
+        "instagram": {
+          "mediaId": "17959808226356991",
+          "url": "https://www.instagram.com/reel/DhpFzbcolSx/",
+          "uploadedAt": "2027-01-01T05:51:02.679Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "29fd113eca",
