@@ -459,9 +459,69 @@
       "clipIds": [
         "4c4bf8bc6b"
       ]
+    },
+    "8omZjcfr4hM": {
+      "processedAt": "2027-01-01T21:38:06.439Z",
+      "clipIds": []
+    },
+    "https://www.youtube.com/watch?v=qigmq266Dfw": {
+      "processedAt": "2027-01-01T21:42:15.949Z",
+      "clipIds": [
+        "5a9e712837"
+      ]
+    },
+    "qigmq266Dfw": {
+      "processedAt": "2027-01-01T21:42:15.950Z",
+      "clipIds": [
+        "5a9e712837"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "5a9e712837",
+        "startSec": 932,
+        "endSec": 959,
+        "title": "xQc Loses It Over \"1880s\" Jeans & Tact Boots 💀",
+        "hookText": "WAIT FOR THE OUTFIT",
+        "outroCta": "WORST 1880s FIT EVER? 👇",
+        "description": "xQc completely loses it after spotting his 1880s Wild West character wearing modern jeans, tact boots, and a leather jacket. Would you play this game?",
+        "hashtags": [
+          "xqc",
+          "gaming",
+          "wildwest",
+          "shorts"
+        ],
+        "reason": "xQc hits the highest vocal peak of the stream while roasting his 1880s Wild West game character for wearing modern jeans, tactical boots, and a leather jacket.",
+        "viralityScore": 83,
+        "scoreBreakdown": {
+          "hookStrength": 18,
+          "humorOrShock": 19,
+          "standaloneClarity": 21,
+          "retentionPacing": 19
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798839613046_1_xqc-loses-it-over-1880s-jeans-tact-boots.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798839613046_1_xqc-loses-it-over-1880s-jeans-tact-boots.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798839613046_1_xqc-loses-it-over-1880s-jeans-tact-boots.json",
+      "durationSec": 26.27,
+      "cropMode": "split",
+      "createdAt": "2027-01-01T21:41:25.081Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "7UhxClJLRR8",
+          "url": "https://youtube.com/shorts/7UhxClJLRR8",
+          "privacy": "public",
+          "uploadedAt": "2027-01-01T21:41:27.194Z"
+        },
+        "instagram": {
+          "mediaId": "18121143113152563",
+          "url": "https://www.instagram.com/reel/Dhqyq-aI6gD/",
+          "uploadedAt": "2027-01-01T21:42:15.942Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "4c4bf8bc6b",
