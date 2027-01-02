@@ -411,9 +411,65 @@
       "clipIds": [
         "db18475f82"
       ]
+    },
+    "https://www.youtube.com/watch?v=KaBOb4cgNac": {
+      "processedAt": "2027-01-02T17:31:19.402Z",
+      "clipIds": [
+        "014a8e5302"
+      ]
+    },
+    "KaBOb4cgNac": {
+      "processedAt": "2027-01-02T17:31:19.403Z",
+      "clipIds": [
+        "014a8e5302"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "014a8e5302",
+        "startSec": 2031,
+        "endSec": 2064,
+        "title": "wtcN: \"30 HP\" Diye Salladı, Gerçek Çıktı! 😂",
+        "hookText": "TEK MERMİYE KALDI!",
+        "outroCta": "SEN DE SALLAR MIYDIN? 👇",
+        "description": "Takım arkadaşına özgüven vermek için \"30 HP\" diye sallıyor ama rakip harbiden tek mermiye düşüyor! Siz de takımdakileri gazlamak için böyle info sallıyor musunuz? Yorumlara yazın 👇",
+        "hashtags": [
+          "wtcn",
+          "cs2",
+          "faceit",
+          "shorts"
+        ],
+        "reason": "Kritik 1v2 clutch anında takım arkadaşına özgüven vermek için uydurulan 30 HP bilgisinin gerçekten doğru çıkması ve sonrasındaki kahkaha dolu tepki yüksek viral potansiyel taşıyor.",
+        "viralityScore": 92,
+        "scoreBreakdown": {
+          "hookStrength": 21,
+          "humorOrShock": 22,
+          "standaloneClarity": 22,
+          "retentionPacing": 21
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798910835408_1_wtcn-30-hp-diye-salladi-gercek-cikti.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798910835408_1_wtcn-30-hp-diye-salladi-gercek-cikti.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798910835408_1_wtcn-30-hp-diye-salladi-gercek-cikti.json",
+      "durationSec": 25.59,
+      "cropMode": "split",
+      "createdAt": "2027-01-02T17:30:35.394Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "MaEda6VQPVA",
+          "url": "https://youtube.com/shorts/MaEda6VQPVA",
+          "privacy": "public",
+          "uploadedAt": "2027-01-02T17:30:36.979Z"
+        },
+        "instagram": {
+          "mediaId": "18159856390539910",
+          "url": "https://www.instagram.com/reel/Dhs6wdpKZfc/",
+          "uploadedAt": "2027-01-02T17:31:19.399Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "db18475f82",
