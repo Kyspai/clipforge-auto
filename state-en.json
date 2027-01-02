@@ -475,9 +475,65 @@
       "clipIds": [
         "5a9e712837"
       ]
+    },
+    "https://www.youtube.com/watch?v=CnZ5W8fycAc": {
+      "processedAt": "2027-01-02T05:24:54.894Z",
+      "clipIds": [
+        "2139395d32"
+      ]
+    },
+    "CnZ5W8fycAc": {
+      "processedAt": "2027-01-02T05:24:54.895Z",
+      "clipIds": [
+        "2139395d32"
+      ]
     }
   },
   "clips": [
+    {
+      "clip": {
+        "id": "2139395d32",
+        "startSec": 1515,
+        "endSec": 1546,
+        "title": "CaseOh: \"We Need To Get Back Inside!\" 😱",
+        "hookText": "WAIT FOR THE PANIC",
+        "outroCta": "WOULD YOU STAY OUTSIDE? 👇",
+        "description": "CaseOh locks in for a friendly backyard game until something creeps up in the dark and sends everyone into instant panic. Would you run straight inside? 👇",
+        "hashtags": [
+          "caseoh",
+          "thesummerof94",
+          "horrorgaming",
+          "shorts"
+        ],
+        "reason": "CaseOh locks in with upbeat teammate callouts right before an audio-peak horror interruption forces an instant panic to get back inside.",
+        "viralityScore": 82,
+        "scoreBreakdown": {
+          "hookStrength": 18,
+          "humorOrShock": 19,
+          "standaloneClarity": 20,
+          "retentionPacing": 19
+        }
+      },
+      "videoPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798867220540_1_caseoh-we-need-to-get-back-inside.mp4",
+      "subtitlePath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798867220540_1_caseoh-we-need-to-get-back-inside.ass",
+      "metadataPath": "/home/runner/work/clipforge-auto/clipforge-auto/output/1798867220540_1_caseoh-we-need-to-get-back-inside.json",
+      "durationSec": 23.15,
+      "cropMode": "split",
+      "createdAt": "2027-01-02T05:24:10.060Z",
+      "uploaded": {
+        "youtube": {
+          "videoId": "aoTaGYpnfbY",
+          "url": "https://youtube.com/shorts/aoTaGYpnfbY",
+          "privacy": "public",
+          "uploadedAt": "2027-01-02T05:24:11.998Z"
+        },
+        "instagram": {
+          "mediaId": "18139325116668953",
+          "url": "https://www.instagram.com/reel/Dhrnny5xs1Z/",
+          "uploadedAt": "2027-01-02T05:24:54.892Z"
+        }
+      }
+    },
     {
       "clip": {
         "id": "5a9e712837",
